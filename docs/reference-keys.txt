@@ -69,4 +69,12 @@ standardized-model-documentation-the-odd-protocol
 motivation-reproducibility-in-computational-modeling
 the-seven-elements-of-odd-applied-to-cancer-models
 references
+evolutionary-game-theory
+what-is-game-theory
+player-game
+nash-equilibria
+pure-nash-equilibria
+mixed-nash-equilibria
+evolutionary-game-theory-1
+example-in-cancer
 hello

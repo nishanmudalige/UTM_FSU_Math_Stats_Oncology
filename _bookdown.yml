@@ -8,5 +8,6 @@ rmd_files:
   - "Chapters/Kuznetsov-draft.Rmd"
   - "Chapters/Kuznetsov-extension.Rmd"
   - "Chapters/ABM-draft.Rmd"
+  - "Chapters/GameTheory.Rmd"
   - "Chapters/sample2.Rmd"
   - "Chapters/references.Rmd"
