@@ -91,7 +91,7 @@ C_1 = \frac{\sigma}{\alpha} + \underbrace{(\rho-\mu\eta-\delta)}_{>0} + \delta\e
 
 **Checking the fitted parameters.** Using the values in Table \ref{tbl:kuz_param}: $\mu\eta+\delta = (0.00311)(20.19)+0.3743 \approx 0.437$, which is indeed less than $\rho=1.131$, confirming Steps 3--4. And $\sigma/\delta = 0.1181/0.3743 \approx 0.316$, which is less than $\alpha=1.636$, confirming the tumor-free state is unstable (Step 2). The sign sequence is therefore $(+,-,+,-)$ as derived above, correctly predicting the three coexistence equilibria -- the "dormant tumor" state, a saddle, and the "tumor escape" state -- that \cite{kuznetsov94} finds numerically and uses to build their bifurcation diagram and phase portrait.
 
-# Extending the Model: An Immune-Resistant Tumor Subpopulation {#sec:resistant}
+# Extending the Model: An Immune-Resistant Tumor Subpopulation {#secresistant}
 
 ## Motivation and model equations
 
