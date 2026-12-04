@@ -50,7 +50,7 @@ prp:oc-descent
 exm:oc-kuz-fbsm
 fig:oc-kuz-opt
 fig:oc-kuz-conv
-fig:oc-kuz-onoff
+fig:oc-kuz-bb
 fig:normal-distributions
 fig:chi-squared-distributions
 fig:t-distributions
@@ -154,7 +154,7 @@ sec:oc-kuznetsov
 why-the-plain-sweep-fails
 sec:oc-safeguard
 implementation-in-r
-onoff-chemotherapy-example
+sec:oc-linear
 statistical-methods-in-oncology
 review-of-probability-distributions
 random-variables-and-probability-distributions

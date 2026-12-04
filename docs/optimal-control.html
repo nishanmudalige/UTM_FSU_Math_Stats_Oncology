@@ -284,7 +284,7 @@ div.csl-indent {
 <li class="chapter" data-level="5.5.1" data-path="optimal-control.html"><a href="optimal-control.html#why-the-plain-sweep-fails"><i class="fa fa-check"></i><b>5.5.1</b> Why the plain sweep fails</a></li>
 <li class="chapter" data-level="5.5.2" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-safeguard"><i class="fa fa-check"></i><b>5.5.2</b> A safeguarded sweep</a></li>
 <li class="chapter" data-level="5.5.3" data-path="optimal-control.html"><a href="optimal-control.html#implementation-in-r"><i class="fa fa-check"></i><b>5.5.3</b> Implementation in R</a></li>
-<li class="chapter" data-level="5.5.4" data-path="optimal-control.html"><a href="optimal-control.html#onoff-chemotherapy-example"><i class="fa fa-check"></i><b>5.5.4</b> ON–OFF chemotherapy example</a></li>
+<li class="chapter" data-level="5.5.4" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-linear"><i class="fa fa-check"></i><b>5.5.4</b> Optimal control with a linear treatment cost</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html"><i class="fa fa-check"></i><b>6</b> Statistical Methods in Oncology</a>
@@ -342,13 +342,8 @@ div.csl-indent {
 performance of a treatment strategy.</p>
 <p>Optimal control has been applied to several cancer treatment problems, including chemotherapy, immunotherapy, and combination therapy. Examples include studies of competing chemotherapy strategies, immune-mediated tumor dynamics, and treatment
 optimization in the presence of drug resistance <span class="citation">(<a href="references-1.html#ref-fister03">Fister and Panetta 2003</a>; <a href="references-1.html#ref-depillis01"><span class="nocase">de Pillis and Radunskaya</span> 2001</a>; <a href="references-1.html#ref-depillis06"><span class="nocase">de Pillis et al.</span> 2006</a>; <a href="references-1.html#ref-carrere17">Carrère 2017</a>)</span>.</p>
-<p>This chapter introduces the mathematical foundations of optimal control for ordinary differential equation (ODE) models of cancer. We begin with the general formulation of an optimal control problem, followed by Pontryagin’s Maximum Principle and the derivation of the associated optimality system. A Gompertzian
-tumor-growth model is then used to illustrate the derivation and numerical solution of an optimal treatment strategy using the forward–backward sweep method.The presentation of the theory follows <span class="citation">Lenhart and Workman (<a href="references-1.html#ref-lenhart07">2007</a>)</span>, to which we refer the reader for proofs and further examples.</p>
-<p>Throughout the chapter, each new concept is followed by an example
-for a second model: a simplified version of the tumor–immune model
-of <span class="citation">Kuznetsov et al. (<a href="references-1.html#ref-kuznetsov94">1994</a>)</span>, presented in Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, in which the tumor has no
-carrying capacity. The examples are numbered within the chapter, separately from the
-definitions and theorems.</p>
+<p>This chapter introduces the mathematical foundations of optimal control for ordinary differential equation (ODE) models of cancer. We begin with the general formulation of an optimal control problem, followed by Pontryagin’s Maximum Principle and the derivation of the associated optimality system. A Gompertzian tumor-growth model is then used to illustrate the derivation and numerical solution of an optimal treatment strategy using the forward–backward sweep method.The presentation of the theory follows <span class="citation">Lenhart and Workman (<a href="references-1.html#ref-lenhart07">2007</a>)</span>, to which we refer the reader for proofs and further examples.</p>
+<p>Throughout the chapter, each new concept is followed by an example using a second model: a simplified version of the tumor–immune model of <span class="citation">Kuznetsov et al. (<a href="references-1.html#ref-kuznetsov94">1994</a>)</span>, presented in Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, in which the tumor has no carrying capacity. The chapter concludes with a section in which numerical methods are applied to the simplified Kuznetsov model.</p>
 <div id="formulation-of-an-optimal-control-problem" class="section level2 hasAnchor" number="5.1">
 <h2><span class="header-section-number">5.1</span> Formulation of an Optimal Control Problem<a href="optimal-control.html#formulation-of-an-optimal-control-problem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>An optimal control problem consists of three main components:</p>
@@ -361,7 +356,7 @@ definitions and theorems.</p>
 <h3><span class="header-section-number">5.1.1</span> State equations, controls, and objective<a href="optimal-control.html#state-equations-controls-and-objective" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Let <span class="math inline">\(x(t)\in\mathbb{R}^n\)</span> denote the state vector, which may include tumor cells, immune effector cells, and drug concentrations, and let <span class="math inline">\(u(t)\in\mathbb{R}^m\)</span> denote the treatment input, such as a chemotherapy infusion rate, a drug dose, or an immunotherapy input. Treatment is subject to clinical limits, so at each time the control takes values in a set <span class="math inline">\(U\subset\mathbb{R}^m\)</span> of allowed treatment levels. For a single treatment input a common choice is <span class="math inline">\(U=[0,M]\)</span>, where <span class="math inline">\(M\)</span> is the maximum allowable treatment intensity.</p>
 <div class="example">
-<p><span id="exm:oc-kuz-model" class="example"><strong>Example 5.1  (Simplified Kuznetsov model) </strong></span>We use the Kuznetsov model of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a> in the dimensionless form <a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-T">(3.4)</a>–<a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-E">(3.5)</a> of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:resistant">3.4</a>, without immune resistance. One unit of <span class="math inline">\(E\)</span> or <span class="math inline">\(T\)</span> is <span class="math inline">\(10^6\)</span> cells, and one unit of time is <span class="math inline">\(1/(n\cdot10^6)\approx 9.1\)</span> days, with <span class="math inline">\(n\)</span> from Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a>. We remove the carrying capacity of the tumor (<span class="math inline">\(b=0\)</span>), so that without immune killing the tumor grows exponentially, and add chemotherapy with intensity <span class="math inline">\(u(t)\)</span>:</p>
+<p><span id="exm:oc-kuz-model" class="example"><strong>Example 5.1  (Simplified Kuznetsov model) </strong></span>We use the Kuznetsov model of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, without immune resistance. One unit of <span class="math inline">\(E\)</span> or <span class="math inline">\(T\)</span> is <span class="math inline">\(10^6\)</span> cells, and one unit of time is <span class="math inline">\(1/(n\cdot10^6)\approx 9.1\)</span> days, with <span class="math inline">\(n\)</span> from Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a>. We remove the carrying capacity of the tumor (<span class="math inline">\(b=0\)</span>), so that without immune killing the tumor grows exponentially, and add chemotherapy with intensity <span class="math inline">\(u(t)\)</span>:</p>
 <p><span class="math display">\[\begin{aligned}
 E&#39;&amp;=s+\frac{p\,E\,T}{g+T}-m\,E\,T-d\,E, &amp;\qquad E(0)&amp;=E_0,\\
 T&#39;&amp;=a\,T-E\,T-\delta\,u(t)\,T, &amp;\qquad T(0)&amp;=T_0.
@@ -540,7 +535,7 @@ x(0)=x_0,
 <p>The quadratic formulation also has a mathematical advantage: it produces a strictly convex Hamiltonian with respect to the control when <span class="math inline">\(B&gt;0\)</span> and the remaining dynamics are affine in <span class="math inline">\(u\)</span>. Consequently, the unconstrained optimal control can often be obtained explicitly and then restricted to its admissible interval.</p>
 <p>In contrast, a linear treatment cost may produce bang-bang controls, in which treatment switches between its minimum and maximum allowable levels. Singular controls may also arise and require additional analysis <span class="citation">(<a href="references-1.html#ref-lenhart07">Lenhart and Workman 2007</a>; <a href="references-1.html#ref-schattler15">Schättler and Ledzewicz 2015</a>)</span>.</p>
 <div class="example">
-<p><span id="exm:oc-kuz-linear" class="example"><strong>Example 5.6  (Linear treatment cost and ON--OFF control) </strong></span>If the treatment term in Example <a href="optimal-control.html#exm:oc-kuz-ocp">5.3</a> were <span class="math inline">\(B\,u\)</span> instead of <span class="math inline">\(\tfrac{B}{2}u^2\)</span>, the Hamiltonian (Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a>) would be linear in <span class="math inline">\(u\)</span>, with coefficient <span class="math inline">\(B-\delta\lambda_T T\)</span>. Minimizing it over <span class="math inline">\([0,M]\)</span> gives the full dose <span class="math inline">\(u=M\)</span> where <span class="math inline">\(B-\delta\lambda_TT&lt;0\)</span> and no drug where <span class="math inline">\(B-\delta\lambda_TT&gt;0\)</span>. The optimal treatment is then of ON–OFF type, but its switching times are determined by the adjoint <span class="math inline">\(\lambda_T\)</span> rather than fixed in advance; a singular arc can occur where <span class="math inline">\(B-\delta\lambda_TT\)</span> vanishes on an interval. With the quadratic cost, the optimal dose can also take intermediate values.</p>
+<p><span id="exm:oc-kuz-linear" class="example"><strong>Example 5.6  (Linear treatment cost and ON--OFF control) </strong></span>If the treatment term in Example <a href="optimal-control.html#exm:oc-kuz-ocp">5.3</a> were <span class="math inline">\(B\,u\)</span> instead of <span class="math inline">\(\tfrac{B}{2}u^2\)</span>, the Hamiltonian (Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a>) would be linear in <span class="math inline">\(u\)</span>, with coefficient <span class="math inline">\(B-\delta\lambda_T T\)</span>. Minimizing it over <span class="math inline">\([0,M]\)</span> gives the full dose <span class="math inline">\(u=M\)</span> where <span class="math inline">\(B-\delta\lambda_TT&lt;0\)</span> and no drug where <span class="math inline">\(B-\delta\lambda_TT&gt;0\)</span>. The optimal treatment is then of ON–OFF type, but its switching times are determined by the adjoint <span class="math inline">\(\lambda_T\)</span> rather than fixed in advance; a singular arc can occur where <span class="math inline">\(B-\delta\lambda_TT\)</span> vanishes on an interval. With the quadratic cost, the optimal dose can also take intermediate values. Section <a href="optimal-control.html#sec:oc-linear">5.5.4</a> computes this control for the Kuznetsov model and compares it with the optimal control for the quadratic cost.</p>
 </div>
 </div>
 <div id="existence-of-an-optimal-control" class="section level3 hasAnchor" number="5.1.4">
@@ -1430,39 +1425,631 @@ Figure 5.3: Objective at each iteration of the forward–backward sweep for the 
 </p>
 </div>
 </div>
-<div id="onoff-chemotherapy-example" class="section level3 hasAnchor" number="5.5.4">
-<h3><span class="header-section-number">5.5.4</span> ON–OFF chemotherapy example<a href="optimal-control.html#onoff-chemotherapy-example" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The Shiny app <code>app_kuznetsov_onoff.R</code> simulates the ON–OFF schedules of Example <a href="optimal-control.html#exm:oc-kuz-admissible">5.2</a>. Its main slider is the OFF time <span class="math inline">\(\tau_{\mathrm{off}}\in[0,4]\)</span>; further sliders set the ON time, the dose <span class="math inline">\(M\)</span>, the drug kill rate <span class="math inline">\(\delta\)</span>, the initial tumor <span class="math inline">\(T_0\)</span> and effector level <span class="math inline">\(E_0\)</span>, the weight <span class="math inline">\(B\)</span>, and the horizon <span class="math inline">\(t_f\)</span>. The app plots <span class="math inline">\(T(t)\)</span>, <span class="math inline">\(E(t)\)</span>, and <span class="math inline">\(u(t)\)</span> for the ON–OFF schedule and for the optimal control, reports both values of <span class="math inline">\(J\)</span>, and plots <span class="math inline">\(J(u_{\tau_{\mathrm{off}}})\)</span> against <span class="math inline">\(\tau_{\mathrm{off}}\)</span>, shading the OFF times for which the tumor escapes. Run it with</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="optimal-control.html#cb22-1" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">&quot;app_kuznetsov_onoff.R&quot;</span>)</span></code></pre></div>
-<p>The simulation of an ON–OFF schedule uses a control that is constant on each time step, so that with step <span class="math inline">\(h=0.025\)</span> the switching times fall on grid points:</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="optimal-control.html#cb23-1" tabindex="-1"></a>onoff <span class="ot">&lt;-</span> <span class="cf">function</span>(t, M, ton, toff) {</span>
-<span id="cb23-2"><a href="optimal-control.html#cb23-2" tabindex="-1"></a>  <span class="cf">if</span> (toff <span class="sc">&lt;=</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="fu">rep</span>(M, <span class="fu">length</span>(t)))</span>
-<span id="cb23-3"><a href="optimal-control.html#cb23-3" tabindex="-1"></a>  <span class="fu">ifelse</span>(t <span class="sc">%%</span> (ton <span class="sc">+</span> toff) <span class="sc">&lt;</span> ton, M, <span class="dv">0</span>)</span>
-<span id="cb23-4"><a href="optimal-control.html#cb23-4" tabindex="-1"></a>}</span>
-<span id="cb23-5"><a href="optimal-control.html#cb23-5" tabindex="-1"></a></span>
-<span id="cb23-6"><a href="optimal-control.html#cb23-6" tabindex="-1"></a>kuz_onoff <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, ton, toff, <span class="at">h =</span> <span class="fl">0.025</span>) {</span>
-<span id="cb23-7"><a href="optimal-control.html#cb23-7" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">round</span>(pars<span class="sc">$</span>tf <span class="sc">/</span> h)</span>
-<span id="cb23-8"><a href="optimal-control.html#cb23-8" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb23-9"><a href="optimal-control.html#cb23-9" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">onoff</span>(t[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">2</span>, pars<span class="sc">$</span>M, ton, toff)</span>
-<span id="cb23-10"><a href="optimal-control.html#cb23-10" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars, <span class="at">piecewise =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb23-11"><a href="optimal-control.html#cb23-11" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="cf">if</span> (st<span class="sc">$</span>escaped) <span class="cn">Inf</span> <span class="cf">else</span></span>
-<span id="cb23-12"><a href="optimal-control.html#cb23-12" tabindex="-1"></a>    <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> st<span class="sc">$</span>T, h) <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> h <span class="sc">*</span> <span class="fu">sum</span>(u<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb23-13"><a href="optimal-control.html#cb23-13" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">u =</span> u, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">escaped =</span> st<span class="sc">$</span>escaped, <span class="at">J =</span> J,</span>
-<span id="cb23-14"><a href="optimal-control.html#cb23-14" tabindex="-1"></a>       <span class="at">dose =</span> h <span class="sc">*</span> <span class="fu">sum</span>(u))</span>
-<span id="cb23-15"><a href="optimal-control.html#cb23-15" tabindex="-1"></a>}</span></code></pre></div>
-<div class="figure"><span style="display:block;" id="fig:oc-kuz-onoff"></span>
-<img src="_main_files/figure-html/oc-kuz-onoff-1.png" alt="ON--OFF chemotherapy for the simplified Kuznetsov model with $\tau_{\mathrm{on}}=0.5$. Left: tumor cells for three OFF times; the dashed curve is the optimal control. Right: objective $J$ of the ON--OFF schedule as a function of the OFF time, with the optimal value $J(u^*)$ dashed; for OFF times in the shaded region the tumor escapes and $J=\infty$." width="816" />
+<div id="sec:oc-linear" class="section level3 hasAnchor" number="5.5.4">
+<h3><span class="header-section-number">5.5.4</span> Optimal control with a linear treatment cost<a href="optimal-control.html#sec:oc-linear" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Example <a href="optimal-control.html#exm:oc-kuz-linear">5.6</a> noted that a linear treatment cost leads to bang-bang controls, in which the dose is either full or zero. We now compute this control for the Kuznetsov model and compare it with the optimal control of Example <a href="optimal-control.html#exm:oc-kuz-fbsm">5.19</a>. We replace the treatment term <span class="math inline">\(\frac{B}{2}u^2\)</span> by <span class="math inline">\(\frac{B}{2}u\)</span>, so that both costs equal <span class="math inline">\(B/2\)</span> per time unit at full dose, and minimize</p>
+<p><span class="math display">\[J_{\mathrm{lin}}(u)=\int_0^{t_f}\Bigl(A\,T(t)+\frac{B}{2}\,u(t)\Bigr)\,dt .\]</span></p>
+<p>The state and adjoint equations are unchanged, because the treatment cost does not depend on the states. The Hamiltonian is now linear in <span class="math inline">\(u\)</span>, and minimizing it over <span class="math inline">\([0,M]\)</span> gives</p>
+<p><span class="math display">\[u^*(t)=
+\begin{cases}
+M, &amp; \varphi(t)&lt;0,\\
+0, &amp; \varphi(t)&gt;0,
+\end{cases}
+\qquad
+\varphi(t)=\frac{B}{2}-\delta\,\lambda_T(t)\,T(t),\]</span></p>
+<p>where <span class="math inline">\(\varphi\)</span> is the <em>switching function</em>. On an interval where <span class="math inline">\(\varphi\equiv0\)</span> the minimization condition does not determine <span class="math inline">\(u^*\)</span>, and the control may take intermediate values; such an interval is a <em>singular arc</em>. The code below uses the safeguarded sweep with this update; the update direction is again a descent direction, because the new control minimizes <span class="math inline">\(\varphi\,u\)</span> over <span class="math inline">\([0,M]\)</span>.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="optimal-control.html#cb22-1" tabindex="-1"></a>kuz_cost_lin <span class="ot">&lt;-</span> <span class="cf">function</span>(T, u, h, pars) {</span>
+<span id="cb22-2"><a href="optimal-control.html#cb22-2" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(T)) <span class="fu">return</span>(<span class="cn">Inf</span>)</span>
+<span id="cb22-3"><a href="optimal-control.html#cb22-3" tabindex="-1"></a>  <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> T <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">*</span> u, h)</span>
+<span id="cb22-4"><a href="optimal-control.html#cb22-4" tabindex="-1"></a>}</span>
+<span id="cb22-5"><a href="optimal-control.html#cb22-5" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="optimal-control.html#cb22-6" tabindex="-1"></a>fbsm_kuz_bb <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">4</span>, <span class="at">max_iter =</span> <span class="dv">300</span>,</span>
+<span id="cb22-7"><a href="optimal-control.html#cb22-7" tabindex="-1"></a>                        <span class="at">theta0 =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb22-8"><a href="optimal-control.html#cb22-8" tabindex="-1"></a>  h <span class="ot">&lt;-</span> pars<span class="sc">$</span>tf <span class="sc">/</span> n</span>
+<span id="cb22-9"><a href="optimal-control.html#cb22-9" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb22-10"><a href="optimal-control.html#cb22-10" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">rep</span>(pars<span class="sc">$</span>M, n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb22-11"><a href="optimal-control.html#cb22-11" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
+<span id="cb22-12"><a href="optimal-control.html#cb22-12" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb22-13"><a href="optimal-control.html#cb22-13" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> theta0</span>
+<span id="cb22-14"><a href="optimal-control.html#cb22-14" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="optimal-control.html#cb22-15" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>max_iter) {</span>
+<span id="cb22-16"><a href="optimal-control.html#cb22-16" tabindex="-1"></a>    adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb22-17"><a href="optimal-control.html#cb22-17" tabindex="-1"></a>    phi <span class="ot">&lt;-</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T</span>
+<span id="cb22-18"><a href="optimal-control.html#cb22-18" tabindex="-1"></a>    du <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(phi <span class="sc">&lt;</span> <span class="dv">0</span>, pars<span class="sc">$</span>M, <span class="dv">0</span>) <span class="sc">-</span> u</span>
+<span id="cb22-19"><a href="optimal-control.html#cb22-19" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">sum</span>(<span class="fu">abs</span>(du)) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">sum</span>(<span class="fu">abs</span>(u)), <span class="dv">1</span>e<span class="sc">-</span><span class="dv">12</span>) <span class="sc">&lt;</span> tol) <span class="cf">break</span></span>
+<span id="cb22-20"><a href="optimal-control.html#cb22-20" tabindex="-1"></a></span>
+<span id="cb22-21"><a href="optimal-control.html#cb22-21" tabindex="-1"></a>    <span class="cf">repeat</span> {</span>
+<span id="cb22-22"><a href="optimal-control.html#cb22-22" tabindex="-1"></a>      u_try  <span class="ot">&lt;-</span> u <span class="sc">+</span> theta <span class="sc">*</span> du</span>
+<span id="cb22-23"><a href="optimal-control.html#cb22-23" tabindex="-1"></a>      st_try <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u_try, h, pars)</span>
+<span id="cb22-24"><a href="optimal-control.html#cb22-24" tabindex="-1"></a>      J_try  <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st_try<span class="sc">$</span>T, u_try, h, pars)</span>
+<span id="cb22-25"><a href="optimal-control.html#cb22-25" tabindex="-1"></a>      <span class="cf">if</span> (J_try <span class="sc">&lt;</span> J <span class="sc">||</span> theta <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>) <span class="cf">break</span></span>
+<span id="cb22-26"><a href="optimal-control.html#cb22-26" tabindex="-1"></a>      theta <span class="ot">&lt;-</span> theta <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb22-27"><a href="optimal-control.html#cb22-27" tabindex="-1"></a>    }</span>
+<span id="cb22-28"><a href="optimal-control.html#cb22-28" tabindex="-1"></a>    <span class="cf">if</span> (J_try <span class="sc">&gt;=</span> J) <span class="cf">break</span></span>
+<span id="cb22-29"><a href="optimal-control.html#cb22-29" tabindex="-1"></a></span>
+<span id="cb22-30"><a href="optimal-control.html#cb22-30" tabindex="-1"></a>    u <span class="ot">&lt;-</span> u_try; st <span class="ot">&lt;-</span> st_try; J <span class="ot">&lt;-</span> J_try</span>
+<span id="cb22-31"><a href="optimal-control.html#cb22-31" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">min</span>(theta0, <span class="dv">2</span> <span class="sc">*</span> theta)</span>
+<span id="cb22-32"><a href="optimal-control.html#cb22-32" tabindex="-1"></a>  }</span>
+<span id="cb22-33"><a href="optimal-control.html#cb22-33" tabindex="-1"></a></span>
+<span id="cb22-34"><a href="optimal-control.html#cb22-34" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb22-35"><a href="optimal-control.html#cb22-35" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">u =</span> u,</span>
+<span id="cb22-36"><a href="optimal-control.html#cb22-36" tabindex="-1"></a>       <span class="at">phi =</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T, <span class="at">J =</span> J, <span class="at">iterations =</span> it)</span>
+<span id="cb22-37"><a href="optimal-control.html#cb22-37" tabindex="-1"></a>}</span>
+<span id="cb22-38"><a href="optimal-control.html#cb22-38" tabindex="-1"></a></span>
+<span id="cb22-39"><a href="optimal-control.html#cb22-39" tabindex="-1"></a>pars_lin <span class="ot">&lt;-</span> kuz_par</span>
+<span id="cb22-40"><a href="optimal-control.html#cb22-40" tabindex="-1"></a>pars_lin<span class="sc">$</span>B <span class="ot">&lt;-</span> kuz_par<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb22-41"><a href="optimal-control.html#cb22-41" tabindex="-1"></a>kuz_bb <span class="ot">&lt;-</span> <span class="fu">fbsm_kuz_bb</span>(pars_lin)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:oc-kuz-bb"></span>
+<img src="_main_files/figure-html/oc-kuz-bb-1.png" alt="Optimal control of the simplified Kuznetsov model with the quadratic treatment cost (solid) and with the linear treatment cost (dashed), with equal cost at full dose. Left: dose. Middle: tumor cells. Right: effector cells." width="816" />
 <p class="caption">
-Figure 5.4: ON–OFF chemotherapy for the simplified Kuznetsov model with <span class="math inline">\(\tau_{\mathrm{on}}=0.5\)</span>. Left: tumor cells for three OFF times; the dashed curve is the optimal control. Right: objective <span class="math inline">\(J\)</span> of the ON–OFF schedule as a function of the OFF time, with the optimal value <span class="math inline">\(J(u^*)\)</span> dashed; for OFF times in the shaded region the tumor escapes and <span class="math inline">\(J=\infty\)</span>.
+Figure 5.4: Optimal control of the simplified Kuznetsov model with the quadratic treatment cost (solid) and with the linear treatment cost (dashed), with equal cost at full dose. Left: dose. Middle: tumor cells. Right: effector cells.
 </p>
 </div>
-<p>Figure <a href="optimal-control.html#fig:oc-kuz-onoff">5.4</a> shows the results for <span class="math inline">\(\tau_{\mathrm{on}}=0.5\)</span>, about 4.5 days at full dose. Continuous treatment (<span class="math inline">\(\tau_{\mathrm{off}}=0\)</span>) costs <span class="math inline">\(J=558.4\)</span>, mostly because of the drug. Short pauses lower the cost: the best ON–OFF schedule pauses for <span class="math inline">\(\tau_{\mathrm{off}}=0.45\)</span> (about 4 days) and gives <span class="math inline">\(J=437.1\)</span>, using 10.6 units of drug. Longer pauses let the tumor regrow between doses, and <span class="math inline">\(J\)</span> rises steeply. For <span class="math inline">\(\tau_{\mathrm{off}}&gt;2.09\)</span> (about 19 days) the tumor regrows past the region that the immune system controls during each pause, and it escapes. The optimal control (Example <a href="optimal-control.html#exm:oc-kuz-fbsm">5.19</a>) gives <span class="math inline">\(J(u^*)=259.65\)</span>, which is 41% lower than the best ON–OFF schedule, with 6.1 units of drug. As Example <a href="optimal-control.html#exm:oc-kuz-optimal">5.4</a> predicts, no ON–OFF schedule beats it. Things to explore with the app:</p>
+<p>Figure <a href="optimal-control.html#fig:oc-kuz-bb">5.4</a> compares the two controls. With the linear cost, the optimal treatment starts with the full dose until <span class="math inline">\(t\approx 1.1\)</span>, as a bang-bang control would. It then does not switch off: the switching function stays at zero, and the dose drops to about 0.62 and then decreases gradually along a singular arc until <span class="math inline">\(t\approx 6.8\)</span>. Treatment then stops while the effector cells control the tumor, and a short second course follows near the end. The linear cost does not penalize large doses more than small ones, so it gives less drug overall: 3.41 units, against 6.10 units with the quadratic cost. The price is a larger tumor, with an average of 11.39 units instead of 9.36. The two objective functionals measure treatment differently, so their values <span class="math inline">\(J\)</span> cannot be compared directly; the comparison is by tumor size and total drug. This example also shows that a linear cost does not guarantee a pure ON–OFF schedule: singular arcs can occur, and for this model they make up much of the treatment.</p>
+<p>The interactive example below computes both optimal controls for the parameters chosen with the sliders. It runs in the web version of the book.</p>
+<div id="cmp-example">
+<p>
+Adjust the parameters below to compare the optimal control with the quadratic treatment cost (B/2) u² and the optimal control with the linear treatment cost (B/2) u. Both cost the same, B/2 per time unit, at full dose.
+</p>
+<p><label>Treatment weight (B):
+<span id="cmp-B-value">50</span></label>
+<input type="range" id="cmp-B" min="10" max="150"
+       step="10" value="50"></p>
+<p><br></p>
+<p><label>Maximum dose (M):
+<span id="cmp-M-value">1</span></label>
+<input type="range" id="cmp-M" min="0.5" max="2"
+       step="0.1" value="1"></p>
+<p><br></p>
+<p><label>Drug kill rate (δ):
+<span id="cmp-delta-value">2</span></label>
+<input type="range" id="cmp-delta" min="0.5" max="4"
+       step="0.25" value="2"></p>
+<p><br></p>
+<p><label>Initial tumor (T<sub>0</sub>):
+<span id="cmp-T0-value">50</span></label>
+<input type="range" id="cmp-T0" min="10" max="150"
+       step="5" value="50"></p>
+<p><br></p>
+<p><label>Treatment duration (t<sub>f</sub>):
+<span id="cmp-tf-value">20</span></label>
+<input type="range" id="cmp-tf" min="5" max="30"
+       step="1" value="20"></p>
+<p id="cmp-results">
+</p>
+<div id="cmp-dose" style="width:100%; height:300px;">
+
+</div>
+<div id="cmp-tumor" style="width:100%; height:300px;">
+
+</div>
+<div id="cmp-effector" style="width:100%; height:300px;">
+
+</div>
+<button type="button" id="cmp-reset">
+Reset parameters
+</button>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+(function() {
+
+    const base = {
+        s: 0.1181, p: 1.131, g: 20.19, m: 0.00311,
+        d: 0.3743, a: 1.636, A: 1, E0: 0.1181 / 0.3743
+    };
+    const Tfail = 1e4;
+
+    function rhs(E, T, u, P) {
+        return [
+            P.s + P.p * E * T / (P.g + T) - P.m * E * T - P.d * E,
+            P.a * T - E * T - P.delta * u * T
+        ];
+    }
+
+    function adj(E, T, lE, lT, u, P) {
+        return [
+            -lE * (P.p * T / (P.g + T) - P.m * T - P.d) + lT * T,
+            -P.A - lE * (P.p * P.g * E / ((P.g + T) * (P.g + T)) - P.m * E)
+                 - lT * (P.a - E - P.delta * u)
+        ];
+    }
+
+    function step(E, T, u1, um, u2, h, P) {
+        const k1 = rhs(E, T, u1, P);
+        const k2 = rhs(E + h * k1[0] / 2, T + h * k1[1] / 2, um, P);
+        const k3 = rhs(E + h * k2[0] / 2, T + h * k2[1] / 2, um, P);
+        const k4 = rhs(E + h * k3[0], T + h * k3[1], u2, P);
+        return [
+            E + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+            T + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        ];
+    }
+
+    function forward(u, h, P, piecewise) {
+        const n = piecewise ? u.length : u.length - 1;
+        const E = new Array(n + 1).fill(NaN);
+        const T = new Array(n + 1).fill(NaN);
+        E[0] = P.E0; T[0] = P.T0;
+        let escaped = false;
+        for (let i = 0; i < n; i++) {
+            const x = piecewise
+                ? step(E[i], T[i], u[i], u[i], u[i], h, P)
+                : step(E[i], T[i], u[i], (u[i] + u[i + 1]) / 2, u[i + 1], h, P);
+            if (!isFinite(x[1]) || x[1] > Tfail) { escaped = true; break; }
+            E[i + 1] = x[0]; T[i + 1] = x[1];
+        }
+        return {E, T, escaped};
+    }
+
+    function backward(E, T, u, h, P) {
+        const n = u.length - 1;
+        const lE = new Array(n + 1).fill(0);
+        const lT = new Array(n + 1).fill(0);
+        for (let i = n; i > 0; i--) {
+            const um = (u[i] + u[i - 1]) / 2;
+            const Em = (E[i] + E[i - 1]) / 2, Tm = (T[i] + T[i - 1]) / 2;
+            const k1 = adj(E[i], T[i], lE[i], lT[i], u[i], P);
+            const k2 = adj(Em, Tm, lE[i] - h * k1[0] / 2, lT[i] - h * k1[1] / 2, um, P);
+            const k3 = adj(Em, Tm, lE[i] - h * k2[0] / 2, lT[i] - h * k2[1] / 2, um, P);
+            const k4 = adj(E[i - 1], T[i - 1], lE[i] - h * k3[0], lT[i] - h * k3[1], u[i - 1], P);
+            lE[i - 1] = lE[i] - h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+            lT[i - 1] = lT[i] - h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+        }
+        return {lE, lT};
+    }
+
+    function trap(y, h) {
+        let s = 0;
+        for (let i = 0; i < y.length; i++) s += y[i];
+        return h * (s - (y[0] + y[y.length - 1]) / 2);
+    }
+
+    function cost(T, u, h, P) {
+        if (T.some(v => isNaN(v))) return Infinity;
+        return trap(T.map((v, i) => P.A * v + P.B / 2 * u[i] * u[i]), h);
+    }
+
+    function costLin(T, u, h, P) {
+        if (T.some(v => isNaN(v))) return Infinity;
+        return trap(T.map((v, i) => P.A * v + P.B * u[i]), h);
+    }
+
+    function optimalQuadratic(P) {
+        const n = Math.round(25 * P.tf);
+        const h = P.tf / n;
+        const t = Array.from({length: n + 1}, (_, i) => i * h);
+        let u = new Array(n + 1).fill(P.M);
+        let st = forward(u, h, P, false);
+        let J = cost(st.T, u, h, P);
+        let theta = 0.5;
+        for (let it = 0; it < 500; it++) {
+            const a = backward(st.E, st.T, u, h, P);
+            const du = u.map((v, i) =>
+                Math.min(P.M, Math.max(0, P.delta * a.lT[i] * st.T[i] / P.B)) - v);
+            const change = du.reduce((s, v) => s + Math.abs(v), 0) /
+                Math.max(u.reduce((s, v) => s + Math.abs(v), 0), 1e-12);
+            if (change < 1e-3) break;
+            let uTry, stTry, JTry;
+            while (true) {
+                uTry = u.map((v, i) => v + theta * du[i]);
+                stTry = forward(uTry, h, P, false);
+                JTry = cost(stTry.T, uTry, h, P);
+                if (JTry < J || theta < 1e-8) break;
+                theta /= 2;
+            }
+            if (JTry >= J) break;
+            u = uTry; st = stTry; J = JTry;
+            theta = Math.min(0.5, 2 * theta);
+        }
+        return {t, u, E: st.E, T: st.T, J, escaped: !isFinite(J),
+                dose: trap(u, h)};
+    }
+
+    function optimalLinear(P) {
+        const n = Math.round(25 * P.tf);
+        const h = P.tf / n;
+        const t = Array.from({length: n + 1}, (_, i) => i * h);
+        let u = new Array(n + 1).fill(P.M);
+        let st = forward(u, h, P, false);
+        let J = costLin(st.T, u, h, P);
+        let theta = 0.5;
+        for (let it = 0; it < 300; it++) {
+            const a = backward(st.E, st.T, u, h, P);
+            const du = u.map((v, i) =>
+                (P.B - P.delta * a.lT[i] * st.T[i] < 0 ? P.M : 0) - v);
+            const change = du.reduce((s, v) => s + Math.abs(v), 0) /
+                Math.max(u.reduce((s, v) => s + Math.abs(v), 0), 1e-12);
+            if (change < 1e-3) break;
+            let uTry, stTry, JTry;
+            while (true) {
+                uTry = u.map((v, i) => v + theta * du[i]);
+                stTry = forward(uTry, h, P, false);
+                JTry = costLin(stTry.T, uTry, h, P);
+                if (JTry < J || theta < 1e-8) break;
+                theta /= 2;
+            }
+            if (JTry >= J) break;
+            u = uTry; st = stTry; J = JTry;
+            theta = Math.min(0.5, 2 * theta);
+        }
+        const a = backward(st.E, st.T, u, h, P);
+        const phi = a.lT.map((v, i) => P.B - P.delta * v * st.T[i]);
+        return {t, u, E: st.E, T: st.T, phi, J, escaped: !isFinite(J), dose: trap(u, h)};
+    }
+
+    function parameter(name) {
+        const value = Number(document.getElementById("cmp-" + name).value);
+        document.getElementById("cmp-" + name + "-value").textContent = value;
+        return value;
+    }
+
+    function summary(label, sol, tf) {
+        if (sol.escaped) return label + ": the tumor escapes";
+        const h = sol.t[1] - sol.t[0];
+        return label + ": total drug " + sol.dose.toFixed(2) +
+            ", average tumor " + (trap(sol.T, h) / tf).toFixed(2) +
+            ", final tumor " + sol.T[sol.T.length - 1].toFixed(2);
+    }
+
+    function update() {
+        const P = Object.assign({}, base, {
+            B: parameter("B"), M: parameter("M"), delta: parameter("delta"),
+            T0: parameter("T0"), tf: parameter("tf")
+        });
+        const quad = optimalQuadratic(P);
+        const lin = optimalLinear(Object.assign({}, P, {B: P.B / 2}));
+        const config = {responsive: true};
+
+        Plotly.react("cmp-dose", [
+            {x: quad.t, y: quad.u, name: "Quadratic cost", mode: "lines",
+             line: {color: "orange"}},
+            {x: lin.t, y: lin.u, name: "Linear cost (bang-bang)", mode: "lines",
+             line: {color: "red", dash: "dash"}}
+        ], {
+            title: "Optimal dose",
+            xaxis: {title: "Time (1 unit ≈ 9 days)"},
+            yaxis: {title: "u(t)", range: [0, P.M * 1.1]}
+        }, config);
+
+        Plotly.react("cmp-tumor", [
+            {x: quad.t, y: quad.T, name: "Quadratic cost", mode: "lines",
+             line: {color: "orange"}},
+            {x: lin.t, y: lin.T, name: "Linear cost (bang-bang)", mode: "lines",
+             line: {color: "red", dash: "dash"}}
+        ], {
+            title: "Tumor cells",
+            xaxis: {title: "Time"},
+            yaxis: {title: "T(t)", type: "log"}
+        }, config);
+
+        Plotly.react("cmp-effector", [
+            {x: quad.t, y: quad.E, name: "Quadratic cost", mode: "lines",
+             line: {color: "orange"}},
+            {x: lin.t, y: lin.E, name: "Linear cost (bang-bang)", mode: "lines",
+             line: {color: "red", dash: "dash"}}
+        ], {
+            title: "Effector cells",
+            xaxis: {title: "Time"},
+            yaxis: {title: "E(t)"}
+        }, config);
+
+        document.getElementById("cmp-results").innerHTML =
+            summary("Quadratic cost", quad, P.tf) + "<br>" +
+            summary("Linear cost", lin, P.tf);
+    }
+
+    const names = ["B", "M", "delta", "T0", "tf"];
+    const defaults = [50, 1, 2, 50, 20];
+
+    names.forEach(name => {
+        document.getElementById("cmp-" + name).addEventListener("change", update);
+    });
+
+    document.getElementById("cmp-reset").addEventListener("click", function() {
+        names.forEach((name, i) => {
+            document.getElementById("cmp-" + name).value = defaults[i];
+        });
+        update();
+    });
+
+    update();
+
+})();
+</script>
+<div id="kuz-example">
+<p>
+Adjust the parameters below to compare an ON–OFF chemotherapy schedule with the optimal control for the simplified Kuznetsov model.
+</p>
+<p><label>OFF time (τ<sub>off</sub>):
+<span id="kuz-toff-value">0.45</span></label>
+<input type="range" id="kuz-toff" min="0" max="4"
+       step="0.05" value="0.45"></p>
+<p><br></p>
+<p><label>ON time (τ<sub>on</sub>):
+<span id="kuz-ton-value">0.5</span></label>
+<input type="range" id="kuz-ton" min="0.25" max="2"
+       step="0.25" value="0.5"></p>
+<p><br></p>
+<p><label>Maximum dose (M):
+<span id="kuz-M-value">1</span></label>
+<input type="range" id="kuz-M" min="0.5" max="2"
+       step="0.1" value="1"></p>
+<p><br></p>
+<p><label>Drug kill rate (δ):
+<span id="kuz-delta-value">2</span></label>
+<input type="range" id="kuz-delta" min="0.5" max="4"
+       step="0.25" value="2"></p>
+<p><br></p>
+<p><label>Initial tumor (T<sub>0</sub>):
+<span id="kuz-T0-value">50</span></label>
+<input type="range" id="kuz-T0" min="10" max="150"
+       step="5" value="50"></p>
+<p><br></p>
+<p><label>Treatment weight (B):
+<span id="kuz-B-value">50</span></label>
+<input type="range" id="kuz-B" min="10" max="150"
+       step="10" value="50"></p>
+<p><br></p>
+<p><label>Treatment duration (t<sub>f</sub>):
+<span id="kuz-tf-value">20</span></label>
+<input type="range" id="kuz-tf" min="5" max="30"
+       step="1" value="20"></p>
+<p id="kuz-results">
+</p>
+<div id="kuz-tumor" style="width:100%; height:350px;">
+
+</div>
+<div id="kuz-dose" style="width:100%; height:300px;">
+
+</div>
+<div id="kuz-effector" style="width:100%; height:300px;">
+
+</div>
+<div id="kuz-cost" style="width:100%; height:350px;">
+
+</div>
+<button type="button" id="kuz-reset">
+Reset parameters
+</button>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+(function() {
+
+    const base = {
+        s: 0.1181, p: 1.131, g: 20.19, m: 0.00311,
+        d: 0.3743, a: 1.636, A: 1, E0: 0.1181 / 0.3743
+    };
+    const Tfail = 1e4;
+
+    function rhs(E, T, u, P) {
+        return [
+            P.s + P.p * E * T / (P.g + T) - P.m * E * T - P.d * E,
+            P.a * T - E * T - P.delta * u * T
+        ];
+    }
+
+    function adj(E, T, lE, lT, u, P) {
+        return [
+            -lE * (P.p * T / (P.g + T) - P.m * T - P.d) + lT * T,
+            -P.A - lE * (P.p * P.g * E / ((P.g + T) * (P.g + T)) - P.m * E)
+                 - lT * (P.a - E - P.delta * u)
+        ];
+    }
+
+    function step(E, T, u1, um, u2, h, P) {
+        const k1 = rhs(E, T, u1, P);
+        const k2 = rhs(E + h * k1[0] / 2, T + h * k1[1] / 2, um, P);
+        const k3 = rhs(E + h * k2[0] / 2, T + h * k2[1] / 2, um, P);
+        const k4 = rhs(E + h * k3[0], T + h * k3[1], u2, P);
+        return [
+            E + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+            T + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        ];
+    }
+
+    function forward(u, h, P, piecewise) {
+        const n = piecewise ? u.length : u.length - 1;
+        const E = new Array(n + 1).fill(NaN);
+        const T = new Array(n + 1).fill(NaN);
+        E[0] = P.E0; T[0] = P.T0;
+        let escaped = false;
+        for (let i = 0; i < n; i++) {
+            const x = piecewise
+                ? step(E[i], T[i], u[i], u[i], u[i], h, P)
+                : step(E[i], T[i], u[i], (u[i] + u[i + 1]) / 2, u[i + 1], h, P);
+            if (!isFinite(x[1]) || x[1] > Tfail) { escaped = true; break; }
+            E[i + 1] = x[0]; T[i + 1] = x[1];
+        }
+        return {E, T, escaped};
+    }
+
+    function backward(E, T, u, h, P) {
+        const n = u.length - 1;
+        const lE = new Array(n + 1).fill(0);
+        const lT = new Array(n + 1).fill(0);
+        for (let i = n; i > 0; i--) {
+            const um = (u[i] + u[i - 1]) / 2;
+            const Em = (E[i] + E[i - 1]) / 2, Tm = (T[i] + T[i - 1]) / 2;
+            const k1 = adj(E[i], T[i], lE[i], lT[i], u[i], P);
+            const k2 = adj(Em, Tm, lE[i] - h * k1[0] / 2, lT[i] - h * k1[1] / 2, um, P);
+            const k3 = adj(Em, Tm, lE[i] - h * k2[0] / 2, lT[i] - h * k2[1] / 2, um, P);
+            const k4 = adj(E[i - 1], T[i - 1], lE[i] - h * k3[0], lT[i] - h * k3[1], u[i - 1], P);
+            lE[i - 1] = lE[i] - h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
+            lT[i - 1] = lT[i] - h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+        }
+        return {lE, lT};
+    }
+
+    function trap(y, h) {
+        let s = 0;
+        for (let i = 0; i < y.length; i++) s += y[i];
+        return h * (s - (y[0] + y[y.length - 1]) / 2);
+    }
+
+    function cost(T, u, h, P) {
+        if (T.some(v => isNaN(v))) return Infinity;
+        return trap(T.map((v, i) => P.A * v + P.B / 2 * u[i] * u[i]), h);
+    }
+
+    function onoffValue(t, M, ton, toff) {
+        if (toff <= 0) return M;
+        return (t % (ton + toff)) < ton ? M : 0;
+    }
+
+    function simulateOnOff(P, ton, toff) {
+        const h = 0.025;
+        const n = Math.round(P.tf / h);
+        const t = Array.from({length: n + 1}, (_, i) => i * h);
+        const u = Array.from({length: n}, (_, i) => onoffValue(t[i + 1] - h / 2, P.M, ton, toff));
+        const st = forward(u, h, P, true);
+        let J = Infinity;
+        if (!st.escaped) {
+            J = trap(st.T.map(v => P.A * v), h) + P.B / 2 * h * u.reduce((s, v) => s + v * v, 0);
+        }
+        const dose = h * u.reduce((s, v) => s + v, 0);
+        return {t, u, E: st.E, T: st.T, escaped: st.escaped, J, dose};
+    }
+
+    function optimalControl(P) {
+        const n = Math.round(25 * P.tf);
+        const h = P.tf / n;
+        const t = Array.from({length: n + 1}, (_, i) => i * h);
+        let u = new Array(n + 1).fill(P.M);
+        let st = forward(u, h, P, false);
+        let J = cost(st.T, u, h, P);
+        let theta = 0.5;
+        for (let it = 0; it < 500; it++) {
+            const a = backward(st.E, st.T, u, h, P);
+            const du = u.map((v, i) =>
+                Math.min(P.M, Math.max(0, P.delta * a.lT[i] * st.T[i] / P.B)) - v);
+            const change = du.reduce((s, v) => s + Math.abs(v), 0) /
+                Math.max(u.reduce((s, v) => s + Math.abs(v), 0), 1e-12);
+            if (change < 1e-3) break;
+            let uTry, stTry, JTry;
+            while (true) {
+                uTry = u.map((v, i) => v + theta * du[i]);
+                stTry = forward(uTry, h, P, false);
+                JTry = cost(stTry.T, uTry, h, P);
+                if (JTry < J || theta < 1e-8) break;
+                theta /= 2;
+            }
+            if (JTry >= J) break;
+            u = uTry; st = stTry; J = JTry;
+            theta = Math.min(0.5, 2 * theta);
+        }
+        return {t, u, E: st.E, T: st.T, J, escaped: !isFinite(J),
+                dose: trap(u, h)};
+    }
+
+    function parameter(name) {
+        const value = Number(document.getElementById("kuz-" + name).value);
+        document.getElementById("kuz-" + name + "-value").textContent = value;
+        return value;
+    }
+
+    let optKey = null, opt = null, curveKey = null, curve = null;
+
+    function update() {
+        const toff = parameter("toff"), ton = parameter("ton");
+        const P = Object.assign({}, base, {
+            M: parameter("M"), delta: parameter("delta"),
+            T0: parameter("T0"), B: parameter("B"), tf: parameter("tf")
+        });
+
+        const key = [P.M, P.delta, P.T0, P.B, P.tf].join(",");
+        if (key !== optKey) { opt = optimalControl(P); optKey = key; }
+        const ckey = key + "," + ton;
+        if (ckey !== curveKey) {
+            const offs = Array.from({length: 81}, (_, i) => i * 0.05);
+            curve = {offs, J: offs.map(o => simulateOnOff(P, ton, o).J)};
+            curveKey = ckey;
+        }
+        const run = simulateOnOff(P, ton, toff);
+        const config = {responsive: true};
+
+        Plotly.react("kuz-tumor", [
+            {x: run.t, y: run.T, name: "ON–OFF schedule", mode: "lines",
+             line: {color: "blue"}},
+            {x: opt.t, y: opt.T, name: "Optimal control", mode: "lines",
+             line: {color: "orange", dash: "dash"}}
+        ], {
+            title: "Tumor cells",
+            xaxis: {title: "Time (1 unit ≈ 9 days)"},
+            yaxis: {title: "T(t)", type: "log"}
+        }, config);
+
+        Plotly.react("kuz-dose", [
+            {x: run.t.slice(1).map(v => v - 0.0125), y: run.u,
+             name: "ON–OFF schedule", mode: "lines", line: {color: "blue", shape: "hv"}},
+            {x: opt.t, y: opt.u, name: "Optimal control", mode: "lines",
+             line: {color: "orange"}}
+        ], {
+            title: "Dose",
+            xaxis: {title: "Time"},
+            yaxis: {title: "u(t)", range: [0, P.M * 1.1]}
+        }, config);
+
+        Plotly.react("kuz-effector", [
+            {x: run.t, y: run.E, name: "ON–OFF schedule", mode: "lines",
+             line: {color: "blue"}},
+            {x: opt.t, y: opt.E, name: "Optimal control", mode: "lines",
+             line: {color: "orange", dash: "dash"}}
+        ], {
+            title: "Effector cells",
+            xaxis: {title: "Time"},
+            yaxis: {title: "E(t)"}
+        }, config);
+
+        const finite = curve.J.map(v => isFinite(v) ? v : null);
+        Plotly.react("kuz-cost", [
+            {x: curve.offs, y: finite, name: "ON–OFF schedules", mode: "lines",
+             line: {color: "blue"}},
+            {x: [toff], y: [isFinite(run.J) ? run.J : null], name: "Current OFF time",
+             mode: "markers", marker: {color: "blue", size: 10}},
+            {x: [0, 4], y: [opt.J, opt.J], name: "Optimal control", mode: "lines",
+             line: {color: "orange", dash: "dash"}}
+        ], {
+            title: "Objective J against OFF time (gaps: tumor escapes)",
+            xaxis: {title: "OFF time"},
+            yaxis: {title: "J", type: "log"}
+        }, config);
+
+        document.getElementById("kuz-results").innerHTML =
+            "ON–OFF schedule: " +
+            (run.escaped ? "<b>tumor escapes</b>"
+                         : "J = " + run.J.toFixed(1) + ", total drug " + run.dose.toFixed(2)) +
+            "<br>Optimal control: " +
+            (opt.escaped ? "no admissible schedule found"
+                         : "J = " + opt.J.toFixed(1) + ", total drug " + opt.dose.toFixed(2));
+    }
+
+    const names = ["toff", "ton", "M", "delta", "T0", "B", "tf"];
+    const defaults = [0.45, 0.5, 1, 2, 50, 50, 20];
+
+    names.forEach(name => {
+        document.getElementById("kuz-" + name).addEventListener("input", update);
+    });
+
+    document.getElementById("kuz-reset").addEventListener("click", function() {
+        names.forEach((name, i) => {
+            document.getElementById("kuz-" + name).value = defaults[i];
+        });
+        update();
+    });
+
+    update();
+
+})();
+</script>
+<p>Things to explore with the interactive example:</p>
 <ol style="list-style-type: decimal">
-<li>Move the OFF time from 0 to 4 and find the threshold beyond which the tumor escapes. How many days is it?</li>
-<li>Why is the cost high for very short pauses, even though the tumor is smallest there?</li>
-<li>Set the ON time to 1. Does the escape threshold move? Is the best ON–OFF schedule better or worse than with an ON time of 0.5?</li>
-<li>Increase <span class="math inline">\(T_0\)</span> to 100, or <span class="math inline">\(E_0\)</span> to 1. How do the threshold and the best OFF time change, and why?</li>
-<li>Compare the optimal control with the ON–OFF schedule. When does the optimal control pause, and what are the effector cells doing then?</li>
+<li>Increase <span class="math inline">\(B\)</span>. Which control reduces the drug more, and how does the tumor respond?</li>
+<li>Find the singular arc in the dashed dose curve. How long does it last, and what is the dose on it?</li>
+<li>Lower the drug kill rate <span class="math inline">\(\delta\)</span>. Does the singular arc remain?</li>
+<li>Increase <span class="math inline">\(T_0\)</span> to 100. How do the two controls differ at the start of treatment?</li>
+<li>Compare the effector cells. When does each control pause, and what is the immune response doing then?</li>
 </ol>
 
 </div>
