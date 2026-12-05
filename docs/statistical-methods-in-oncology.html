@@ -709,7 +709,7 @@ f_X(x)=\frac{1}{\sqrt{2\pi \sigma^2}}
 \qquad -\infty&lt;x&lt;\infty.
 \]</span></p>
 <p>The expected value and variance are <span class="math inline">\(E(X)=\mu\)</span> and <span class="math inline">\(\operatorname{Var}(X)=\sigma^2.\)</span></p>
-<p>If <span class="math inline">\(X \sim N(\mu, sigma^2)\)</span>, then <span class="math inline">\(Z = \frac{X-\mu}{\sigma} \sim N(0,1)\)</span>. We say <span class="math inline">\(Z\)</span> follows a standard normal distribution.</p>
+<p>If <span class="math inline">\(X \sim N(\mu, \sigma^2)\)</span>, then <span class="math inline">\(Z = \frac{X-\mu}{\sigma} \sim N(0,1)\)</span>. We say <span class="math inline">\(Z\)</span> follows a standard normal distribution.</p>
 <p>Also, if <span class="math inline">\(X_1,X_2,...,X_n\)</span> are normal random variables, then <span class="math inline">\(\sum_{i=1}^n {c_i X_i}\)</span> is also a normal random variable, where <span class="math inline">\(c_1,c_2,...,c_n \in \mathbb{R}\)</span>. That is, a linear combination of normal random variables is also normal.</p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:normal-distributions"></span>
 <img src="_main_files/figure-html/normal-distributions-1.png" alt="Normal distributions with different means and variances." width="768" />
@@ -2206,6 +2206,13 @@ coef(model)
 \frac{\exp(-5.0296+1.9798x_i)}
 {1+\exp(-5.0296+1.9798x_i)}.
 \]</span></p>
+<p>We can see the fitted regression curve below.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:prostate-logistic-plot-fitted"></span>
+<img src="_main_files/figure-html/prostate-logistic-plot-fitted-1.png" alt="Relationship between log tumour volume and seminal vesicle invasion with the fitted logistic regression curve." width="960" />
+<p class="caption">
+Figure 6.8: Relationship between log tumour volume and seminal vesicle invasion with the fitted logistic regression curve.
+</p>
+</div>
 </div>
 <div id="interpretation-of-regression-coefficients-1" class="section level3 hasAnchor" number="6.4.3">
 <h3><span class="header-section-number">6.4.3</span> Interpretation of Regression Coefficients<a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>

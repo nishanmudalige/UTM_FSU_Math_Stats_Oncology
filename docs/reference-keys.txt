@@ -28,6 +28,7 @@ fig:f-distributions
 fig:prostate-regression
 fig:prostate-diagnostics
 fig:prostate-logistic-plots
+fig:prostate-logistic-plot-fitted
 welcome
 introduction
 recommended-background
