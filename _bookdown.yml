@@ -8,6 +8,7 @@ rmd_files:
   - "Chapters/Kuznetsov.Rmd"
   - "Chapters/ABM-draft.Rmd"
   - "Chapters/Optimal-Control.Rmd"
+  - "Chapters/GameTheory.Rmd"
   - "Chapters/Statistical-Methods.Rmd"
   - "Chapters/sample2.Rmd"
   - "Chapters/references.Rmd"

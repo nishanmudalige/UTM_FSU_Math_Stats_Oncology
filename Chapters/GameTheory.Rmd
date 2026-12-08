@@ -1,0 +1,56 @@
+# Evolutionary Game Theory
+
+## What is Game Theory?
+Game theory emerged as a branch of mathematics designed to model strategic decision-making. The framework builds on the assumption that competing players act with rationality to maximize their outcomes. However, when biologists adapted these principles to create evolutionary game theory (EGT), they shifted their focus toward population adaptation. Rather than assuming players choose their moves, EGT evaluates how inherited traits compete and persist over time based on how common or rare other traits are within the same population. In the context of mathematical oncology, this framework transforms how we conceptualize tumor progression. Instead of viewing a tumor as a uniform mass of cells growing independently, EGT treats the tumor microenvironment as a dynamic ecosystem of competing cellular phenotypes.
+
+## 2 Player Game
+In a two-player game, we assume that each player has a set of choices they could make, $S$. The basic game varies the payoff in terms of cooperating or defecting with the other player, while not knowing the other player's choice. Figure 1 shows the payoff matrices for two types of traditional games: (a) Prisoner's Dilemma and (b) Snowdrift. Based on the respective payoffs for each player, they develop strategies on how to play.
+
+_insert Figure 1 here_
+
+Figure 1 shows the payoff matrix with the values for both players; however, notationally, it is common in symmetric games to only write the matrix with only the values for Player 1.
+
+In the Prisoner's Dilemma, two prisoners are given the opportunity to confess to a crime. If they both confess, they both serve one year in prison. If one confesses and the other doesn't, the confessor serves three years in prison while the defector serves no time. If neither confesses, they both serve two years. 
+
+In the Snowdrift game, you and a friend get your car trapped in a snowdrift. In order for the car to drive again, the snow must be cleared. If one or both of you cooperate, you both receive the same benefit. If both cooperate, you also pay half the cost (effort to clear the snow). If both defect, no one receives any benefit nor pays any cost. 
+
+### Nash Equilibria
+The Nash equilibrium arises if no single player has an incentive to unilaterally change their strategy. Effectively, the payoff from the selected strategy is greater than or equal to all other strategies.
+
+#### Pure Nash Equilibria
+In the Prisoner's Dilemma, we get a pure Nash equilibrium, meaning that both players choose one specific strategy. Taking a look at the payoff matrix for player 1: $\begin{pmatrix}1&3\\0&2\end{pmatrix}$. The bottom row (defecting) has a better payoff (lower prison time) regardless of the strategy by player 2. The same is true for player 2, so the Nash equilibrium for this game is that both players always defect or don't confess, giving both of them two years of jail time. 
+
+#### Mixed Nash Equilibria
+In the Snowdrift game, the Nash equilibrium actually becomes a mixture of strategies, hence the name Mixed Nash Equilibrium. The payoff matrix for player 1 is: $\begin{pmatrix}b-\frac{c}{2}&b-c\\b&0\end{pmatrix}$. Assuming $b>c>0$, it is better for player 1 to do the inverse of the actions of player 2. However, they are not privy to the actions of player 2 beforehand, so they must design a strategy for themselves. 
+
+We say that player 1 cooperates with probability $p$ and defects with probability $1-p$, and player 2 chooses to cooperate with probability $q$. The goal is to select $p$ such that player 2 is indifferent to selecting cooperate or defect. Indifferent means that the payoffs are the same regardless of strategy.
+
+To do this, we select player 1's $p$ by looking at the payoff for player 2. If player 2 selects cooperate, their payoff is: $p(b-\frac{c}{2})+(1-p)(b-c)$. If they choose to defect, the payoff is: $pb$. Now, we select $p$ such that these are equal. Solving that equation yields $p = \frac{2(c-b)}{c-2b}$. Since the game is symmetric, we get the same value for player 2's choice of $q$. 
+
+Thus, the mixed Nash equilibrium exists where both players cooperate at rate $\frac{2(c-b)}{c-2b}$.
+
+## Evolutionary Game Theory
+Evolutionary game theory (EGT) extends the idea of two-player games to an entire population, focused on how heritable characteristics change over successive generations. The key ideas are:
+
+* Characteristics are strategies, so players are hard-wired to play a certain way.
+* The population is a set of players and everyone is playing each other.
+* High payoffs result in increased reproductive success/survival. For now, we assume symmetric games.
+
+
+### Example in Cancer
+In this game, we will have two types of cells: normal cells (N) and tumor cells (T). Let $x$ be the proportion of tumor cells, $\frac{T}{T+N}$, and $1-x$ be the proportion of normal cells. The game being played is based on growth rate, $r$, and the cost to compete with other cells, $c$. The payoff matrix is:
+\begin{equation*}
+    \pi = \begin{pmatrix}r_T & r_T - c_T\\ r_N - c_N & r_N\end{pmatrix},
+\end{equation*}
+where $r_T>r_N$ so tumor cells have a growth advantage. 
+
+The average fitness of the tumor cells is made by multiplying $\pi_1$ by $(x,1-x)^T$, yielding $f_T(x) = (r_T-c_T)(1-x) + r_Tx$.
+
+The average fitness for the normal cells is found by looking at $\pi_2$, where we get $f_N(x) = (r_N-c_N)x + r_N(1-x)$. The average population for the fitness is $\bar{f}(x) = (1-x)f_N(x)+xf_T(x)$. 
+
+From these fitness equations, we can create a differential equation, known as a replicator equation, that details how the proportion of tumor cells changes in the population. The equation is found by subtracting the relative fitness and multiplying by the proportion of each cell type:
+\begin{equation}
+\frac{dx}{dt} = x(1-x)[f_T(x) - f_N(x)] = x(1-x)[(r_T-c_T)(1-x) + r_Tx -((r_N-c_N)x + r_N(1-x))].
+\end{equation}
+
+This differential equation has three equilibrium points, $x^* = 0,1$ and $x^* = -\frac{r_T - c_T - r_N+c_N}{c_T+c_N}$. The third equilibrium point exists between 0 and 1 given the following condition: $r_N - c_N > r_T - c_T > r_N - c_T - 2c_N$. If this condition is satisfied, the interior equilibrium point is stable. If $r_T - c_T$ is too high, tumor cells take over and $x^* = 1$ is stable. $x^* = 0$ can become stable if $r_T - c_T$ is too low.
