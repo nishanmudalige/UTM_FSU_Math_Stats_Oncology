@@ -73,11 +73,11 @@ Here, we translate these Lotka-Volterra tumour-immune dynamics into an **Agent-B
 
 > ### How to Run the Models
 >
+> - **Live In-Browser Simulator (No Setup Needed):** [Jump straight to the interactive `webR` simulator](#interactive-tumour-immune-simulator) embedded below to run this exact R model live in your browser, test clinical presets, and adjust parameters mid-simulation.
 > - **Running in R / RStudio:** Run each R code chunk in sequence (or click the green **Run** button at the top-right of each chunk in RStudio) to simulate the tumor microenvironment and generate the figures.
 > - **Interactive Plotly Controls:**
 >   - **Hover:** Move your cursor over any cell or line to inspect coordinates, remaining energy, and kill counts.
 >   - **Zoom & Pan:** Click and drag across the lattice to zoom into localized cell interactions; double-click anywhere to reset.
->   - **Time-Lapse Animation:** Under Scenario 1, click **Play** or scrub the **Time Step slider** to watch tumor growth, immune infiltration, and cell predation step-by-step.
 
 ### Model Formulation and Biological Parameters
 
@@ -630,85 +630,6 @@ plot_timeseries <- function(m) {
 }
 ```
 
-#### 3. Time-Lapse Animation Player (`plot_animated_simulation`)
-Click **Play** or scrub the **Time Slider** to watch tumor growth, immune infiltration, and cell destruction step-by-step.
-
-```{r plot-animated-fn}
-plot_animated_simulation <- function(m, n_steps = 30) {
-  records <- list()
-  
-  for (s in 1:n_steps) {
-    if (s > 1) model_step(m)
-    
-    tu  <- which(m$alive & m$type == TUMOUR)
-    tc  <- which(m$alive & m$type == TCELL)
-    lim <- exh_limit(m)
-    ex  <- tc[m$kills[tc] >= lim]
-    ac  <- tc[m$kills[tc] < lim]
-    
-    # Off-screen dummy rows ensure all 3 factor levels are initialized in every frame
-    dummy_df <- data.frame(
-      x = c(-10, -10, -10),
-      y = c(-10, -10, -10),
-      cell_type = factor(c("Tumour cells", "Active T cells", "Exhausted T cells"),
-                         levels = c("Tumour cells", "Active T cells", "Exhausted T cells")),
-      info = c("", "", ""),
-      step = s
-    )
-    records[[length(records) + 1]] <- dummy_df
-    
-    if (length(tu) > 0) {
-      records[[length(records) + 1]] <- data.frame(
-        x = m$x[tu], y = m$y[tu],
-        cell_type = factor(rep("Tumour cells", length(tu)),
-                           levels = c("Tumour cells", "Active T cells", "Exhausted T cells")),
-        info = sprintf("Tumour cell<br>Energy: %.1f", m$energy[tu]),
-        step = s
-      )
-    }
-    if (length(ac) > 0) {
-      records[[length(records) + 1]] <- data.frame(
-        x = m$x[ac] + 0.15, y = m$y[ac] + 0.15,
-        cell_type = factor(rep("Active T cells", length(ac)),
-                           levels = c("Tumour cells", "Active T cells", "Exhausted T cells")),
-        info = sprintf("Active T cell<br>Energy: %.1f<br>Kills: %d", m$energy[ac], m$kills[ac]),
-        step = s
-      )
-    }
-    if (length(ex) > 0) {
-      records[[length(records) + 1]] <- data.frame(
-        x = m$x[ex] + 0.15, y = m$y[ex] + 0.15,
-        cell_type = factor(rep("Exhausted T cells", length(ex)),
-                           levels = c("Tumour cells", "Active T cells", "Exhausted T cells")),
-        info = sprintf("Exhausted T cell<br>Energy: %.1f<br>Kills: %d", m$energy[ex], m$kills[ex]),
-        step = s
-      )
-    }
-  }
-  
-  df_anim <- do.call(rbind, records)
-  
-  plot_ly(
-    df_anim,
-    x = ~x, y = ~y, color = ~cell_type,
-    colors = c("Tumour cells" = col_tumour, "Active T cells" = col_active, "Exhausted T cells" = col_exhausted),
-    frame = ~step,
-    type = "scatter", mode = "markers",
-    marker = list(size = 8, opacity = 0.85, line = list(color = "white", width = 0.5)),
-    text = ~info, hoverinfo = "text"
-  ) |>
-    layout(
-      title = list(text = "Interactive Spatial Simulation (Click Play or Drag Slider)", font = list(size = 14)),
-      xaxis = list(range = c(0.5, m$W + 0.5), title = "Lattice X", showgrid = FALSE, zeroline = FALSE, constrain = "domain"),
-      yaxis = list(range = c(0.5, m$H + 0.5), title = "Lattice Y", showgrid = FALSE, zeroline = FALSE, scaleanchor = "x", constrain = "domain"),
-      legend = list(orientation = "h", y = -0.15),
-      margin = list(t = 40, l = 10, r = 10, b = 40)
-    ) |>
-    animation_opts(frame = 250, transition = 0, redraw = FALSE) |>
-    animation_slider(currentvalue = list(prefix = "Time Step: ", font = list(color = "#333")))
-}
-```
-
 ---
 
 ### Exploring Biological Regimes: The Three "E"s of Cancer Immunoediting
@@ -719,57 +640,61 @@ In modern oncology, the interaction between tumours and the immune system is cat
 2. **Equilibrium:** Tumour cells and immune cells reach a dynamic standoff, keeping the tumor burden stable over extended time scales (the spatial analog of stable Lotka-Volterra coexistence).
 3. **Escape:** Persistent stimulation triggers immune exhaustion and suppresses cytotoxicity, enabling the tumor to break through immune control.
 
-#### Scenario 1: Stable Immune Equilibrium
-Under our default parameters, the tumor nodule expands until systemic recruitment and chemotaxis mobilize cytotoxic T cells to the tumor boundary, producing a stable standoff:
+---
 
-```{r run-equilibrium-simulation, message=FALSE, warning=FALSE}
-# Initialize the model with default equilibrium parameters
-sim_equilibrium <- initialize_model(default_params)
+### Interactive In-Browser Simulator: Explore the Model Live {#interactive-tumour-immune-simulator}
 
-# Render the interactive in-browser animated player over 25 steps
-plot_animated_simulation(sim_equilibrium, n_steps = 25)
+Now put all four ABM pillars together yourself! The interactive simulator below runs our R tumour-immune model directly inside your browser via **webR** (WebAssembly R) and **Plotly**.
+
+- **Try Preset Regimes:** Use the **Scenario** dropdown on the left to explore the Three "E"s and immunotherapy rescue directly:
+  - *Equilibrium (immune control):* Under default parameters, systemic recruitment and chemotaxis mobilize cytotoxic T cells to the tumor margin, producing a stable standoff.
+  - *Elimination (strong immune response):* High T-cell recruitment clears the nascent tumor nodule completely.
+  - *Escape (T-cell exhaustion) & Checkpoint Inhibitor Rescue:* Rapid exhaustion (`exhaustion_limit = 2`) lets the purple tumour curve skyrocket as active T cells fall into exhaustion (grey). Selecting *Escape + checkpoint inhibitor at step 200* administers anti-PD-1 therapy (vertical green marker), quadrupling the exhaustion limit, boosting cytotoxicity, and reinvigorating T cells to control the tumour.
+- **Modify Parameters Live:** Setup sliders (grid size, initial cell counts, random seed) restart the tissue domain, while biological and **Immunotherapy (anti-PD-1)** controls take effect **immediately, even while the simulation is running**. Try letting a tumour escape and then toggling the checkpoint inhibitor ON mid-run!
+- **Tip:** Collapse the book's left Table of Contents (click the `☰` icon in the top bar or press `s`) or click **Open Full-Screen App** for an extra-wide side-by-side view of the tissue lattice and population curves.
+
+```{=html}
+<div class="webr-app-embed">
+  <div class="webr-app-toolbar">
+    <span class="webr-app-badge">Interactive R Simulator (webR &middot; Plotly)</span>
+    <a class="webr-app-fullscreen" href="tumour_immune_webr.html" target="_blank" rel="noopener">
+      Open Full-Screen App &#8599;
+    </a>
+  </div>
+  <iframe
+    id="abm-webr-frame"
+    class="webr-app-frame"
+    src="tumour_immune_webr.html"
+    title="Interactive Tumour-Immune Agent-Based Model (webR)"
+    loading="lazy"
+  ></iframe>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById("abm-webr-frame");
+  if (!frame) return;
+  function syncHeight() {
+    try {
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 400) frame.style.height = (h + 16) + "px";
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncHeight();
+    try {
+      var doc = frame.contentDocument || frame.contentWindow.document;
+      if (window.ResizeObserver && doc && doc.body) {
+        new ResizeObserver(syncHeight).observe(doc.body);
+      } else {
+        setInterval(syncHeight, 800);
+      }
+    } catch (e) {}
+  });
+})();
+</script>
 ```
-
-Now let us run the model forward for an additional $75$ steps (totaling $100$ steps) and examine the macroscopic population trajectories:
-
-```{r plot-equilibrium-timeseries, message=FALSE, warning=FALSE}
-# Advance simulation to step 100
-for (step in 26:100) {
-  model_step(sim_equilibrium)
-}
-
-# Render final 2D spatial microenvironment snapshot
-plot_grid(sim_equilibrium)
-
-# Render interactive macroscopic population trajectories
-plot_timeseries(sim_equilibrium)
-```
-
-#### Scenario 2: Immune Escape and Checkpoint Inhibitor Rescue
-What happens if T-cell exhaustion occurs very rapidly (`exhaustion_limit = 2`)?
-The tumor quickly exhausts its attackers and breaks free (*immune escape*). However, administering **checkpoint inhibitor therapy (anti-PD-1)** at step $120$ quadruples the exhaustion limit and boosts killing efficiency, rejuvenating exhausted cells and controlling the escaping tumor.
-
-```{r run-escape-therapy-simulation, message=FALSE, warning=FALSE}
-# Configure scenario: low exhaustion limit, with therapy starting at step 120
-escape_params <- default_params
-escape_params$exhaustion_limit   <- 2       # Rapid exhaustion triggers immune escape
-escape_params$therapy            <- TRUE    # Administer checkpoint inhibitor
-escape_params$therapy_start      <- 120     # Therapy initiated at step 120
-escape_params$therapy_kill_boost <- 1.6     # 60% boost to cytotoxicity
-escape_params$therapy_exh_mult   <- 4       # Quadruple exhaustion limit
-
-sim_therapy <- initialize_model(escape_params)
-
-# Simulate 220 time steps across the pre-treatment and post-treatment phases
-for (step in 1:220) {
-  model_step(sim_therapy)
-}
-
-# Render interactive time series showing tumor escape and therapeutic rescue
-plot_timeseries(sim_therapy)
-```
-
-Notice how the purple tumour curve initially skyrockets between steps $40$ and $120$ as active T cells plummet into exhaustion (the dashed grey curve). The moment checkpoint inhibitor therapy is administered at step $120$ (indicated by the vertical green marker), exhausted T cells are rapidly reinvigorated, driving tumour eradication!
 
 ---
 

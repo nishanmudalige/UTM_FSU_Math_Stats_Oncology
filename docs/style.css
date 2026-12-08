@@ -850,6 +850,78 @@ code span.at { color: #1e293b; }                     /* Variable / Attribute */
   text-align: center;
 }
 
+/* --------------------------------------------------------------------------
+   10. Embedded Interactive webR Application Container
+   -------------------------------------------------------------------------- */
+.book .book-body .page-wrapper .page-inner section.normal .webr-app-embed {
+  margin: 1.75em 0 2.25em;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Expand wider than the 840px prose column on desktop without overlapping < / > nav arrows */
+@media (min-width: 1241px) {
+  .book.with-summary .book-body .page-wrapper .page-inner section.normal .webr-app-embed {
+    width: min(1240px, calc(100vw - 520px));
+    min-width: 100%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+  .book:not(.with-summary) .book-body .page-wrapper .page-inner section.normal .webr-app-embed {
+    width: min(1320px, calc(100vw - 210px));
+    min-width: 100%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.book .book-body .page-wrapper .page-inner section.normal .webr-app-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+}
+
+.book .book-body .page-wrapper .page-inner section.normal .webr-app-badge {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--heading-color);
+}
+
+.book .book-body .page-wrapper .page-inner section.normal a.webr-app-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff !important;
+  background-color: #0f4c81;
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: filter 0.15s ease;
+}
+
+.book .book-body .page-wrapper .page-inner section.normal a.webr-app-fullscreen:hover {
+  filter: brightness(1.12);
+}
+
+.book .book-body .page-wrapper .page-inner section.normal .webr-app-frame {
+  display: block;
+  width: 100%;
+  min-height: 1120px;
+  border: none;
+  background: #ffffff;
+}
+
 /* Responsive mobile padding */
 @media (max-width: 600px) {
   .book .book-body .page-wrapper .page-inner {

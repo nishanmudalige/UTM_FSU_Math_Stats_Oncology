@@ -125,10 +125,8 @@ step-7-the-master-scheduling-loop
 interactive-visualizations-with-plotly
 interactive-2d-spatial-lattice-plot_grid
 macroscopic-population-dynamics-plot_timeseries
-time-lapse-animation-player-plot_animated_simulation
 exploring-biological-regimes-the-three-es-of-cancer-immunoediting
-scenario-1-stable-immune-equilibrium
-scenario-2-immune-escape-and-checkpoint-inhibitor-rescue
+interactive-tumour-immune-simulator
 standardized-model-documentation-the-odd-protocol
 motivation-reproducibility-in-computational-modeling
 the-seven-elements-of-odd-applied-to-cancer-models

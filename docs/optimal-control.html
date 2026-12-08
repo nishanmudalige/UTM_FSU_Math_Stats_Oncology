@@ -51,14 +51,6 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
-<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
-<script src="libs/typedarray-0.1/typedarray.min.js"></script>
-<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
-<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
-<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
-<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <style type="text/css">
@@ -247,6 +239,7 @@ div.csl-indent {
 <li class="chapter" data-level="4.4.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#code-walkthrough"><i class="fa fa-check"></i><b>4.4.3</b> Code Walkthrough</a></li>
 <li class="chapter" data-level="4.4.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-visualizations-with-plotly"><i class="fa fa-check"></i><b>4.4.4</b> Interactive Visualizations with Plotly</a></li>
 <li class="chapter" data-level="4.4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#exploring-biological-regimes-the-three-es-of-cancer-immunoediting"><i class="fa fa-check"></i><b>4.4.5</b> Exploring Biological Regimes: The Three “E”s of Cancer Immunoediting</a></li>
+<li class="chapter" data-level="4.4.6" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-tumour-immune-simulator"><i class="fa fa-check"></i><b>4.4.6</b> Interactive In-Browser Simulator: Explore the Model Live</a></li>
 </ul></li>
 <li class="chapter" data-level="4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#standardized-model-documentation-the-odd-protocol"><i class="fa fa-check"></i><b>4.5</b> Standardized Model Documentation: The ODD Protocol</a>
 <ul>
@@ -341,9 +334,9 @@ div.csl-indent {
 <p>In cancer modeling, this objective typically involves balancing tumor reduction against treatment-related toxicity, drug consumption, or damage to healthy tissue. The resulting mathematical problem combines a system of differential equations describing tumor dynamics with an objective functional measuring the
 performance of a treatment strategy.</p>
 <p>Optimal control has been applied to several cancer treatment problems, including chemotherapy, immunotherapy, and combination therapy. Examples include studies of competing chemotherapy strategies, immune-mediated tumor dynamics, and treatment
-optimization in the presence of drug resistance <span class="citation">(<a href="references-1.html#ref-fister03">Fister and Panetta 2003</a>; <a href="references-1.html#ref-depillis01"><span class="nocase">de Pillis and Radunskaya</span> 2001</a>; <a href="references-1.html#ref-depillis06"><span class="nocase">de Pillis et al.</span> 2006</a>; <a href="references-1.html#ref-carrere17">Carrère 2017</a>)</span>.</p>
-<p>This chapter introduces the mathematical foundations of optimal control for ordinary differential equation (ODE) models of cancer. We begin with the general formulation of an optimal control problem, followed by Pontryagin’s Maximum Principle and the derivation of the associated optimality system. A Gompertzian tumor-growth model is then used to illustrate the derivation and numerical solution of an optimal treatment strategy using the forward–backward sweep method.The presentation of the theory follows <span class="citation">Lenhart and Workman (<a href="references-1.html#ref-lenhart07">2007</a>)</span>, to which we refer the reader for proofs and further examples.</p>
-<p>Throughout the chapter, each new concept is followed by an example using a second model: a simplified version of the tumor–immune model of <span class="citation">Kuznetsov et al. (<a href="references-1.html#ref-kuznetsov94">1994</a>)</span>, presented in Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, in which the tumor has no carrying capacity. The chapter concludes with a section in which numerical methods are applied to the simplified Kuznetsov model.</p>
+optimization in the presence of drug resistance <span class="citation">(<a href="#ref-fister03"><strong>fister03?</strong></a>; <a href="#ref-depillis01"><strong>depillis01?</strong></a>; <a href="#ref-depillis06"><strong>depillis06?</strong></a>; <a href="#ref-carrere17"><strong>carrere17?</strong></a>)</span>.</p>
+<p>This chapter introduces the mathematical foundations of optimal control for ordinary differential equation (ODE) models of cancer. We begin with the general formulation of an optimal control problem, followed by Pontryagin’s Maximum Principle and the derivation of the associated optimality system. A Gompertzian tumor-growth model is then used to illustrate the derivation and numerical solution of an optimal treatment strategy using the forward–backward sweep method.The presentation of the theory follows <span class="citation">(<a href="#ref-lenhart07"><strong>lenhart07?</strong></a>)</span>, to which we refer the reader for proofs and further examples.</p>
+<p>Throughout the chapter, each new concept is followed by an example using a second model: a simplified version of the tumor–immune model of <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span>, presented in Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, in which the tumor has no carrying capacity. The chapter concludes with a section in which numerical methods are applied to the simplified Kuznetsov model.</p>
 <div id="formulation-of-an-optimal-control-problem" class="section level2 hasAnchor" number="5.1">
 <h2><span class="header-section-number">5.1</span> Formulation of an Optimal Control Problem<a href="optimal-control.html#formulation-of-an-optimal-control-problem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>An optimal control problem consists of three main components:</p>
@@ -357,10 +350,12 @@ optimization in the presence of drug resistance <span class="citation">(<a href=
 <p>Let <span class="math inline">\(x(t)\in\mathbb{R}^n\)</span> denote the state vector, which may include tumor cells, immune effector cells, and drug concentrations, and let <span class="math inline">\(u(t)\in\mathbb{R}^m\)</span> denote the treatment input, such as a chemotherapy infusion rate, a drug dose, or an immunotherapy input. Treatment is subject to clinical limits, so at each time the control takes values in a set <span class="math inline">\(U\subset\mathbb{R}^m\)</span> of allowed treatment levels. For a single treatment input a common choice is <span class="math inline">\(U=[0,M]\)</span>, where <span class="math inline">\(M\)</span> is the maximum allowable treatment intensity.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-model" class="example"><strong>Example 5.1  (Simplified Kuznetsov model) </strong></span>We use the Kuznetsov model of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a>, without immune resistance. One unit of <span class="math inline">\(E\)</span> or <span class="math inline">\(T\)</span> is <span class="math inline">\(10^6\)</span> cells, and one unit of time is <span class="math inline">\(1/(n\cdot10^6)\approx 9.1\)</span> days, with <span class="math inline">\(n\)</span> from Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a>. We remove the carrying capacity of the tumor (<span class="math inline">\(b=0\)</span>), so that without immune killing the tumor grows exponentially, and add chemotherapy with intensity <span class="math inline">\(u(t)\)</span>:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span class="math display">\[
+\begin{aligned}
 E&#39;&amp;=s+\frac{p\,E\,T}{g+T}-m\,E\,T-d\,E, &amp;\qquad E(0)&amp;=E_0,\\
 T&#39;&amp;=a\,T-E\,T-\delta\,u(t)\,T, &amp;\qquad T(0)&amp;=T_0.
-\end{aligned}\]</span>
+\end{aligned}
+\]</span>
 The parameters <span class="math inline">\(s\)</span>, <span class="math inline">\(p\)</span>, <span class="math inline">\(g\)</span>, <span class="math inline">\(m\)</span>, <span class="math inline">\(d\)</span>, and <span class="math inline">\(a\)</span> have the meanings and dimensionless values of Table <a href="the-kuznetsov-tumourimmune-model.html#tab:red-param">3.2</a>. The new term <span class="math inline">\(-\delta uT\)</span> is the killing of tumor cells by the drug, at rate <span class="math inline">\(\delta\)</span> per unit of treatment intensity. The state is <span class="math inline">\(x=(E,T)^\top\in\mathbb{R}^2\)</span> and the control is scalar. The values used for treatment, cost, and initial conditions are listed in Table <a href="optimal-control.html#tab:oc-kuz-par">5.1</a>.</p>
 </div>
 <table>
@@ -419,63 +414,85 @@ Figure 5.1: Untreated simplified Kuznetsov model with <span class="math inline">
 </div>
 <p><strong>Definition: Admissible Controls.</strong></p>
 <p>Let <span class="math inline">\(U\subseteq\mathbb{R}^m\)</span> represent the set of allowable control values. The set of admissible controls is</p>
-<p><span class="math display">\[\mathcal{U}
+<p><span class="math display">\[
+\mathcal{U}
 =
 \left\{
 u:[0,t_f]\rightarrow U
 \mid
 u \text{ is Lebesgue measurable}
-\right\}.\]</span></p>
+\right\}.
+\]</span></p>
 <p>For a scalar control with <span class="math inline">\(U=[0,M]\)</span>, the admissible controls satisfy</p>
-<p><span class="math display">\[0\leq u(t)\leq M\]</span></p>
+<p><span class="math display">\[
+0\leq u(t)\leq M
+\]</span></p>
 <p>for almost every <span class="math inline">\(t\in[0,t_f]\)</span>.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-admissible" class="example"><strong>Example 5.2  (Admissible chemotherapy schedules) </strong></span>In Example <a href="optimal-control.html#exm:oc-kuz-model">5.1</a> the treatment intensity is measured as a fraction of the maximum tolerated dose, so <span class="math inline">\(U=[0,M]\)</span> with <span class="math inline">\(M=1\)</span>. Every measurable schedule with values in <span class="math inline">\([0,1]\)</span> is admissible. In particular, the <em>ON–OFF schedule</em> that gives the full dose for a time <span class="math inline">\(\tau_{\mathrm{on}}\)</span> and then pauses for a time <span class="math inline">\(\tau_{\mathrm{off}}\)</span>,</p>
-<p><span class="math display">\[u_{\tau_{\mathrm{off}}}(t)=
+<p><span class="math display">\[
+u_{\tau_{\mathrm{off}}}(t)=
 \begin{cases}
 M, &amp; \text{if } t-k(\tau_{\mathrm{on}}+\tau_{\mathrm{off}})\in[0,\tau_{\mathrm{on}}) \text{ for some integer } k\geq0,\\
 0, &amp; \text{otherwise},
-\end{cases}\]</span></p>
+\end{cases}
+\]</span></p>
 <p>is piecewise constant, hence measurable, and therefore admissible. Continuous treatment at full dose is the case <span class="math inline">\(\tau_{\mathrm{off}}=0\)</span>. Section <a href="optimal-control.html#sec:oc-kuznetsov">5.5</a> compares these schedules with the optimal control.</p>
 </div>
 <p><strong>Definition: Optimal Control Problem.</strong></p>
 <p>Given the functions</p>
-<p><span class="math display">\[g:[0,t_f]\times\mathbb{R}^n\times U
-\rightarrow\mathbb{R}^n,\]</span></p>
-<p><span class="math display">\[f:[0,t_f]\times\mathbb{R}^n\times U
-\rightarrow\mathbb{R},\]</span></p>
+<p><span class="math display">\[
+g:[0,t_f]\times\mathbb{R}^n\times U
+\rightarrow\mathbb{R}^n,
+\]</span></p>
+<p><span class="math display">\[
+f:[0,t_f]\times\mathbb{R}^n\times U
+\rightarrow\mathbb{R},
+\]</span></p>
 <p>and</p>
-<p><span class="math display">\[\phi:\mathbb{R}^n\rightarrow\mathbb{R},\]</span></p>
+<p><span class="math display">\[
+\phi:\mathbb{R}^n\rightarrow\mathbb{R},
+\]</span></p>
 <p>the optimal control problem is to minimize</p>
-<p><span class="math display">\[J(u)
+<p><span class="math display">\[
+J(u)
 =
 \int_0^{t_f}
 f(t,x(t),u(t))\,dt
 +
-\phi(x(t_f))\]</span></p>
+\phi(x(t_f))
+\]</span></p>
 <p>over all <span class="math inline">\(u\in\mathcal{U}\)</span>, subject to the state equations</p>
-<p><span class="math display">\[x&#39;(t)=g(t,x(t),u(t)),
+<p><span class="math display">\[
+x&#39;(t)=g(t,x(t),u(t)),
 \qquad
 x(0)=x_0,
 \qquad
-0\leq t\leq t_f.\]</span></p>
+0\leq t\leq t_f.
+\]</span></p>
 <p>Here, <span class="math inline">\(f\)</span> is the running cost, <span class="math inline">\(\phi\)</span> is the terminal cost, and <span class="math inline">\(J\)</span> is the objective functional.</p>
 <p>For each admissible control <span class="math inline">\(u\)</span>, the corresponding solution <span class="math inline">\(x=x(u)\)</span> is called the associated state.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-ocp" class="example"><strong>Example 5.3  (An optimal control problem for the Kuznetsov model) </strong></span>For Example <a href="optimal-control.html#exm:oc-kuz-model">5.1</a> we take</p>
-<p><span class="math display">\[J(u)=\int_0^{t_f}\Bigl(A\,T(t)+\frac{B}{2}\,u(t)^2\Bigr)\,dt,\]</span></p>
+<p><span class="math display">\[
+J(u)=\int_0^{t_f}\Bigl(A\,T(t)+\frac{B}{2}\,u(t)^2\Bigr)\,dt,
+\]</span></p>
 <p>so that the running cost is <span class="math inline">\(f(t,x,u)=A\,T+\tfrac{B}{2}u^2\)</span> and the terminal cost is <span class="math inline">\(\phi=0\)</span>. The first term is the accumulated tumor burden and the second the accumulated burden of treatment. The problem is to minimize <span class="math inline">\(J\)</span> over <span class="math inline">\(u\in\mathcal{U}\)</span> subject to the state equations of Example <a href="optimal-control.html#exm:oc-kuz-model">5.1</a>, with the values of Table <a href="optimal-control.html#tab:oc-kuz-par">5.1</a>.</p>
 </div>
 <div class="definition">
 <p><span id="def:oc-optimal" class="definition"><strong>Definition 5.1  (Optimal Control and Optimal State) </strong></span>An admissible control <span class="math inline">\(u^*\in\mathcal{U}\)</span> is an optimal control if <span class="math inline">\(J(u^*)\)</span> is finite and</p>
-<p><span class="math display">\[J(u^*)\leq J(u)
+<p><span class="math display">\[
+J(u^*)\leq J(u)
 \qquad
-\text{for all }u\in\mathcal{U}.\]</span></p>
+\text{for all }u\in\mathcal{U}.
+\]</span></p>
 <p>The corresponding state <span class="math inline">\(x^*=x(u^*)\)</span> is called the optimal state, and the pair <span class="math inline">\((x^*,u^*)\)</span> is called an optimal pair.</p>
 </div>
 <div class="example">
 <p><span id="exm:oc-kuz-optimal" class="example"><strong>Example 5.4  (The optimal control as a benchmark) </strong></span>Since every ON–OFF schedule of Example <a href="optimal-control.html#exm:oc-kuz-admissible">5.2</a> is admissible, Definition <a href="optimal-control.html#def:oc-optimal">5.1</a> gives
-<span class="math display">\[J(u^*)\leq J(u_{\tau_{\mathrm{off}}})\qquad\text{for every }\tau_{\mathrm{off}}\geq0 .\]</span></p>
+<span class="math display">\[
+J(u^*)\leq J(u_{\tau_{\mathrm{off}}})\qquad\text{for every }\tau_{\mathrm{off}}\geq0 .
+\]</span></p>
 <p>The optimal control is therefore a benchmark for simpler clinical schedules: no ON–OFF schedule, whatever its pause, can do better. Section <a href="optimal-control.html#sec:oc-kuznetsov">5.5</a> computes <span class="math inline">\(u^*\)</span> and measures how far ON–OFF schedules are from it.</p>
 </div>
 </div>
@@ -533,7 +550,7 @@ x(0)=x_0,
 <h3><span class="header-section-number">5.1.3</span> Why use a quadratic treatment cost?<a href="optimal-control.html#why-use-a-quadratic-treatment-cost" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A quadratic treatment cost is frequently used in optimal control models of cancer. For example, including a term <span class="math inline">\(Bu(t)^2/2\)</span> penalizes high treatment intensities more heavily than low ones. This can represent the increasing burden associated with intensive treatment.</p>
 <p>The quadratic formulation also has a mathematical advantage: it produces a strictly convex Hamiltonian with respect to the control when <span class="math inline">\(B&gt;0\)</span> and the remaining dynamics are affine in <span class="math inline">\(u\)</span>. Consequently, the unconstrained optimal control can often be obtained explicitly and then restricted to its admissible interval.</p>
-<p>In contrast, a linear treatment cost may produce bang-bang controls, in which treatment switches between its minimum and maximum allowable levels. Singular controls may also arise and require additional analysis <span class="citation">(<a href="references-1.html#ref-lenhart07">Lenhart and Workman 2007</a>; <a href="references-1.html#ref-schattler15">Schättler and Ledzewicz 2015</a>)</span>.</p>
+<p>In contrast, a linear treatment cost may produce bang-bang controls, in which treatment switches between its minimum and maximum allowable levels. Singular controls may also arise and require additional analysis <span class="citation">(<a href="#ref-lenhart07"><strong>lenhart07?</strong></a>; <a href="#ref-schattler15"><strong>schattler15?</strong></a>)</span>.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-linear" class="example"><strong>Example 5.6  (Linear treatment cost and ON--OFF control) </strong></span>If the treatment term in Example <a href="optimal-control.html#exm:oc-kuz-ocp">5.3</a> were <span class="math inline">\(B\,u\)</span> instead of <span class="math inline">\(\tfrac{B}{2}u^2\)</span>, the Hamiltonian (Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a>) would be linear in <span class="math inline">\(u\)</span>, with coefficient <span class="math inline">\(B-\delta\lambda_T T\)</span>. Minimizing it over <span class="math inline">\([0,M]\)</span> gives the full dose <span class="math inline">\(u=M\)</span> where <span class="math inline">\(B-\delta\lambda_TT&lt;0\)</span> and no drug where <span class="math inline">\(B-\delta\lambda_TT&gt;0\)</span>. The optimal treatment is then of ON–OFF type, but its switching times are determined by the adjoint <span class="math inline">\(\lambda_T\)</span> rather than fixed in advance; a singular arc can occur where <span class="math inline">\(B-\delta\lambda_TT\)</span> vanishes on an interval. With the quadratic cost, the optimal dose can also take intermediate values. Section <a href="optimal-control.html#sec:oc-linear">5.5.4</a> computes this control for the Kuznetsov model and compares it with the optimal control for the quadratic cost.</p>
 </div>
@@ -546,22 +563,30 @@ x(0)=x_0,
 <li><p>The set of admissible controls with corresponding state solutions is nonempty.</p></li>
 <li><p>The control set <span class="math inline">\(U\)</span> is closed and convex.</p></li>
 <li><p>The function <span class="math inline">\(g(t,x,u)\)</span> is continuous and affine in the control, so that</p>
-<p><span class="math display">\[g(t,x,u)
+<p><span class="math display">\[
+g(t,x,u)
 =
-\alpha(t,x)+\beta(t,x)u.\]</span></p>
+\alpha(t,x)+\beta(t,x)u.
+\]</span></p>
 <p>Furthermore, there exists a constant <span class="math inline">\(C&gt;0\)</span> such that</p>
-<p><span class="math display">\[|g(t,x,u)|
-\leq C(1+|x|+|u|).\]</span></p></li>
+<p><span class="math display">\[
+|g(t,x,u)|
+\leq C(1+|x|+|u|).
+\]</span></p></li>
 <li><p>The running cost <span class="math inline">\(f(t,x,u)\)</span> is convex with respect to <span class="math inline">\(u\)</span> on <span class="math inline">\(U\)</span>.</p></li>
 <li><p>There exist constants <span class="math inline">\(c_1&gt;0\)</span>, <span class="math inline">\(c_2\)</span>, and <span class="math inline">\(p&gt;1\)</span> such that</p>
-<p><span class="math display">\[f(t,x,u)
-\geq c_1|u|^p-c_2.\]</span></p></li>
+<p><span class="math display">\[
+f(t,x,u)
+\geq c_1|u|^p-c_2.
+\]</span></p></li>
 </ol>
 <p>Then there exists an optimal control <span class="math inline">\(u^*\in\mathcal{U}\)</span> for which <span class="math inline">\(J(u^*)\)</span> is finite.</p>
 </div>
 <div class="example">
 <p><span id="exm:oc-kuz-existence" class="example"><strong>Example 5.7  (Existence for the Kuznetsov problem) </strong></span>Theorem <a href="optimal-control.html#thm:oc-existence">5.1</a> applies to the problem of Example <a href="optimal-control.html#exm:oc-kuz-ocp">5.3</a>, although the untreated tumor can grow without bound. First, the states stay positive and bounded on <span class="math inline">\([0,t_f]\)</span> for every admissible <span class="math inline">\(u\)</span>. Writing the tumor equation as</p>
-<p><span class="math display">\[T(t)=T_0\exp\Bigl(\int_0^t\bigl(a-E(\xi)-\delta u(\xi)\bigr)\,d\xi\Bigr)\]</span></p>
+<p><span class="math display">\[
+T(t)=T_0\exp\Bigl(\int_0^t\bigl(a-E(\xi)-\delta u(\xi)\bigr)\,d\xi\Bigr)
+\]</span></p>
 <p>shows that <span class="math inline">\(T&gt;0\)</span>, and <span class="math inline">\(T(t)\leq T_0e^{a t_f}\)</span> as long as <span class="math inline">\(E\geq0\)</span>. Since <span class="math inline">\(E&#39;=s&gt;0\)</span> whenever <span class="math inline">\(E=0\)</span>, the effector cells stay positive. Since <span class="math inline">\(pT/(g+T)&lt;p\)</span> and the terms <span class="math inline">\(-mET\)</span> and <span class="math inline">\(-dE\)</span> are nonpositive, <span class="math inline">\(E&#39;\leq s+pE\)</span>, which gives <span class="math inline">\(E(t)\leq(E_0+s/p)\,e^{p t_f}\)</span>. Hence the state equations have a solution on <span class="math inline">\([0,t_f]\)</span> for every admissible control, so condition 1 holds, and every trajectory stays in a fixed bounded box. The right-hand side may be modified outside a slightly larger box without changing any solution, so the growth bound in condition 3 holds, and it is affine in <span class="math inline">\(u\)</span> because the control enters only through the term <span class="math inline">\(-\delta uT\)</span>. Finally, <span class="math inline">\(U=[0,1]\)</span> is closed and convex, <span class="math inline">\(f=AT+\tfrac{B}{2}u^2\)</span> is convex in <span class="math inline">\(u\)</span>, and <span class="math inline">\(f\geq\tfrac{B}{2}|u|^2\)</span> because <span class="math inline">\(T\geq0\)</span>, so condition 5 holds with exponent 2. Hence an optimal control exists.</p>
 </div>
 </div>
@@ -572,52 +597,68 @@ x(0)=x_0,
 <h3><span class="header-section-number">5.2.1</span> The Hamiltonian and adjoint equations<a href="optimal-control.html#the-hamiltonian-and-adjoint-equations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Definition (Hamiltonian).</strong></p>
 <p>The Hamiltonian associated with the optimal control problem in Definition 1.2 is</p>
-<p><span class="math display">\[H(t,x,u,\lambda)
+<p><span class="math display">\[
+H(t,x,u,\lambda)
 =
-f(t,x,u)+\lambda^\top g(t,x,u).\]</span></p>
+f(t,x,u)+\lambda^\top g(t,x,u).
+\]</span></p>
 <p>Equivalently,</p>
-<p><span class="math display">\[H(t,x,u,\lambda)
+<p><span class="math display">\[
+H(t,x,u,\lambda)
 =
 f(t,x,u)
 +
 \sum_{i=1}^{n}
-\lambda_i g_i(t,x,u),\]</span></p>
+\lambda_i g_i(t,x,u),
+\]</span></p>
 <p>where <span class="math inline">\(\lambda\in\mathbb{R}^n\)</span> is the vector of adjoint variables, also called costate variables.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-H" class="example"><strong>Example 5.8  (Hamiltonian for the Kuznetsov problem) </strong></span>With adjoint variables <span class="math inline">\(\lambda=(\lambda_E,\lambda_T)^\top\)</span>, the Hamiltonian of Example <a href="optimal-control.html#exm:oc-kuz-ocp">5.3</a> is</p>
-<p><span class="math display">\[H=A\,T+\frac{B}{2}u^2+\lambda_E\Bigl(s+\frac{pET}{g+T}-mET-dE\Bigr)+\lambda_T\bigl(aT-ET-\delta uT\bigr).\]</span></p>
+<p><span class="math display">\[
+H=A\,T+\frac{B}{2}u^2+\lambda_E\Bigl(s+\frac{pET}{g+T}-mET-dE\Bigr)+\lambda_T\bigl(aT-ET-\delta uT\bigr).
+\]</span></p>
 </div>
 <p><strong>Theorem (Pontryagin’s Maximum Principle).</strong></p>
 <p>Suppose <span class="math inline">\(u^*\)</span> is an optimal admissible control and <span class="math inline">\(x^*\)</span> is its corresponding state trajectory.</p>
 <p>Under the standard differentiability and regularity assumptions for the normal case, there exists an absolutely continuous adjoint vector <span class="math inline">\(\lambda(t)\)</span> satisfying the following necessary conditions.</p>
 <p><strong>State equations:</strong></p>
-<p><span class="math display">\[x^{*\prime}(t)
+<p><span class="math display">\[
+x^{*\prime}(t)
 =
 \frac{\partial H}{\partial\lambda}
 (t,x^*,u^*,\lambda),
 \qquad
-x^*(0)=x_0.\]</span></p>
+x^*(0)=x_0.
+\]</span></p>
 <p><strong>Adjoint equations:</strong></p>
-<p><span class="math display">\[\lambda&#39;(t)
+<p><span class="math display">\[
+\lambda&#39;(t)
 =
 -\frac{\partial H}{\partial x}
-(t,x^*,u^*,\lambda).\]</span></p>
+(t,x^*,u^*,\lambda).
+\]</span></p>
 <p><strong>Transversality condition:</strong></p>
-<p><span class="math display">\[\lambda(t_f)
+<p><span class="math display">\[
+\lambda(t_f)
 =
-\nabla_x\phi(x^*(t_f)).\]</span></p>
+\nabla_x\phi(x^*(t_f)).
+\]</span></p>
 <p><strong>Hamiltonian minimization condition:</strong></p>
-<p><span class="math display">\[H(t,x^*,u^*,\lambda)
+<p><span class="math display">\[
+H(t,x^*,u^*,\lambda)
 =
 \min_{v\in U}
-H(t,x^*,v,\lambda)\]</span></p>
+H(t,x^*,v,\lambda)
+\]</span></p>
 <p>for almost every <span class="math inline">\(t\in[0,t_f]\)</span>.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-adjoint" class="example"><strong>Example 5.9  (Adjoint equations for the Kuznetsov problem) </strong></span>Differentiating the Hamiltonian of Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a> with respect to the states, and using <span class="math inline">\(\frac{\partial}{\partial T}\frac{pET}{g+T}=\frac{pgE}{(g+T)^2}\)</span>, gives</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span class="math display">\[
+\begin{aligned}
 \lambda_E&#39;&amp;=-\frac{\partial H}{\partial E}=-\lambda_E\Bigl(\frac{pT}{g+T}-mT-d\Bigr)+\lambda_T\,T,\\
 \lambda_T&#39;&amp;=-\frac{\partial H}{\partial T}=-A-\lambda_E\Bigl(\frac{pgE}{(g+T)^2}-mE\Bigr)-\lambda_T\bigl(a-E-\delta u\bigr),
-\end{aligned}\]</span></p>
+\end{aligned}
+\]</span></p>
 <p>with the transversality conditions <span class="math inline">\(\lambda_E(t_f)=\lambda_T(t_f)=0\)</span>, since <span class="math inline">\(\phi=0\)</span>. The state equations <span class="math inline">\(x&#39;=\partial H/\partial\lambda\)</span> are those of Example <a href="optimal-control.html#exm:oc-kuz-model">5.1</a>.</p>
 </div>
 <p><strong>Definition (Optimality System).</strong></p>
@@ -639,63 +680,85 @@ H(t,x^*,v,\lambda)\]</span></p>
 <div id="interior-optimal-controls" class="section level3 hasAnchor" number="5.2.3">
 <h3><span class="header-section-number">5.2.3</span> Interior optimal controls<a href="optimal-control.html#interior-optimal-controls" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>When the optimal control lies strictly inside its admissible interval, it must satisfy the first-order optimality condition</p>
-<p><span class="math display">\[\frac{\partial H}{\partial u}=0.\]</span></p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}=0.
+\]</span></p>
 <p>For a scalar control, a necessary second-order condition for a local minimum with respect to the control is</p>
-<p><span class="math display">\[\frac{\partial^2 H}{\partial u^2}\geq 0.\]</span></p>
+<p><span class="math display">\[
+\frac{\partial^2 H}{\partial u^2}\geq 0.
+\]</span></p>
 <p>For multiple controls, the corresponding condition involves the positive semidefiniteness of the Hessian with respect to the control variables. These conditions characterize interior minimizers. When controls are subject to bounds, the minimization must instead be performed over the admissible interval.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-interior" class="example"><strong>Example 5.12  (Interior control for the Kuznetsov problem) </strong></span>From the Hamiltonian of Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a>,</p>
-<p><span class="math display">\[\frac{\partial H}{\partial u}=B\,u-\delta\,\lambda_T\,T,\qquad\frac{\partial^2 H}{\partial u^2}=B&gt;0 .\]</span></p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}=B\,u-\delta\,\lambda_T\,T,\qquad\frac{\partial^2 H}{\partial u^2}=B&gt;0 .
+\]</span></p>
 <p>The Hamiltonian is strictly convex in <span class="math inline">\(u\)</span>, and on any interval where <span class="math inline">\(0&lt;u^*&lt;M\)</span>,</p>
-<p><span class="math display">\[u^*(t)=\widetilde u(t)=\frac{\delta\,\lambda_T(t)\,T^*(t)}{B}.\]</span></p>
+<p><span class="math display">\[
+u^*(t)=\widetilde u(t)=\frac{\delta\,\lambda_T(t)\,T^*(t)}{B}.
+\]</span></p>
 <p>The dose is proportional to <span class="math inline">\(\lambda_T\,T\)</span>, the marginal cost of the tumor multiplied by the number of tumor cells the drug can act on, and inversely proportional to the price <span class="math inline">\(B\)</span> of treatment.</p>
 </div>
 </div>
 <div id="bounded-optimal-controls" class="section level3 hasAnchor" number="5.2.4">
 <h3><span class="header-section-number">5.2.4</span> Bounded optimal controls<a href="optimal-control.html#bounded-optimal-controls" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Consider a scalar control with <span class="math inline">\(U=[u_{\min},u_{\max}]\)</span>, so that <span class="math inline">\(u_{\min}\leq u(t)\leq u_{\max}\)</span>. The pointwise minimization of the Hamiltonian gives the following characterization:</p>
-<p><span class="math display">\[\begin{cases}
+<p><span class="math display">\[
+\begin{cases}
 u^*(t)=u_{\min}, &amp; \dfrac{\partial H}{\partial u}&gt;0,\\[8pt]
 u_{\min}&lt;u^*(t)&lt;u_{\max}, &amp; \dfrac{\partial H}{\partial u}=0,\\[8pt]
 u^*(t)=u_{\max}, &amp; \dfrac{\partial H}{\partial u}&lt;0,
-\end{cases}\]</span></p>
+\end{cases}
+\]</span></p>
 <p>where <span class="math inline">\(\partial H/\partial u\)</span> is evaluated at <span class="math inline">\((t,x^*(t),u^*(t),\lambda(t))\)</span>. Equivalently, if <span class="math inline">\(u^*(t)=u_{\min}\)</span> then <span class="math inline">\(\partial H/\partial u\geq 0\)</span>, and if <span class="math inline">\(u^*(t)=u_{\max}\)</span> then <span class="math inline">\(\partial H/\partial u\leq 0\)</span>.</p>
 <p>For a strictly convex quadratic Hamiltonian, solving the first-order condition gives an unconstrained minimizer, denoted by <span class="math inline">\(\widetilde{u}(t)\)</span>. The bounded optimal control is then obtained by projecting this value onto the admissible interval:</p>
-<p><span class="math display">\[u^*(t)=\min\left\{u_{\max},\,\max\{u_{\min},\widetilde{u}(t)\}\right\}.\]</span></p>
+<p><span class="math display">\[
+u^*(t)=\min\left\{u_{\max},\,\max\{u_{\min},\widetilde{u}(t)\}\right\}.
+\]</span></p>
 <p>This projection formula is used in the numerical implementations later in the chapter.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-bounded" class="example"><strong>Example 5.13  (Bounded control for the Kuznetsov problem) </strong></span>With <span class="math inline">\(U=[0,M]\)</span>, the projection formula gives</p>
-<p><span class="math display">\[u^*(t)=\min\Bigl\{M,\,\max\Bigl\{0,\,\frac{\delta\,\lambda_T(t)\,T^*(t)}{B}\Bigr\}\Bigr\}.\]</span></p>
+<p><span class="math display">\[
+u^*(t)=\min\Bigl\{M,\,\max\Bigl\{0,\,\frac{\delta\,\lambda_T(t)\,T^*(t)}{B}\Bigr\}\Bigr\}.
+\]</span></p>
 <p>For the values of Table <a href="optimal-control.html#tab:oc-kuz-par">5.1</a>, the upper bound is active at the start of treatment: the computed schedule gives the full dose until <span class="math inline">\(t\approx 0.7\)</span> (about 7 days), after which <span class="math inline">\(\delta\lambda_TT/B\)</span> falls below <span class="math inline">\(M\)</span> (Figure <a href="optimal-control.html#fig:oc-kuz-opt">5.2</a>).</p>
 </div>
 </div>
 <div id="multiple-states-and-multiple-controls" class="section level3 hasAnchor" number="5.2.5">
 <h3><span class="header-section-number">5.2.5</span> Multiple states and multiple controls<a href="optimal-control.html#multiple-states-and-multiple-controls" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>For a model with <span class="math inline">\(n\)</span> state variables and <span class="math inline">\(m\)</span> control variables, there is one adjoint equation for each state variable and one pointwise minimization condition for each control variable. The adjoint equation associated with the state variable <span class="math inline">\(x_i\)</span> is</p>
-<p><span class="math display">\[\lambda_i&#39;=-\frac{\partial H}{\partial x_i}=-\left(\frac{\partial f}{\partial x_i}+\sum_{j=1}^{n}\lambda_j\frac{\partial g_j}{\partial x_i}\right).\]</span></p>
+<p><span class="math display">\[
+\lambda_i&#39;=-\frac{\partial H}{\partial x_i}=-\left(\frac{\partial f}{\partial x_i}+\sum_{j=1}^{n}\lambda_j\frac{\partial g_j}{\partial x_i}\right).
+\]</span></p>
 <p>In matrix notation, this becomes</p>
-<p><span class="math display">\[\lambda&#39;=-\nabla_x f-\left(\frac{\partial g}{\partial x}\right)^\top\lambda.\]</span></p>
+<p><span class="math display">\[
+\lambda&#39;=-\nabla_x f-\left(\frac{\partial g}{\partial x}\right)^\top\lambda.
+\]</span></p>
 <p>Thus, the adjoint system depends on the transpose of the Jacobian matrix of the state equations. This relationship is particularly useful when deriving optimality systems for cancer models with several interacting tumor and immune-cell populations.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-matrix" class="example"><strong>Example 5.14  (Adjoint system in matrix form) </strong></span>For the Kuznetsov problem, <span class="math inline">\(x=(E,T)^\top\)</span> and <span class="math inline">\(\nabla_x f=(0,A)^\top\)</span>. The Jacobian matrix of the state equations is the Jacobian computed before Proposition <a href="the-kuznetsov-tumourimmune-model.html#prp:kuz-tumorfree">3.1</a>, with <span class="math inline">\(b=0\)</span> and <span class="math inline">\(n=1\)</span> and with the drug term <span class="math inline">\(-\delta u\)</span> added to its last entry, and the matrix form of the adjoint equations reads</p>
-<p><span class="math display">\[\begin{pmatrix}\lambda_E&#39;\\[4pt] \lambda_T&#39;\end{pmatrix}
+<p><span class="math display">\[
+\begin{pmatrix}\lambda_E&#39;\\[4pt] \lambda_T&#39;\end{pmatrix}
 =-\begin{pmatrix}0\\[4pt] A\end{pmatrix}
 -\begin{pmatrix}
 \dfrac{pT}{g+T}-mT-d &amp; -T\\[10pt]
 \dfrac{pgE}{(g+T)^2}-mE &amp; a-E-\delta u
 \end{pmatrix}
-\begin{pmatrix}\lambda_E\\[4pt] \lambda_T\end{pmatrix},\]</span></p>
+\begin{pmatrix}\lambda_E\\[4pt] \lambda_T\end{pmatrix},
+\]</span></p>
 <p>where the matrix is the transpose of the Jacobian. Multiplying out reproduces the adjoint equations of Example <a href="optimal-control.html#exm:oc-kuz-adjoint">5.9</a>. The transpose moves each interaction into the equation of the other adjoint: the killing of tumor cells by effector cells, which gives the entry <span class="math inline">\(\partial T&#39;/\partial E=-T\)</span> of the Jacobian, appears as the term <span class="math inline">\(+\lambda_TT\)</span> in the equation for <span class="math inline">\(\lambda_E\)</span>, and the recruitment of effector cells by the tumor, which gives the entry <span class="math inline">\(\partial E&#39;/\partial T=pgE/(g+T)^2-mE\)</span>, appears in the equation for <span class="math inline">\(\lambda_T\)</span>.</p>
 </div>
 <div class="example">
 <p><span id="exm:oc-kuz-os" class="example"><strong>Example 5.15  (The complete optimality system) </strong></span>Collecting Examples <a href="optimal-control.html#exm:oc-kuz-model">5.1</a>, <a href="optimal-control.html#exm:oc-kuz-adjoint">5.9</a>, and <a href="optimal-control.html#exm:oc-kuz-bounded">5.13</a>, the optimality system for the Kuznetsov problem is</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span class="math display">\[
+\begin{aligned}
 E&#39;&amp;=s+\frac{pET}{g+T}-mET-dE,\\
 T&#39;&amp;=aT-ET-\delta u^*T,\\
 \lambda_E&#39;&amp;=-\lambda_E\Bigl(\frac{pT}{g+T}-mT-d\Bigr)+\lambda_TT,\\
 \lambda_T&#39;&amp;=-A-\lambda_E\Bigl(\frac{pgE}{(g+T)^2}-mE\Bigr)-\lambda_T(a-E-\delta u^*),\\
 u^*&amp;=\min\Bigl\{M,\,\max\Bigl\{0,\,\frac{\delta\lambda_TT}{B}\Bigr\}\Bigr\},
-\end{aligned}\]</span></p>
+\end{aligned}
+\]</span></p>
 <p>with <span class="math inline">\(E(0)=E_0\)</span>, <span class="math inline">\(T(0)=T_0\)</span>, and <span class="math inline">\(\lambda_E(t_f)=\lambda_T(t_f)=0\)</span>. The two states run forward from <span class="math inline">\(t=0\)</span> and the two adjoints run backward from <span class="math inline">\(t=t_f\)</span>; they are coupled through <span class="math inline">\(u^*\)</span> and through the products <span class="math inline">\(ET\)</span> and <span class="math inline">\(\lambda_TT\)</span>.</p>
 </div>
 </div>
@@ -704,15 +767,19 @@ u^*&amp;=\min\Bigl\{M,\,\max\Bigl\{0,\,\frac{\delta\lambda_TT}{B}\Bigr\}\Bigr\},
 <div class="theorem">
 <p><span id="thm:oc-sufficiency" class="theorem"><strong>Theorem 5.2  (Sufficiency; Mangasarian) </strong></span>Suppose the control set <span class="math inline">\(U\)</span> is convex, the terminal cost <span class="math inline">\(\phi\)</span> is convex and differentiable, and an admissible control <span class="math inline">\(u^*\in\mathcal{U}\)</span> with corresponding state <span class="math inline">\(x^*\)</span> and an absolutely continuous adjoint vector <span class="math inline">\(\lambda\)</span> satisfies the state equations, adjoint equations, transversality condition, and Hamiltonian minimization condition.</p>
 <p>If, for almost every <span class="math inline">\(t\in[0,t_f]\)</span>, the mapping</p>
-<p><span class="math display">\[(x,u)
+<p><span class="math display">\[
+(x,u)
 \mapsto
-H(t,x,u,\lambda(t))\]</span></p>
+H(t,x,u,\lambda(t))
+\]</span></p>
 <p>is convex on <span class="math inline">\(\mathbb{R}^n\times U\)</span>, then <span class="math inline">\(u^*\)</span> is an optimal control.</p>
 <p>If the mapping is strictly convex, then <span class="math inline">\(u^*\)</span> is the unique optimal control.</p>
 </div>
 <div class="example">
 <p><span id="exm:oc-kuz-sufficiency" class="example"><strong>Example 5.16  (Sufficiency fails for the Kuznetsov problem) </strong></span>The Hamiltonian of Example <a href="optimal-control.html#exm:oc-kuz-H">5.8</a> is affine in <span class="math inline">\(E\)</span>, so <span class="math inline">\(\partial^2H/\partial E^2=0\)</span>, while</p>
-<p><span class="math display">\[\frac{\partial^2H}{\partial E\,\partial T}=\lambda_E\Bigl(\frac{pg}{(g+T)^2}-m\Bigr)-\lambda_T .\]</span></p>
+<p><span class="math display">\[
+\frac{\partial^2H}{\partial E\,\partial T}=\lambda_E\Bigl(\frac{pg}{(g+T)^2}-m\Bigr)-\lambda_T .
+\]</span></p>
 <p>Whenever this mixed derivative is nonzero, the Hessian of <span class="math inline">\(H\)</span> with respect to <span class="math inline">\((E,T)\)</span> has determinant <span class="math inline">\(-(\partial^2H/\partial E\,\partial T)^2&lt;0\)</span>, so <span class="math inline">\(H\)</span> is not convex in <span class="math inline">\((x,u)\)</span> and Theorem <a href="optimal-control.html#thm:oc-sufficiency">5.2</a> does not apply. Optimality of the computed solution therefore rests on existence (Example <a href="optimal-control.html#exm:oc-kuz-existence">5.7</a>) together with uniqueness of the solution of the optimality system.</p>
 </div>
 </div>
@@ -720,9 +787,11 @@ H(t,x,u,\lambda(t))\]</span></p>
 <h3><span class="header-section-number">5.2.7</span> Uniqueness<a href="optimal-control.html#uniqueness" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Definition (Uniqueness of the Optimal Control).</strong></p>
 <p>An optimal control <span class="math inline">\(u^*\)</span> is unique if every other optimal control <span class="math inline">\(u\)</span> satisfies</p>
-<p><span class="math display">\[u(t)=u^*(t)
+<p><span class="math display">\[
+u(t)=u^*(t)
 \qquad
-\text{for almost every }t\in[0,t_f].\]</span></p>
+\text{for almost every }t\in[0,t_f].
+\]</span></p>
 <p>If the state equations have a unique solution for each admissible control, the corresponding optimal state is also unique.</p>
 <div class="example">
 <p><span id="exm:oc-kuz-uniqueness" class="example"><strong>Example 5.17  (Checking uniqueness numerically) </strong></span>Uniqueness of the optimal control is difficult to prove for nonlinear models over long time horizons, and the Kuznetsov problem with <span class="math inline">\(t_f=20\)</span> is no exception. A practical check is to solve the optimality system from several initial guesses. Starting the safeguarded sweep of Section <a href="optimal-control.html#sec:oc-safeguard">5.5.2</a> from full-dose treatment, half-dose treatment, and the ON–OFF schedules with <span class="math inline">\(\tau_{\mathrm{on}}=0.5\)</span> and <span class="math inline">\(\tau_{\mathrm{off}}=0.5\)</span> or <span class="math inline">\(1\)</span> gives the same control and the same value <span class="math inline">\(J=259.65\)</span> in all four cases. This does not prove uniqueness, but it is reassuring.</p>
@@ -733,31 +802,39 @@ H(t,x,u,\lambda(t))\]</span></p>
 <h2><span class="header-section-number">5.3</span> A Gompertzian Tumor-Growth Model<a href="optimal-control.html#a-gompertzian-tumor-growth-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>To illustrate the application of optimal control theory to cancer modeling, we consider a tumor population <span class="math inline">\(N(t)\)</span> that follows Gompertzian growth in the absence of treatment.</p>
 <p>The uncontrolled Gompertzian model is given by</p>
-<p><span class="math display">\[\frac{dN}{dt}
+<p><span class="math display">\[
+\frac{dN}{dt}
 =
 rN\ln\left(\frac{1}{N}\right),
 \qquad
-N(0)=N_0.\]</span></p>
+N(0)=N_0.
+\]</span></p>
 <p>Here, the tumor population is normalized so that the carrying capacity is one. The parameter <span class="math inline">\(r&gt;0\)</span> represents the tumor growth rate, and the initial tumor population satisfies <span class="math inline">\(0&lt;N_0&lt;1\)</span>.</p>
 <p>To incorporate chemotherapy into the model, we introduce a time-dependent control variable <span class="math inline">\(u(t)\)</span> representing treatment intensity. The controlled Gompertzian model is then given by</p>
-<p><span class="math display">\[\frac{dN}{dt}
+<p><span class="math display">\[
+\frac{dN}{dt}
 =
 rN\ln\left(\frac{1}{N}\right)
 -
 \delta u(t)N,
 \qquad
-N(0)=N_0,\]</span></p>
+N(0)=N_0,
+\]</span></p>
 <p>where <span class="math inline">\(\delta&gt;0\)</span> represents the efficacy of the treatment.</p>
 <p>The first term represents natural tumor growth, while the second term represents treatment-induced tumor reduction. The treatment intensity is constrained by</p>
-<p><span class="math display">\[0\leq u(t)\leq M,\]</span></p>
+<p><span class="math display">\[
+0\leq u(t)\leq M,
+\]</span></p>
 <p>where <span class="math inline">\(M\)</span> is the maximum allowable treatment intensity.</p>
 <div id="objective-functional" class="section level3 hasAnchor" number="5.3.1">
 <h3><span class="header-section-number">5.3.1</span> Objective functional<a href="optimal-control.html#objective-functional" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The goal of treatment is to reduce the tumor population while avoiding unnecessarily intensive chemotherapy. To represent this trade-off, we consider the objective functional</p>
-<p><span class="math display">\[J(u)
+<p><span class="math display">\[
+J(u)
 =
 \int_0^{t_f}
-\left[aN(t)^2+u(t)^2\right]\,dt.\]</span></p>
+\left[aN(t)^2+u(t)^2\right]\,dt.
+\]</span></p>
 <p>The parameter <span class="math inline">\(a&gt;0\)</span> determines the relative importance of reducing the tumor population compared to minimizing treatment intensity.</p>
 <p>The first term penalizes tumor burden, while the second term penalizes intensive treatment. Increasing <span class="math inline">\(a\)</span> places greater emphasis on reducing the tumor population.</p>
 <p>Since there is no terminal cost in this formulation, the objective functional accounts for tumor burden and treatment intensity throughout the entire treatment period rather than only considering the tumor population at the final time.</p>
@@ -766,7 +843,8 @@ N(0)=N_0,\]</span></p>
 <div id="derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution" class="section level2 hasAnchor" number="5.4">
 <h2><span class="header-section-number">5.4</span> Derivation of the Optimality System for the Gompertzian Model and numerical solution<a href="optimal-control.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>We now apply Pontryagin’s Maximum Principle to the controlled Gompertzian tumor-growth model. Introducing the adjoint variable <span class="math inline">\(\lambda(t)\)</span>, the Hamiltonian is given by</p>
-<p><span class="math display">\[H(N,u,\lambda)
+<p><span class="math display">\[
+H(N,u,\lambda)
 =
 aN^2+u^2
 +
@@ -775,13 +853,17 @@ aN^2+u^2
 rN\ln\left(\frac{1}{N}\right)
 -
 \delta uN
-\right].\]</span></p>
+\right].
+\]</span></p>
 <p>The adjoint equation is obtained by taking the negative partial derivative of the Hamiltonian with respect to the state variable <span class="math inline">\(N\)</span>:</p>
-<p><span class="math display">\[\lambda&#39;
+<p><span class="math display">\[
+\lambda&#39;
 =
--\frac{\partial H}{\partial N}.\]</span></p>
+-\frac{\partial H}{\partial N}.
+\]</span></p>
 <p>Differentiating the Hamiltonian with respect to <span class="math inline">\(N\)</span> gives</p>
-<p><span class="math display">\[\frac{\partial H}{\partial N}
+<p><span class="math display">\[
+\frac{\partial H}{\partial N}
 =
 2aN
 +
@@ -792,9 +874,11 @@ r\ln\left(\frac{1}{N}\right)
 r
 -
 \delta u
-\right].\]</span></p>
+\right].
+\]</span></p>
 <p>Therefore, the adjoint equation is</p>
-<p><span class="math display">\[\lambda&#39;
+<p><span class="math display">\[
+\lambda&#39;
 =
 -2aN
 -
@@ -805,32 +889,46 @@ r\ln\left(\frac{1}{N}\right)
 r
 -
 \delta u
-\right].\]</span></p>
+\right].
+\]</span></p>
 <p>Since the objective functional does not contain a terminal cost, the transversality condition is</p>
-<p><span class="math display">\[\lambda(t_f)=0.\]</span></p>
+<p><span class="math display">\[
+\lambda(t_f)=0.
+\]</span></p>
 <p>To characterize the optimal control, we differentiate the Hamiltonian with respect to the control variable <span class="math inline">\(u\)</span>:</p>
-<p><span class="math display">\[\frac{\partial H}{\partial u}
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}
 =
-2u-\lambda\delta N.\]</span></p>
+2u-\lambda\delta N.
+\]</span></p>
 <p>For an interior optimal control, we set this derivative equal to zero:</p>
-<p><span class="math display">\[2u-\lambda\delta N=0.\]</span></p>
+<p><span class="math display">\[
+2u-\lambda\delta N=0.
+\]</span></p>
 <p>Solving for <span class="math inline">\(u\)</span> gives the unconstrained optimal control</p>
-<p><span class="math display">\[\widetilde{u}(t)
+<p><span class="math display">\[
+\widetilde{u}(t)
 =
-\frac{\lambda(t)\delta N(t)}{2}.\]</span></p>
+\frac{\lambda(t)\delta N(t)}{2}.
+\]</span></p>
 <p>Since the second partial derivative of the Hamiltonian with respect to <span class="math inline">\(u\)</span> is</p>
-<p><span class="math display">\[\frac{\partial^2 H}{\partial u^2}=2&gt;0,\]</span></p>
+<p><span class="math display">\[
+\frac{\partial^2 H}{\partial u^2}=2&gt;0,
+\]</span></p>
 <p>the Hamiltonian is strictly convex with respect to the control. However, the treatment intensity must also satisfy the control constraint <span class="math inline">\(0\leq u(t)\leq M\)</span>. Projecting the unconstrained control onto the admissible interval gives</p>
-<p><span class="math display">\[u^*(t)
+<p><span class="math display">\[
+u^*(t)
 =
 \min\left\{
 M,
 \max\left\{
 0,\frac{\lambda(t)\delta N(t)}{2}
 \right\}
-\right\}.\]</span></p>
+\right\}.
+\]</span></p>
 <p>Combining the state equation, adjoint equation, and optimal control characterization gives the following optimality system:</p>
-<p><span class="math display">\[\begin{aligned}
+<p><span class="math display">\[
+\begin{aligned}
 N&#39; &amp;=
 rN\ln\left(\frac{1}{N}\right)
 -
@@ -850,11 +948,14 @@ u^* &amp;=
 \min\left\{
 M,\max\left\{0,\frac{\lambda\delta N}{2}\right\}
 \right\}.
-\end{aligned}\]</span></p>
+\end{aligned}
+\]</span></p>
 <p>The system satisfies the boundary conditions</p>
-<p><span class="math display">\[N(0)=N_0,
+<p><span class="math display">\[
+N(0)=N_0,
 \qquad
-\lambda(t_f)=0.\]</span></p>
+\lambda(t_f)=0.
+\]</span></p>
 <p>Since the state equation has an initial condition and the adjoint equation has a terminal condition, the optimality system forms a two-point boundary value problem.</p>
 <p>The forward-backward sweep method can be used to numerically approximate a solution to this system. This method alternates between solving the state equation forward in time and solving the adjoint equation backward in time, updating the control at each iteration.</p>
 <p>The forward-backward sweep method consists of the following steps:</p>
@@ -864,11 +965,13 @@ M,\max\left\{0,\frac{\lambda\delta N}{2}\right\}
 <li><p>Solve the adjoint equation backward in time using the computed state trajectory and the terminal condition <span class="math inline">\(\lambda(t_f)=0\)</span>.</p></li>
 <li><p>Calculate a new control using the optimal control characterization.</p></li>
 <li><p>Update the control by taking a weighted average of the previous and newly calculated controls:</p>
-<p><span class="math display">\[u_{\text{updated}}
+<p><span class="math display">\[
+u_{\text{updated}}
 =
 \theta u_{\text{new}}
 +
-(1-\theta)u_{\text{old}},\]</span></p>
+(1-\theta)u_{\text{old}},
+\]</span></p>
 <p>where <span class="math inline">\(0&lt;\theta\leq1\)</span> is the relaxation parameter.</p></li>
 <li><p>Repeat the process until the relative changes in the state, adjoint, and control trajectories fall below a specified tolerance.</p></li>
 </ol>
@@ -1263,20 +1366,30 @@ Reset parameters
 <p>The relaxation step of the forward–backward sweep can be made safe by checking the objective functional. The justification rests on a formula for the derivative of <span class="math inline">\(J\)</span> that holds for every admissible control, optimal or not.</p>
 <div class="lemma">
 <p><span id="lem:oc-gradient" class="lemma"><strong>Lemma 5.1  (Derivative of the objective functional) </strong></span>Assume that <span class="math inline">\(f\)</span>, <span class="math inline">\(g\)</span>, and <span class="math inline">\(\phi\)</span> are continuously differentiable. Let <span class="math inline">\(u\)</span> and <span class="math inline">\(l\)</span> be bounded measurable functions such that <span class="math inline">\(u+\varepsilon l\in\mathcal{U}\)</span> for all small <span class="math inline">\(\varepsilon&gt;0\)</span>, let <span class="math inline">\(x\)</span> be the state of <span class="math inline">\(u\)</span>, and let <span class="math inline">\(\lambda\)</span> solve the adjoint equations</p>
-<p><span class="math display">\[\lambda&#39;=-\frac{\partial H}{\partial x}(t,x,u,\lambda),\qquad\lambda(t_f)=\nabla_x\phi(x(t_f)),\]</span></p>
+<p><span class="math display">\[
+\lambda&#39;=-\frac{\partial H}{\partial x}(t,x,u,\lambda),\qquad\lambda(t_f)=\nabla_x\phi(x(t_f)),
+\]</span></p>
 <p>along <span class="math inline">\((x,u)\)</span>. Then</p>
-<p><span class="math display">\[\lim_{\varepsilon\to0^+}\frac{J(u+\varepsilon l)-J(u)}{\varepsilon}=\int_0^{t_f}\frac{\partial H}{\partial u}\bigl(t,x(t),u(t),\lambda(t)\bigr)\,l(t)\,dt .\]</span></p>
+<p><span class="math display">\[
+\lim_{\varepsilon\to0^+}\frac{J(u+\varepsilon l)-J(u)}{\varepsilon}=\int_0^{t_f}\frac{\partial H}{\partial u}\bigl(t,x(t),u(t),\lambda(t)\bigr)\,l(t)\,dt .
+\]</span></p>
 </div>
-<p>The proof differentiates the state with respect to the control and integrates by parts against the adjoint; it is the first half of the derivation of the Maximum Principle in <span class="citation">Lenhart and Workman (<a href="references-1.html#ref-lenhart07">2007</a>, ch. 1)</span>. In this sense <span class="math inline">\(\partial H/\partial u\)</span> is the gradient of <span class="math inline">\(J\)</span>, and one backward solve of the adjoint equations gives the derivative of <span class="math inline">\(J\)</span> in every direction <span class="math inline">\(l\)</span>.</p>
+<p>The proof differentiates the state with respect to the control and integrates by parts against the adjoint; it is the first half of the derivation of the Maximum Principle in <span class="citation">(<a href="#ref-lenhart07"><strong>lenhart07?</strong></a>, ch. 1)</span>. In this sense <span class="math inline">\(\partial H/\partial u\)</span> is the gradient of <span class="math inline">\(J\)</span>, and one backward solve of the adjoint equations gives the derivative of <span class="math inline">\(J\)</span> in every direction <span class="math inline">\(l\)</span>.</p>
 <div class="proposition">
 <p><span id="prp:oc-descent" class="proposition"><strong>Proposition 5.1  (The sweep update is a descent direction) </strong></span>Let <span class="math inline">\(U=[u_{\min},u_{\max}]\)</span> and suppose that, along <span class="math inline">\((x,u,\lambda)\)</span>,</p>
-<p><span class="math display">\[\frac{\partial H}{\partial u}=B\bigl(u-\widetilde u(t)\bigr)\]</span></p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}=B\bigl(u-\widetilde u(t)\bigr)
+\]</span></p>
 <p>for a constant <span class="math inline">\(B&gt;0\)</span> and some function <span class="math inline">\(\widetilde u\)</span>, as is the case when <span class="math inline">\(H\)</span> contains the term <span class="math inline">\(\tfrac{B}{2}u^2\)</span> and is otherwise affine in <span class="math inline">\(u\)</span>. Let <span class="math inline">\(\bar u=\min\{u_{\max},\max\{u_{\min},\widetilde u\}\}\)</span> be the updated control of step 4 of the sweep and <span class="math inline">\(\Delta u=\bar u-u\)</span>. Then</p>
-<p><span class="math display">\[\lim_{\varepsilon\to0^+}\frac{J(u+\varepsilon\,\Delta u)-J(u)}{\varepsilon}\leq -B\int_0^{t_f}\Delta u(t)^2\,dt .\]</span></p>
+<p><span class="math display">\[
+\lim_{\varepsilon\to0^+}\frac{J(u+\varepsilon\,\Delta u)-J(u)}{\varepsilon}\leq -B\int_0^{t_f}\Delta u(t)^2\,dt .
+\]</span></p>
 <p>Consequently, unless <span class="math inline">\(\Delta u=0\)</span> almost everywhere, <span class="math inline">\(J(u+\theta\,\Delta u)&lt;J(u)\)</span> for all sufficiently small <span class="math inline">\(\theta&gt;0\)</span>. Moreover, <span class="math inline">\(u+\theta\,\Delta u\)</span> is admissible for <span class="math inline">\(0\leq\theta\leq1\)</span>.</p>
 </div>
 <p><em>Proof.</em> Since <span class="math inline">\(\bar u\)</span> is the point of <span class="math inline">\([u_{\min},u_{\max}]\)</span> closest to <span class="math inline">\(\widetilde u\)</span> and <span class="math inline">\(u(t)\)</span> lies in this interval, <span class="math inline">\((\widetilde u-\bar u)(u-\bar u)\leq0\)</span>. Hence, pointwise,</p>
-<p><span class="math display">\[\frac{\partial H}{\partial u}\,\Delta u=-B(\widetilde u-u)(\bar u-u)=B(\widetilde u-\bar u)(u-\bar u)-B(\bar u-u)^2\leq -B\,\Delta u^2 .\]</span></p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}\,\Delta u=-B(\widetilde u-u)(\bar u-u)=B(\widetilde u-\bar u)(u-\bar u)-B(\bar u-u)^2\leq -B\,\Delta u^2 .
+\]</span></p>
 <p>Integrating and applying Lemma <a href="optimal-control.html#lem:oc-gradient">5.1</a> with <span class="math inline">\(l=\Delta u\)</span> gives the inequality. Finally, <span class="math inline">\(u+\theta\,\Delta u=(1-\theta)u+\theta\bar u\)</span> is a convex combination of two functions with values in <span class="math inline">\(U\)</span>.</p>
 <p>The relaxed update of step 5 of the sweep is exactly <span class="math inline">\(u_{\mathrm{updated}}=\theta\bar u+(1-\theta)u=u+\theta\,\Delta u\)</span>. The plain sweep uses a fixed <span class="math inline">\(\theta\)</span>, which may be too long a step. The <em>safeguarded sweep</em> chooses <span class="math inline">\(\theta\)</span> by backtracking, replacing step 5 by the following rule.</p>
 <blockquote>
@@ -1289,127 +1402,127 @@ Reset parameters
 <div class="example">
 <p><span id="exm:oc-kuz-fbsm" class="example"><strong>Example 5.19  (Optimal chemotherapy for the Kuznetsov model) </strong></span>The code below implements the safeguarded sweep for the optimality system of Example <a href="optimal-control.html#exm:oc-kuz-os">5.15</a>. The parameters are stored in the list <code>kuz_par</code> under the names of Example <a href="optimal-control.html#exm:oc-kuz-model">5.1</a>, with <code>delta</code> for <span class="math inline">\(\delta\)</span>. The forward sweep stops when the tumor exceeds <span class="math inline">\(10^4\)</span> units (<span class="math inline">\(10^{10}\)</span> cells), which we treat as escape, with cost <span class="math inline">\(J=\infty\)</span>. The sweep starts from full-dose treatment (Example <a href="optimal-control.html#exm:oc-kuz-plain">5.18</a>), and setting <code>safeguard = FALSE</code> gives the plain sweep.</p>
 </div>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="optimal-control.html#cb17-1" tabindex="-1"></a>kuz_par <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">s =</span> <span class="fl">0.1181</span>, <span class="at">p =</span> <span class="fl">1.131</span>, <span class="at">g =</span> <span class="fl">20.19</span>, <span class="at">m =</span> <span class="fl">0.00311</span>,</span>
-<span id="cb17-2"><a href="optimal-control.html#cb17-2" tabindex="-1"></a>                <span class="at">d =</span> <span class="fl">0.3743</span>, <span class="at">a =</span> <span class="fl">1.636</span>,</span>
-<span id="cb17-3"><a href="optimal-control.html#cb17-3" tabindex="-1"></a>                <span class="at">delta =</span> <span class="dv">2</span>, <span class="at">M =</span> <span class="dv">1</span>,</span>
-<span id="cb17-4"><a href="optimal-control.html#cb17-4" tabindex="-1"></a>                <span class="at">A =</span> <span class="dv">1</span>, <span class="at">B =</span> <span class="dv">50</span>, <span class="at">tf =</span> <span class="dv">20</span>,</span>
-<span id="cb17-5"><a href="optimal-control.html#cb17-5" tabindex="-1"></a>                <span class="at">E0 =</span> <span class="fl">0.1181</span> <span class="sc">/</span> <span class="fl">0.3743</span>, <span class="at">T0 =</span> <span class="dv">50</span>)</span>
-<span id="cb17-6"><a href="optimal-control.html#cb17-6" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="optimal-control.html#cb17-7" tabindex="-1"></a>T_fail <span class="ot">&lt;-</span> <span class="dv">1</span>e4</span>
-<span id="cb17-8"><a href="optimal-control.html#cb17-8" tabindex="-1"></a></span>
-<span id="cb17-9"><a href="optimal-control.html#cb17-9" tabindex="-1"></a>kuz_rhs <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u, pars) {</span>
-<span id="cb17-10"><a href="optimal-control.html#cb17-10" tabindex="-1"></a>  <span class="fu">c</span>(pars<span class="sc">$</span>s <span class="sc">+</span> pars<span class="sc">$</span>p <span class="sc">*</span> E <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> E <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d <span class="sc">*</span> E,</span>
-<span id="cb17-11"><a href="optimal-control.html#cb17-11" tabindex="-1"></a>    pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">-</span> E <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> u <span class="sc">*</span> T)</span>
-<span id="cb17-12"><a href="optimal-control.html#cb17-12" tabindex="-1"></a>}</span>
-<span id="cb17-13"><a href="optimal-control.html#cb17-13" tabindex="-1"></a></span>
-<span id="cb17-14"><a href="optimal-control.html#cb17-14" tabindex="-1"></a>kuz_adj <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, lE, lT, u, pars) {</span>
-<span id="cb17-15"><a href="optimal-control.html#cb17-15" tabindex="-1"></a>  <span class="fu">c</span>(<span class="sc">-</span>lE <span class="sc">*</span> (pars<span class="sc">$</span>p <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d) <span class="sc">+</span> lT <span class="sc">*</span> T,</span>
-<span id="cb17-16"><a href="optimal-control.html#cb17-16" tabindex="-1"></a>    <span class="sc">-</span>pars<span class="sc">$</span>A <span class="sc">-</span> lE <span class="sc">*</span> (pars<span class="sc">$</span>p <span class="sc">*</span> pars<span class="sc">$</span>g <span class="sc">*</span> E <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T)<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> E) <span class="sc">-</span></span>
-<span id="cb17-17"><a href="optimal-control.html#cb17-17" tabindex="-1"></a>      lT <span class="sc">*</span> (pars<span class="sc">$</span>a <span class="sc">-</span> E <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> u))</span>
-<span id="cb17-18"><a href="optimal-control.html#cb17-18" tabindex="-1"></a>}</span>
-<span id="cb17-19"><a href="optimal-control.html#cb17-19" tabindex="-1"></a></span>
-<span id="cb17-20"><a href="optimal-control.html#cb17-20" tabindex="-1"></a>kuz_equilibria <span class="ot">&lt;-</span> <span class="cf">function</span>(pars) {</span>
-<span id="cb17-21"><a href="optimal-control.html#cb17-21" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="cf">function</span>(T) pars<span class="sc">$</span>s <span class="sc">+</span> pars<span class="sc">$</span>p <span class="sc">*</span> pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span></span>
-<span id="cb17-22"><a href="optimal-control.html#cb17-22" tabindex="-1"></a>    pars<span class="sc">$</span>m <span class="sc">*</span> pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d <span class="sc">*</span> pars<span class="sc">$</span>a</span>
-<span id="cb17-23"><a href="optimal-control.html#cb17-23" tabindex="-1"></a>  grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">2000</span>, <span class="at">length.out =</span> <span class="dv">20001</span>)</span>
-<span id="cb17-24"><a href="optimal-control.html#cb17-24" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">diff</span>(<span class="fu">sign</span>(<span class="fu">f</span>(grid))) <span class="sc">!=</span> <span class="dv">0</span>)</span>
-<span id="cb17-25"><a href="optimal-control.html#cb17-25" tabindex="-1"></a>  <span class="fu">vapply</span>(k, <span class="cf">function</span>(i) <span class="fu">uniroot</span>(f, grid[<span class="fu">c</span>(i, i <span class="sc">+</span> <span class="dv">1</span>)], <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">10</span>)<span class="sc">$</span>root,</span>
-<span id="cb17-26"><a href="optimal-control.html#cb17-26" tabindex="-1"></a>         <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb17-27"><a href="optimal-control.html#cb17-27" tabindex="-1"></a>}</span></code></pre></div>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="optimal-control.html#cb18-1" tabindex="-1"></a>kuz_step <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u1, um, u2, h, pars) {</span>
-<span id="cb18-2"><a href="optimal-control.html#cb18-2" tabindex="-1"></a>  k1 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E, T, u1, pars)</span>
-<span id="cb18-3"><a href="optimal-control.html#cb18-3" tabindex="-1"></a>  k2 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k1[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, T <span class="sc">+</span> h <span class="sc">*</span> k1[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>, um, pars)</span>
-<span id="cb18-4"><a href="optimal-control.html#cb18-4" tabindex="-1"></a>  k3 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, T <span class="sc">+</span> h <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>, um, pars)</span>
-<span id="cb18-5"><a href="optimal-control.html#cb18-5" tabindex="-1"></a>  k4 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k3[<span class="dv">1</span>], T <span class="sc">+</span> h <span class="sc">*</span> k3[<span class="dv">2</span>], u2, pars)</span>
-<span id="cb18-6"><a href="optimal-control.html#cb18-6" tabindex="-1"></a>  <span class="fu">c</span>(E, T) <span class="sc">+</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1 <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2 <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3 <span class="sc">+</span> k4)</span>
-<span id="cb18-7"><a href="optimal-control.html#cb18-7" tabindex="-1"></a>}</span>
-<span id="cb18-8"><a href="optimal-control.html#cb18-8" tabindex="-1"></a></span>
-<span id="cb18-9"><a href="optimal-control.html#cb18-9" tabindex="-1"></a>kuz_forward <span class="ot">&lt;-</span> <span class="cf">function</span>(u, h, pars, <span class="at">piecewise =</span> <span class="cn">FALSE</span>) {</span>
-<span id="cb18-10"><a href="optimal-control.html#cb18-10" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="cf">if</span> (piecewise) <span class="fu">length</span>(u) <span class="cf">else</span> <span class="fu">length</span>(u) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb18-11"><a href="optimal-control.html#cb18-11" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n <span class="sc">+</span> <span class="dv">1</span>); T <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb18-12"><a href="optimal-control.html#cb18-12" tabindex="-1"></a>  E[<span class="dv">1</span>] <span class="ot">&lt;-</span> pars<span class="sc">$</span>E0; T[<span class="dv">1</span>] <span class="ot">&lt;-</span> pars<span class="sc">$</span>T0</span>
-<span id="cb18-13"><a href="optimal-control.html#cb18-13" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb18-14"><a href="optimal-control.html#cb18-14" tabindex="-1"></a>    x <span class="ot">&lt;-</span> <span class="cf">if</span> (piecewise) <span class="fu">kuz_step</span>(E[i], T[i], u[i], u[i], u[i], h, pars)</span>
-<span id="cb18-15"><a href="optimal-control.html#cb18-15" tabindex="-1"></a>         <span class="cf">else</span> <span class="fu">kuz_step</span>(E[i], T[i], u[i], (u[i] <span class="sc">+</span> u[i <span class="sc">+</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span>, u[i <span class="sc">+</span> <span class="dv">1</span>],</span>
-<span id="cb18-16"><a href="optimal-control.html#cb18-16" tabindex="-1"></a>                       h, pars)</span>
-<span id="cb18-17"><a href="optimal-control.html#cb18-17" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.finite</span>(x[<span class="dv">2</span>]) <span class="sc">||</span> x[<span class="dv">2</span>] <span class="sc">&gt;</span> T_fail) <span class="cf">break</span></span>
-<span id="cb18-18"><a href="optimal-control.html#cb18-18" tabindex="-1"></a>    E[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> x[<span class="dv">1</span>]; T[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> x[<span class="dv">2</span>]</span>
-<span id="cb18-19"><a href="optimal-control.html#cb18-19" tabindex="-1"></a>  }</span>
-<span id="cb18-20"><a href="optimal-control.html#cb18-20" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">E =</span> E, <span class="at">T =</span> T, <span class="at">escaped =</span> <span class="fu">anyNA</span>(T))</span>
-<span id="cb18-21"><a href="optimal-control.html#cb18-21" tabindex="-1"></a>}</span>
-<span id="cb18-22"><a href="optimal-control.html#cb18-22" tabindex="-1"></a></span>
-<span id="cb18-23"><a href="optimal-control.html#cb18-23" tabindex="-1"></a>kuz_backward <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u, h, pars) {</span>
-<span id="cb18-24"><a href="optimal-control.html#cb18-24" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(u) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb18-25"><a href="optimal-control.html#cb18-25" tabindex="-1"></a>  lE <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n <span class="sc">+</span> <span class="dv">1</span>); lT <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb18-26"><a href="optimal-control.html#cb18-26" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> (n <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="dv">2</span>) {</span>
-<span id="cb18-27"><a href="optimal-control.html#cb18-27" tabindex="-1"></a>    um <span class="ot">&lt;-</span> (u[i] <span class="sc">+</span> u[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb18-28"><a href="optimal-control.html#cb18-28" tabindex="-1"></a>    Em <span class="ot">&lt;-</span> (E[i] <span class="sc">+</span> E[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span>; Tm <span class="ot">&lt;-</span> (T[i] <span class="sc">+</span> T[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb18-29"><a href="optimal-control.html#cb18-29" tabindex="-1"></a>    k1 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(E[i], T[i], lE[i], lT[i], u[i], pars)</span>
-<span id="cb18-30"><a href="optimal-control.html#cb18-30" tabindex="-1"></a>    k2 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(Em, Tm, lE[i] <span class="sc">-</span> h <span class="sc">*</span> k1[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, lT[i] <span class="sc">-</span> h <span class="sc">*</span> k1[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb18-31"><a href="optimal-control.html#cb18-31" tabindex="-1"></a>                  um, pars)</span>
-<span id="cb18-32"><a href="optimal-control.html#cb18-32" tabindex="-1"></a>    k3 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(Em, Tm, lE[i] <span class="sc">-</span> h <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, lT[i] <span class="sc">-</span> h <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb18-33"><a href="optimal-control.html#cb18-33" tabindex="-1"></a>                  um, pars)</span>
-<span id="cb18-34"><a href="optimal-control.html#cb18-34" tabindex="-1"></a>    k4 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(E[i <span class="sc">-</span> <span class="dv">1</span>], T[i <span class="sc">-</span> <span class="dv">1</span>], lE[i] <span class="sc">-</span> h <span class="sc">*</span> k3[<span class="dv">1</span>], lT[i] <span class="sc">-</span> h <span class="sc">*</span> k3[<span class="dv">2</span>],</span>
-<span id="cb18-35"><a href="optimal-control.html#cb18-35" tabindex="-1"></a>                  u[i <span class="sc">-</span> <span class="dv">1</span>], pars)</span>
-<span id="cb18-36"><a href="optimal-control.html#cb18-36" tabindex="-1"></a>    lE[i <span class="sc">-</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> lE[i] <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3[<span class="dv">1</span>] <span class="sc">+</span> k4[<span class="dv">1</span>])</span>
-<span id="cb18-37"><a href="optimal-control.html#cb18-37" tabindex="-1"></a>    lT[i <span class="sc">-</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> lT[i] <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3[<span class="dv">2</span>] <span class="sc">+</span> k4[<span class="dv">2</span>])</span>
-<span id="cb18-38"><a href="optimal-control.html#cb18-38" tabindex="-1"></a>  }</span>
-<span id="cb18-39"><a href="optimal-control.html#cb18-39" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">lE =</span> lE, <span class="at">lT =</span> lT)</span>
-<span id="cb18-40"><a href="optimal-control.html#cb18-40" tabindex="-1"></a>}</span>
-<span id="cb18-41"><a href="optimal-control.html#cb18-41" tabindex="-1"></a></span>
-<span id="cb18-42"><a href="optimal-control.html#cb18-42" tabindex="-1"></a>trap <span class="ot">&lt;-</span> <span class="cf">function</span>(y, h) h <span class="sc">*</span> (<span class="fu">sum</span>(y) <span class="sc">-</span> (y[<span class="dv">1</span>] <span class="sc">+</span> y[<span class="fu">length</span>(y)]) <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb18-43"><a href="optimal-control.html#cb18-43" tabindex="-1"></a></span>
-<span id="cb18-44"><a href="optimal-control.html#cb18-44" tabindex="-1"></a>kuz_cost <span class="ot">&lt;-</span> <span class="cf">function</span>(T, u, h, pars) {</span>
-<span id="cb18-45"><a href="optimal-control.html#cb18-45" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(T)) <span class="fu">return</span>(<span class="cn">Inf</span>)</span>
-<span id="cb18-46"><a href="optimal-control.html#cb18-46" tabindex="-1"></a>  <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> T <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> u<span class="sc">^</span><span class="dv">2</span>, h)</span>
-<span id="cb18-47"><a href="optimal-control.html#cb18-47" tabindex="-1"></a>}</span></code></pre></div>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="optimal-control.html#cb19-1" tabindex="-1"></a>fbsm_kuz <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">4</span>, <span class="at">max_iter =</span> <span class="dv">500</span>,</span>
-<span id="cb19-2"><a href="optimal-control.html#cb19-2" tabindex="-1"></a>                     <span class="at">theta0 =</span> <span class="fl">0.5</span>, <span class="at">u0 =</span> <span class="cn">NULL</span>, <span class="at">safeguard =</span> <span class="cn">TRUE</span>) {</span>
-<span id="cb19-3"><a href="optimal-control.html#cb19-3" tabindex="-1"></a>  h <span class="ot">&lt;-</span> pars<span class="sc">$</span>tf <span class="sc">/</span> n</span>
-<span id="cb19-4"><a href="optimal-control.html#cb19-4" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb19-5"><a href="optimal-control.html#cb19-5" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.null</span>(u0)) <span class="fu">rep</span>(pars<span class="sc">$</span>M, n <span class="sc">+</span> <span class="dv">1</span>) <span class="cf">else</span> u0</span>
-<span id="cb19-6"><a href="optimal-control.html#cb19-6" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
-<span id="cb19-7"><a href="optimal-control.html#cb19-7" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb19-8"><a href="optimal-control.html#cb19-8" tabindex="-1"></a>  J_hist <span class="ot">&lt;-</span> J</span>
-<span id="cb19-9"><a href="optimal-control.html#cb19-9" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> theta0</span>
-<span id="cb19-10"><a href="optimal-control.html#cb19-10" tabindex="-1"></a>  change <span class="ot">&lt;-</span> <span class="cn">Inf</span></span>
-<span id="cb19-11"><a href="optimal-control.html#cb19-11" tabindex="-1"></a></span>
-<span id="cb19-12"><a href="optimal-control.html#cb19-12" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>max_iter) {</span>
-<span id="cb19-13"><a href="optimal-control.html#cb19-13" tabindex="-1"></a>    adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb19-14"><a href="optimal-control.html#cb19-14" tabindex="-1"></a>    u_new <span class="ot">&lt;-</span> <span class="fu">pmin</span>(pars<span class="sc">$</span>M, <span class="fu">pmax</span>(<span class="dv">0</span>, pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T <span class="sc">/</span> pars<span class="sc">$</span>B))</span>
-<span id="cb19-15"><a href="optimal-control.html#cb19-15" tabindex="-1"></a>    du <span class="ot">&lt;-</span> u_new <span class="sc">-</span> u</span>
-<span id="cb19-16"><a href="optimal-control.html#cb19-16" tabindex="-1"></a>    change <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(du)) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">sum</span>(<span class="fu">abs</span>(u)), <span class="dv">1</span>e<span class="sc">-</span><span class="dv">12</span>)</span>
-<span id="cb19-17"><a href="optimal-control.html#cb19-17" tabindex="-1"></a>    <span class="cf">if</span> (change <span class="sc">&lt;</span> tol) <span class="cf">break</span></span>
-<span id="cb19-18"><a href="optimal-control.html#cb19-18" tabindex="-1"></a></span>
-<span id="cb19-19"><a href="optimal-control.html#cb19-19" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span>safeguard) {</span>
-<span id="cb19-20"><a href="optimal-control.html#cb19-20" tabindex="-1"></a>      u <span class="ot">&lt;-</span> u <span class="sc">+</span> theta0 <span class="sc">*</span> du</span>
-<span id="cb19-21"><a href="optimal-control.html#cb19-21" tabindex="-1"></a>      st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
-<span id="cb19-22"><a href="optimal-control.html#cb19-22" tabindex="-1"></a>      J <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb19-23"><a href="optimal-control.html#cb19-23" tabindex="-1"></a>      J_hist <span class="ot">&lt;-</span> <span class="fu">c</span>(J_hist, J)</span>
-<span id="cb19-24"><a href="optimal-control.html#cb19-24" tabindex="-1"></a>      <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.finite</span>(J)) <span class="cf">break</span></span>
-<span id="cb19-25"><a href="optimal-control.html#cb19-25" tabindex="-1"></a>      <span class="cf">next</span></span>
-<span id="cb19-26"><a href="optimal-control.html#cb19-26" tabindex="-1"></a>    }</span>
-<span id="cb19-27"><a href="optimal-control.html#cb19-27" tabindex="-1"></a></span>
-<span id="cb19-28"><a href="optimal-control.html#cb19-28" tabindex="-1"></a>    <span class="cf">repeat</span> {</span>
-<span id="cb19-29"><a href="optimal-control.html#cb19-29" tabindex="-1"></a>      u_try  <span class="ot">&lt;-</span> u <span class="sc">+</span> theta <span class="sc">*</span> du</span>
-<span id="cb19-30"><a href="optimal-control.html#cb19-30" tabindex="-1"></a>      st_try <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u_try, h, pars)</span>
-<span id="cb19-31"><a href="optimal-control.html#cb19-31" tabindex="-1"></a>      J_try  <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st_try<span class="sc">$</span>T, u_try, h, pars)</span>
-<span id="cb19-32"><a href="optimal-control.html#cb19-32" tabindex="-1"></a>      <span class="cf">if</span> (J_try <span class="sc">&lt;</span> J <span class="sc">||</span> theta <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>) <span class="cf">break</span></span>
-<span id="cb19-33"><a href="optimal-control.html#cb19-33" tabindex="-1"></a>      theta <span class="ot">&lt;-</span> theta <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb19-34"><a href="optimal-control.html#cb19-34" tabindex="-1"></a>    }</span>
-<span id="cb19-35"><a href="optimal-control.html#cb19-35" tabindex="-1"></a>    <span class="cf">if</span> (J_try <span class="sc">&gt;=</span> J) <span class="cf">break</span></span>
-<span id="cb19-36"><a href="optimal-control.html#cb19-36" tabindex="-1"></a></span>
-<span id="cb19-37"><a href="optimal-control.html#cb19-37" tabindex="-1"></a>    u <span class="ot">&lt;-</span> u_try; st <span class="ot">&lt;-</span> st_try; J <span class="ot">&lt;-</span> J_try</span>
-<span id="cb19-38"><a href="optimal-control.html#cb19-38" tabindex="-1"></a>    J_hist <span class="ot">&lt;-</span> <span class="fu">c</span>(J_hist, J)</span>
-<span id="cb19-39"><a href="optimal-control.html#cb19-39" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">min</span>(theta0, <span class="dv">2</span> <span class="sc">*</span> theta)</span>
-<span id="cb19-40"><a href="optimal-control.html#cb19-40" tabindex="-1"></a>  }</span>
-<span id="cb19-41"><a href="optimal-control.html#cb19-41" tabindex="-1"></a></span>
-<span id="cb19-42"><a href="optimal-control.html#cb19-42" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb19-43"><a href="optimal-control.html#cb19-43" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">lE =</span> adj<span class="sc">$</span>lE, <span class="at">lT =</span> adj<span class="sc">$</span>lT, <span class="at">u =</span> u,</span>
-<span id="cb19-44"><a href="optimal-control.html#cb19-44" tabindex="-1"></a>       <span class="at">J =</span> J, <span class="at">J_hist =</span> J_hist, <span class="at">iterations =</span> it, <span class="at">change =</span> change)</span>
-<span id="cb19-45"><a href="optimal-control.html#cb19-45" tabindex="-1"></a>}</span></code></pre></div>
-<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="optimal-control.html#cb20-1" tabindex="-1"></a>kuz_opt <span class="ot">&lt;-</span> <span class="fu">fbsm_kuz</span>(kuz_par)</span>
-<span id="cb20-2"><a href="optimal-control.html#cb20-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;J* =&quot;</span>, <span class="fu">round</span>(kuz_opt<span class="sc">$</span>J, <span class="dv">2</span>), <span class="st">&quot;  iterations:&quot;</span>, kuz_opt<span class="sc">$</span>iterations, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="optimal-control.html#cb12-1" tabindex="-1"></a>kuz_par <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">s =</span> <span class="fl">0.1181</span>, <span class="at">p =</span> <span class="fl">1.131</span>, <span class="at">g =</span> <span class="fl">20.19</span>, <span class="at">m =</span> <span class="fl">0.00311</span>,</span>
+<span id="cb12-2"><a href="optimal-control.html#cb12-2" tabindex="-1"></a>                <span class="at">d =</span> <span class="fl">0.3743</span>, <span class="at">a =</span> <span class="fl">1.636</span>,</span>
+<span id="cb12-3"><a href="optimal-control.html#cb12-3" tabindex="-1"></a>                <span class="at">delta =</span> <span class="dv">2</span>, <span class="at">M =</span> <span class="dv">1</span>,</span>
+<span id="cb12-4"><a href="optimal-control.html#cb12-4" tabindex="-1"></a>                <span class="at">A =</span> <span class="dv">1</span>, <span class="at">B =</span> <span class="dv">50</span>, <span class="at">tf =</span> <span class="dv">20</span>,</span>
+<span id="cb12-5"><a href="optimal-control.html#cb12-5" tabindex="-1"></a>                <span class="at">E0 =</span> <span class="fl">0.1181</span> <span class="sc">/</span> <span class="fl">0.3743</span>, <span class="at">T0 =</span> <span class="dv">50</span>)</span>
+<span id="cb12-6"><a href="optimal-control.html#cb12-6" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="optimal-control.html#cb12-7" tabindex="-1"></a>T_fail <span class="ot">&lt;-</span> <span class="fl">1e4</span></span>
+<span id="cb12-8"><a href="optimal-control.html#cb12-8" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="optimal-control.html#cb12-9" tabindex="-1"></a>kuz_rhs <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u, pars) {</span>
+<span id="cb12-10"><a href="optimal-control.html#cb12-10" tabindex="-1"></a>  <span class="fu">c</span>(pars<span class="sc">$</span>s <span class="sc">+</span> pars<span class="sc">$</span>p <span class="sc">*</span> E <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> E <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d <span class="sc">*</span> E,</span>
+<span id="cb12-11"><a href="optimal-control.html#cb12-11" tabindex="-1"></a>    pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">-</span> E <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> u <span class="sc">*</span> T)</span>
+<span id="cb12-12"><a href="optimal-control.html#cb12-12" tabindex="-1"></a>}</span>
+<span id="cb12-13"><a href="optimal-control.html#cb12-13" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="optimal-control.html#cb12-14" tabindex="-1"></a>kuz_adj <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, lE, lT, u, pars) {</span>
+<span id="cb12-15"><a href="optimal-control.html#cb12-15" tabindex="-1"></a>  <span class="fu">c</span>(<span class="sc">-</span>lE <span class="sc">*</span> (pars<span class="sc">$</span>p <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d) <span class="sc">+</span> lT <span class="sc">*</span> T,</span>
+<span id="cb12-16"><a href="optimal-control.html#cb12-16" tabindex="-1"></a>    <span class="sc">-</span>pars<span class="sc">$</span>A <span class="sc">-</span> lE <span class="sc">*</span> (pars<span class="sc">$</span>p <span class="sc">*</span> pars<span class="sc">$</span>g <span class="sc">*</span> E <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T)<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> pars<span class="sc">$</span>m <span class="sc">*</span> E) <span class="sc">-</span></span>
+<span id="cb12-17"><a href="optimal-control.html#cb12-17" tabindex="-1"></a>      lT <span class="sc">*</span> (pars<span class="sc">$</span>a <span class="sc">-</span> E <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> u))</span>
+<span id="cb12-18"><a href="optimal-control.html#cb12-18" tabindex="-1"></a>}</span>
+<span id="cb12-19"><a href="optimal-control.html#cb12-19" tabindex="-1"></a></span>
+<span id="cb12-20"><a href="optimal-control.html#cb12-20" tabindex="-1"></a>kuz_equilibria <span class="ot">&lt;-</span> <span class="cf">function</span>(pars) {</span>
+<span id="cb12-21"><a href="optimal-control.html#cb12-21" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="cf">function</span>(T) pars<span class="sc">$</span>s <span class="sc">+</span> pars<span class="sc">$</span>p <span class="sc">*</span> pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">/</span> (pars<span class="sc">$</span>g <span class="sc">+</span> T) <span class="sc">-</span></span>
+<span id="cb12-22"><a href="optimal-control.html#cb12-22" tabindex="-1"></a>    pars<span class="sc">$</span>m <span class="sc">*</span> pars<span class="sc">$</span>a <span class="sc">*</span> T <span class="sc">-</span> pars<span class="sc">$</span>d <span class="sc">*</span> pars<span class="sc">$</span>a</span>
+<span id="cb12-23"><a href="optimal-control.html#cb12-23" tabindex="-1"></a>  grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">2000</span>, <span class="at">length.out =</span> <span class="dv">20001</span>)</span>
+<span id="cb12-24"><a href="optimal-control.html#cb12-24" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">diff</span>(<span class="fu">sign</span>(<span class="fu">f</span>(grid))) <span class="sc">!=</span> <span class="dv">0</span>)</span>
+<span id="cb12-25"><a href="optimal-control.html#cb12-25" tabindex="-1"></a>  <span class="fu">vapply</span>(k, <span class="cf">function</span>(i) <span class="fu">uniroot</span>(f, grid[<span class="fu">c</span>(i, i <span class="sc">+</span> <span class="dv">1</span>)], <span class="at">tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>root,</span>
+<span id="cb12-26"><a href="optimal-control.html#cb12-26" tabindex="-1"></a>         <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb12-27"><a href="optimal-control.html#cb12-27" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="optimal-control.html#cb13-1" tabindex="-1"></a>kuz_step <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u1, um, u2, h, pars) {</span>
+<span id="cb13-2"><a href="optimal-control.html#cb13-2" tabindex="-1"></a>  k1 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E, T, u1, pars)</span>
+<span id="cb13-3"><a href="optimal-control.html#cb13-3" tabindex="-1"></a>  k2 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k1[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, T <span class="sc">+</span> h <span class="sc">*</span> k1[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>, um, pars)</span>
+<span id="cb13-4"><a href="optimal-control.html#cb13-4" tabindex="-1"></a>  k3 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, T <span class="sc">+</span> h <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>, um, pars)</span>
+<span id="cb13-5"><a href="optimal-control.html#cb13-5" tabindex="-1"></a>  k4 <span class="ot">&lt;-</span> <span class="fu">kuz_rhs</span>(E <span class="sc">+</span> h <span class="sc">*</span> k3[<span class="dv">1</span>], T <span class="sc">+</span> h <span class="sc">*</span> k3[<span class="dv">2</span>], u2, pars)</span>
+<span id="cb13-6"><a href="optimal-control.html#cb13-6" tabindex="-1"></a>  <span class="fu">c</span>(E, T) <span class="sc">+</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1 <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2 <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3 <span class="sc">+</span> k4)</span>
+<span id="cb13-7"><a href="optimal-control.html#cb13-7" tabindex="-1"></a>}</span>
+<span id="cb13-8"><a href="optimal-control.html#cb13-8" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="optimal-control.html#cb13-9" tabindex="-1"></a>kuz_forward <span class="ot">&lt;-</span> <span class="cf">function</span>(u, h, pars, <span class="at">piecewise =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb13-10"><a href="optimal-control.html#cb13-10" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="cf">if</span> (piecewise) <span class="fu">length</span>(u) <span class="cf">else</span> <span class="fu">length</span>(u) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb13-11"><a href="optimal-control.html#cb13-11" tabindex="-1"></a>  E <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n <span class="sc">+</span> <span class="dv">1</span>); T <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">NA_real_</span>, n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb13-12"><a href="optimal-control.html#cb13-12" tabindex="-1"></a>  E[<span class="dv">1</span>] <span class="ot">&lt;-</span> pars<span class="sc">$</span>E0; T[<span class="dv">1</span>] <span class="ot">&lt;-</span> pars<span class="sc">$</span>T0</span>
+<span id="cb13-13"><a href="optimal-control.html#cb13-13" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb13-14"><a href="optimal-control.html#cb13-14" tabindex="-1"></a>    x <span class="ot">&lt;-</span> <span class="cf">if</span> (piecewise) <span class="fu">kuz_step</span>(E[i], T[i], u[i], u[i], u[i], h, pars)</span>
+<span id="cb13-15"><a href="optimal-control.html#cb13-15" tabindex="-1"></a>         <span class="cf">else</span> <span class="fu">kuz_step</span>(E[i], T[i], u[i], (u[i] <span class="sc">+</span> u[i <span class="sc">+</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span>, u[i <span class="sc">+</span> <span class="dv">1</span>],</span>
+<span id="cb13-16"><a href="optimal-control.html#cb13-16" tabindex="-1"></a>                       h, pars)</span>
+<span id="cb13-17"><a href="optimal-control.html#cb13-17" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.finite</span>(x[<span class="dv">2</span>]) <span class="sc">||</span> x[<span class="dv">2</span>] <span class="sc">&gt;</span> T_fail) <span class="cf">break</span></span>
+<span id="cb13-18"><a href="optimal-control.html#cb13-18" tabindex="-1"></a>    E[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> x[<span class="dv">1</span>]; T[i <span class="sc">+</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> x[<span class="dv">2</span>]</span>
+<span id="cb13-19"><a href="optimal-control.html#cb13-19" tabindex="-1"></a>  }</span>
+<span id="cb13-20"><a href="optimal-control.html#cb13-20" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">E =</span> E, <span class="at">T =</span> T, <span class="at">escaped =</span> <span class="fu">anyNA</span>(T))</span>
+<span id="cb13-21"><a href="optimal-control.html#cb13-21" tabindex="-1"></a>}</span>
+<span id="cb13-22"><a href="optimal-control.html#cb13-22" tabindex="-1"></a></span>
+<span id="cb13-23"><a href="optimal-control.html#cb13-23" tabindex="-1"></a>kuz_backward <span class="ot">&lt;-</span> <span class="cf">function</span>(E, T, u, h, pars) {</span>
+<span id="cb13-24"><a href="optimal-control.html#cb13-24" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(u) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb13-25"><a href="optimal-control.html#cb13-25" tabindex="-1"></a>  lE <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n <span class="sc">+</span> <span class="dv">1</span>); lT <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb13-26"><a href="optimal-control.html#cb13-26" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> (n <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb13-27"><a href="optimal-control.html#cb13-27" tabindex="-1"></a>    um <span class="ot">&lt;-</span> (u[i] <span class="sc">+</span> u[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb13-28"><a href="optimal-control.html#cb13-28" tabindex="-1"></a>    Em <span class="ot">&lt;-</span> (E[i] <span class="sc">+</span> E[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span>; Tm <span class="ot">&lt;-</span> (T[i] <span class="sc">+</span> T[i <span class="sc">-</span> <span class="dv">1</span>]) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb13-29"><a href="optimal-control.html#cb13-29" tabindex="-1"></a>    k1 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(E[i], T[i], lE[i], lT[i], u[i], pars)</span>
+<span id="cb13-30"><a href="optimal-control.html#cb13-30" tabindex="-1"></a>    k2 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(Em, Tm, lE[i] <span class="sc">-</span> h <span class="sc">*</span> k1[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, lT[i] <span class="sc">-</span> h <span class="sc">*</span> k1[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb13-31"><a href="optimal-control.html#cb13-31" tabindex="-1"></a>                  um, pars)</span>
+<span id="cb13-32"><a href="optimal-control.html#cb13-32" tabindex="-1"></a>    k3 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(Em, Tm, lE[i] <span class="sc">-</span> h <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">/</span> <span class="dv">2</span>, lT[i] <span class="sc">-</span> h <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb13-33"><a href="optimal-control.html#cb13-33" tabindex="-1"></a>                  um, pars)</span>
+<span id="cb13-34"><a href="optimal-control.html#cb13-34" tabindex="-1"></a>    k4 <span class="ot">&lt;-</span> <span class="fu">kuz_adj</span>(E[i <span class="sc">-</span> <span class="dv">1</span>], T[i <span class="sc">-</span> <span class="dv">1</span>], lE[i] <span class="sc">-</span> h <span class="sc">*</span> k3[<span class="dv">1</span>], lT[i] <span class="sc">-</span> h <span class="sc">*</span> k3[<span class="dv">2</span>],</span>
+<span id="cb13-35"><a href="optimal-control.html#cb13-35" tabindex="-1"></a>                  u[i <span class="sc">-</span> <span class="dv">1</span>], pars)</span>
+<span id="cb13-36"><a href="optimal-control.html#cb13-36" tabindex="-1"></a>    lE[i <span class="sc">-</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> lE[i] <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3[<span class="dv">1</span>] <span class="sc">+</span> k4[<span class="dv">1</span>])</span>
+<span id="cb13-37"><a href="optimal-control.html#cb13-37" tabindex="-1"></a>    lT[i <span class="sc">-</span> <span class="dv">1</span>] <span class="ot">&lt;-</span> lT[i] <span class="sc">-</span> h <span class="sc">/</span> <span class="dv">6</span> <span class="sc">*</span> (k1[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k2[<span class="dv">2</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k3[<span class="dv">2</span>] <span class="sc">+</span> k4[<span class="dv">2</span>])</span>
+<span id="cb13-38"><a href="optimal-control.html#cb13-38" tabindex="-1"></a>  }</span>
+<span id="cb13-39"><a href="optimal-control.html#cb13-39" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">lE =</span> lE, <span class="at">lT =</span> lT)</span>
+<span id="cb13-40"><a href="optimal-control.html#cb13-40" tabindex="-1"></a>}</span>
+<span id="cb13-41"><a href="optimal-control.html#cb13-41" tabindex="-1"></a></span>
+<span id="cb13-42"><a href="optimal-control.html#cb13-42" tabindex="-1"></a>trap <span class="ot">&lt;-</span> <span class="cf">function</span>(y, h) h <span class="sc">*</span> (<span class="fu">sum</span>(y) <span class="sc">-</span> (y[<span class="dv">1</span>] <span class="sc">+</span> y[<span class="fu">length</span>(y)]) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb13-43"><a href="optimal-control.html#cb13-43" tabindex="-1"></a></span>
+<span id="cb13-44"><a href="optimal-control.html#cb13-44" tabindex="-1"></a>kuz_cost <span class="ot">&lt;-</span> <span class="cf">function</span>(T, u, h, pars) {</span>
+<span id="cb13-45"><a href="optimal-control.html#cb13-45" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(T)) <span class="fu">return</span>(<span class="cn">Inf</span>)</span>
+<span id="cb13-46"><a href="optimal-control.html#cb13-46" tabindex="-1"></a>  <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> T <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> u<span class="sc">^</span><span class="dv">2</span>, h)</span>
+<span id="cb13-47"><a href="optimal-control.html#cb13-47" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="optimal-control.html#cb14-1" tabindex="-1"></a>fbsm_kuz <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">tol =</span> <span class="fl">1e-4</span>, <span class="at">max_iter =</span> <span class="dv">500</span>,</span>
+<span id="cb14-2"><a href="optimal-control.html#cb14-2" tabindex="-1"></a>                     <span class="at">theta0 =</span> <span class="fl">0.5</span>, <span class="at">u0 =</span> <span class="cn">NULL</span>, <span class="at">safeguard =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb14-3"><a href="optimal-control.html#cb14-3" tabindex="-1"></a>  h <span class="ot">&lt;-</span> pars<span class="sc">$</span>tf <span class="sc">/</span> n</span>
+<span id="cb14-4"><a href="optimal-control.html#cb14-4" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb14-5"><a href="optimal-control.html#cb14-5" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.null</span>(u0)) <span class="fu">rep</span>(pars<span class="sc">$</span>M, n <span class="sc">+</span> <span class="dv">1</span>) <span class="cf">else</span> u0</span>
+<span id="cb14-6"><a href="optimal-control.html#cb14-6" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
+<span id="cb14-7"><a href="optimal-control.html#cb14-7" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb14-8"><a href="optimal-control.html#cb14-8" tabindex="-1"></a>  J_hist <span class="ot">&lt;-</span> J</span>
+<span id="cb14-9"><a href="optimal-control.html#cb14-9" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> theta0</span>
+<span id="cb14-10"><a href="optimal-control.html#cb14-10" tabindex="-1"></a>  change <span class="ot">&lt;-</span> <span class="cn">Inf</span></span>
+<span id="cb14-11"><a href="optimal-control.html#cb14-11" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="optimal-control.html#cb14-12" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>max_iter) {</span>
+<span id="cb14-13"><a href="optimal-control.html#cb14-13" tabindex="-1"></a>    adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb14-14"><a href="optimal-control.html#cb14-14" tabindex="-1"></a>    u_new <span class="ot">&lt;-</span> <span class="fu">pmin</span>(pars<span class="sc">$</span>M, <span class="fu">pmax</span>(<span class="dv">0</span>, pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T <span class="sc">/</span> pars<span class="sc">$</span>B))</span>
+<span id="cb14-15"><a href="optimal-control.html#cb14-15" tabindex="-1"></a>    du <span class="ot">&lt;-</span> u_new <span class="sc">-</span> u</span>
+<span id="cb14-16"><a href="optimal-control.html#cb14-16" tabindex="-1"></a>    change <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">abs</span>(du)) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">sum</span>(<span class="fu">abs</span>(u)), <span class="fl">1e-12</span>)</span>
+<span id="cb14-17"><a href="optimal-control.html#cb14-17" tabindex="-1"></a>    <span class="cf">if</span> (change <span class="sc">&lt;</span> tol) <span class="cf">break</span></span>
+<span id="cb14-18"><a href="optimal-control.html#cb14-18" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="optimal-control.html#cb14-19" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span>safeguard) {</span>
+<span id="cb14-20"><a href="optimal-control.html#cb14-20" tabindex="-1"></a>      u <span class="ot">&lt;-</span> u <span class="sc">+</span> theta0 <span class="sc">*</span> du</span>
+<span id="cb14-21"><a href="optimal-control.html#cb14-21" tabindex="-1"></a>      st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
+<span id="cb14-22"><a href="optimal-control.html#cb14-22" tabindex="-1"></a>      J <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb14-23"><a href="optimal-control.html#cb14-23" tabindex="-1"></a>      J_hist <span class="ot">&lt;-</span> <span class="fu">c</span>(J_hist, J)</span>
+<span id="cb14-24"><a href="optimal-control.html#cb14-24" tabindex="-1"></a>      <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.finite</span>(J)) <span class="cf">break</span></span>
+<span id="cb14-25"><a href="optimal-control.html#cb14-25" tabindex="-1"></a>      <span class="cf">next</span></span>
+<span id="cb14-26"><a href="optimal-control.html#cb14-26" tabindex="-1"></a>    }</span>
+<span id="cb14-27"><a href="optimal-control.html#cb14-27" tabindex="-1"></a></span>
+<span id="cb14-28"><a href="optimal-control.html#cb14-28" tabindex="-1"></a>    <span class="cf">repeat</span> {</span>
+<span id="cb14-29"><a href="optimal-control.html#cb14-29" tabindex="-1"></a>      u_try  <span class="ot">&lt;-</span> u <span class="sc">+</span> theta <span class="sc">*</span> du</span>
+<span id="cb14-30"><a href="optimal-control.html#cb14-30" tabindex="-1"></a>      st_try <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u_try, h, pars)</span>
+<span id="cb14-31"><a href="optimal-control.html#cb14-31" tabindex="-1"></a>      J_try  <span class="ot">&lt;-</span> <span class="fu">kuz_cost</span>(st_try<span class="sc">$</span>T, u_try, h, pars)</span>
+<span id="cb14-32"><a href="optimal-control.html#cb14-32" tabindex="-1"></a>      <span class="cf">if</span> (J_try <span class="sc">&lt;</span> J <span class="sc">||</span> theta <span class="sc">&lt;</span> <span class="fl">1e-8</span>) <span class="cf">break</span></span>
+<span id="cb14-33"><a href="optimal-control.html#cb14-33" tabindex="-1"></a>      theta <span class="ot">&lt;-</span> theta <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb14-34"><a href="optimal-control.html#cb14-34" tabindex="-1"></a>    }</span>
+<span id="cb14-35"><a href="optimal-control.html#cb14-35" tabindex="-1"></a>    <span class="cf">if</span> (J_try <span class="sc">&gt;=</span> J) <span class="cf">break</span></span>
+<span id="cb14-36"><a href="optimal-control.html#cb14-36" tabindex="-1"></a></span>
+<span id="cb14-37"><a href="optimal-control.html#cb14-37" tabindex="-1"></a>    u <span class="ot">&lt;-</span> u_try; st <span class="ot">&lt;-</span> st_try; J <span class="ot">&lt;-</span> J_try</span>
+<span id="cb14-38"><a href="optimal-control.html#cb14-38" tabindex="-1"></a>    J_hist <span class="ot">&lt;-</span> <span class="fu">c</span>(J_hist, J)</span>
+<span id="cb14-39"><a href="optimal-control.html#cb14-39" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">min</span>(theta0, <span class="dv">2</span> <span class="sc">*</span> theta)</span>
+<span id="cb14-40"><a href="optimal-control.html#cb14-40" tabindex="-1"></a>  }</span>
+<span id="cb14-41"><a href="optimal-control.html#cb14-41" tabindex="-1"></a></span>
+<span id="cb14-42"><a href="optimal-control.html#cb14-42" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb14-43"><a href="optimal-control.html#cb14-43" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">lE =</span> adj<span class="sc">$</span>lE, <span class="at">lT =</span> adj<span class="sc">$</span>lT, <span class="at">u =</span> u,</span>
+<span id="cb14-44"><a href="optimal-control.html#cb14-44" tabindex="-1"></a>       <span class="at">J =</span> J, <span class="at">J_hist =</span> J_hist, <span class="at">iterations =</span> it, <span class="at">change =</span> change)</span>
+<span id="cb14-45"><a href="optimal-control.html#cb14-45" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="optimal-control.html#cb15-1" tabindex="-1"></a>kuz_opt <span class="ot">&lt;-</span> <span class="fu">fbsm_kuz</span>(kuz_par)</span>
+<span id="cb15-2"><a href="optimal-control.html#cb15-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;J* =&quot;</span>, <span class="fu">round</span>(kuz_opt<span class="sc">$</span>J, <span class="dv">2</span>), <span class="st">&quot;  iterations:&quot;</span>, kuz_opt<span class="sc">$</span>iterations, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>J* = 259.65   iterations: 140 </code></pre>
 <p>The safeguarded sweep converges in 140 iterations to <span class="math inline">\(J(u^*)=259.65\)</span>, and <span class="math inline">\(J\)</span> decreases at every iteration, while the plain sweep keeps oscillating (Figure <a href="optimal-control.html#fig:oc-kuz-conv">5.3</a>). Figure <a href="optimal-control.html#fig:oc-kuz-opt">5.2</a> shows the solution. The optimal schedule gives the full dose until <span class="math inline">\(t\approx 0.7\)</span> and then decreases. It is zero on the interval <span class="math inline">\(8.58\leq t\leq 8.90\)</span> where <span class="math inline">\(\lambda_T&lt;0\)</span> (Example <a href="optimal-control.html#exm:oc-kuz-interp">5.11</a>), as the projection formula requires, while the effector cells, stimulated by the tumor, rise to their peak <span class="math inline">\(E\approx 1.83\)</span> at <span class="math inline">\(t\approx 10.1\)</span>. As the immune response wanes, a second and lower course of treatment follows, peaking at <span class="math inline">\(u^*\approx 0.40\)</span> near <span class="math inline">\(t\approx 14.7\)</span>, and the dose returns to zero at <span class="math inline">\(t_f\)</span> because <span class="math inline">\(\lambda_T(t_f)=0\)</span>. The schedule uses 6.10 units of drug, compared with 20 for continuous full-dose treatment. The optimal control is therefore itself intermittent: it pauses while the immune system does the work.</p>
 <div class="figure"><span style="display:block;" id="fig:oc-kuz-opt"></span>
@@ -1428,57 +1541,61 @@ Figure 5.3: Objective at each iteration of the forward–backward sweep for the 
 <div id="sec:oc-linear" class="section level3 hasAnchor" number="5.5.4">
 <h3><span class="header-section-number">5.5.4</span> Optimal control with a linear treatment cost<a href="optimal-control.html#sec:oc-linear" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Example <a href="optimal-control.html#exm:oc-kuz-linear">5.6</a> noted that a linear treatment cost leads to bang-bang controls, in which the dose is either full or zero. We now compute this control for the Kuznetsov model and compare it with the optimal control of Example <a href="optimal-control.html#exm:oc-kuz-fbsm">5.19</a>. We replace the treatment term <span class="math inline">\(\frac{B}{2}u^2\)</span> by <span class="math inline">\(\frac{B}{2}u\)</span>, so that both costs equal <span class="math inline">\(B/2\)</span> per time unit at full dose, and minimize</p>
-<p><span class="math display">\[J_{\mathrm{lin}}(u)=\int_0^{t_f}\Bigl(A\,T(t)+\frac{B}{2}\,u(t)\Bigr)\,dt .\]</span></p>
+<p><span class="math display">\[
+J_{\mathrm{lin}}(u)=\int_0^{t_f}\Bigl(A\,T(t)+\frac{B}{2}\,u(t)\Bigr)\,dt .
+\]</span></p>
 <p>The state and adjoint equations are unchanged, because the treatment cost does not depend on the states. The Hamiltonian is now linear in <span class="math inline">\(u\)</span>, and minimizing it over <span class="math inline">\([0,M]\)</span> gives</p>
-<p><span class="math display">\[u^*(t)=
+<p><span class="math display">\[
+u^*(t)=
 \begin{cases}
 M, &amp; \varphi(t)&lt;0,\\
 0, &amp; \varphi(t)&gt;0,
 \end{cases}
 \qquad
-\varphi(t)=\frac{B}{2}-\delta\,\lambda_T(t)\,T(t),\]</span></p>
+\varphi(t)=\frac{B}{2}-\delta\,\lambda_T(t)\,T(t),
+\]</span></p>
 <p>where <span class="math inline">\(\varphi\)</span> is the <em>switching function</em>. On an interval where <span class="math inline">\(\varphi\equiv0\)</span> the minimization condition does not determine <span class="math inline">\(u^*\)</span>, and the control may take intermediate values; such an interval is a <em>singular arc</em>. The code below uses the safeguarded sweep with this update; the update direction is again a descent direction, because the new control minimizes <span class="math inline">\(\varphi\,u\)</span> over <span class="math inline">\([0,M]\)</span>.</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="optimal-control.html#cb22-1" tabindex="-1"></a>kuz_cost_lin <span class="ot">&lt;-</span> <span class="cf">function</span>(T, u, h, pars) {</span>
-<span id="cb22-2"><a href="optimal-control.html#cb22-2" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(T)) <span class="fu">return</span>(<span class="cn">Inf</span>)</span>
-<span id="cb22-3"><a href="optimal-control.html#cb22-3" tabindex="-1"></a>  <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> T <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">*</span> u, h)</span>
-<span id="cb22-4"><a href="optimal-control.html#cb22-4" tabindex="-1"></a>}</span>
-<span id="cb22-5"><a href="optimal-control.html#cb22-5" tabindex="-1"></a></span>
-<span id="cb22-6"><a href="optimal-control.html#cb22-6" tabindex="-1"></a>fbsm_kuz_bb <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">tol =</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">4</span>, <span class="at">max_iter =</span> <span class="dv">300</span>,</span>
-<span id="cb22-7"><a href="optimal-control.html#cb22-7" tabindex="-1"></a>                        <span class="at">theta0 =</span> <span class="fl">0.5</span>) {</span>
-<span id="cb22-8"><a href="optimal-control.html#cb22-8" tabindex="-1"></a>  h <span class="ot">&lt;-</span> pars<span class="sc">$</span>tf <span class="sc">/</span> n</span>
-<span id="cb22-9"><a href="optimal-control.html#cb22-9" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb22-10"><a href="optimal-control.html#cb22-10" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">rep</span>(pars<span class="sc">$</span>M, n <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb22-11"><a href="optimal-control.html#cb22-11" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
-<span id="cb22-12"><a href="optimal-control.html#cb22-12" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb22-13"><a href="optimal-control.html#cb22-13" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> theta0</span>
-<span id="cb22-14"><a href="optimal-control.html#cb22-14" tabindex="-1"></a></span>
-<span id="cb22-15"><a href="optimal-control.html#cb22-15" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>max_iter) {</span>
-<span id="cb22-16"><a href="optimal-control.html#cb22-16" tabindex="-1"></a>    adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb22-17"><a href="optimal-control.html#cb22-17" tabindex="-1"></a>    phi <span class="ot">&lt;-</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T</span>
-<span id="cb22-18"><a href="optimal-control.html#cb22-18" tabindex="-1"></a>    du <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(phi <span class="sc">&lt;</span> <span class="dv">0</span>, pars<span class="sc">$</span>M, <span class="dv">0</span>) <span class="sc">-</span> u</span>
-<span id="cb22-19"><a href="optimal-control.html#cb22-19" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">sum</span>(<span class="fu">abs</span>(du)) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">sum</span>(<span class="fu">abs</span>(u)), <span class="dv">1</span>e<span class="sc">-</span><span class="dv">12</span>) <span class="sc">&lt;</span> tol) <span class="cf">break</span></span>
-<span id="cb22-20"><a href="optimal-control.html#cb22-20" tabindex="-1"></a></span>
-<span id="cb22-21"><a href="optimal-control.html#cb22-21" tabindex="-1"></a>    <span class="cf">repeat</span> {</span>
-<span id="cb22-22"><a href="optimal-control.html#cb22-22" tabindex="-1"></a>      u_try  <span class="ot">&lt;-</span> u <span class="sc">+</span> theta <span class="sc">*</span> du</span>
-<span id="cb22-23"><a href="optimal-control.html#cb22-23" tabindex="-1"></a>      st_try <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u_try, h, pars)</span>
-<span id="cb22-24"><a href="optimal-control.html#cb22-24" tabindex="-1"></a>      J_try  <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st_try<span class="sc">$</span>T, u_try, h, pars)</span>
-<span id="cb22-25"><a href="optimal-control.html#cb22-25" tabindex="-1"></a>      <span class="cf">if</span> (J_try <span class="sc">&lt;</span> J <span class="sc">||</span> theta <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">8</span>) <span class="cf">break</span></span>
-<span id="cb22-26"><a href="optimal-control.html#cb22-26" tabindex="-1"></a>      theta <span class="ot">&lt;-</span> theta <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb22-27"><a href="optimal-control.html#cb22-27" tabindex="-1"></a>    }</span>
-<span id="cb22-28"><a href="optimal-control.html#cb22-28" tabindex="-1"></a>    <span class="cf">if</span> (J_try <span class="sc">&gt;=</span> J) <span class="cf">break</span></span>
-<span id="cb22-29"><a href="optimal-control.html#cb22-29" tabindex="-1"></a></span>
-<span id="cb22-30"><a href="optimal-control.html#cb22-30" tabindex="-1"></a>    u <span class="ot">&lt;-</span> u_try; st <span class="ot">&lt;-</span> st_try; J <span class="ot">&lt;-</span> J_try</span>
-<span id="cb22-31"><a href="optimal-control.html#cb22-31" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">min</span>(theta0, <span class="dv">2</span> <span class="sc">*</span> theta)</span>
-<span id="cb22-32"><a href="optimal-control.html#cb22-32" tabindex="-1"></a>  }</span>
-<span id="cb22-33"><a href="optimal-control.html#cb22-33" tabindex="-1"></a></span>
-<span id="cb22-34"><a href="optimal-control.html#cb22-34" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
-<span id="cb22-35"><a href="optimal-control.html#cb22-35" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">u =</span> u,</span>
-<span id="cb22-36"><a href="optimal-control.html#cb22-36" tabindex="-1"></a>       <span class="at">phi =</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T, <span class="at">J =</span> J, <span class="at">iterations =</span> it)</span>
-<span id="cb22-37"><a href="optimal-control.html#cb22-37" tabindex="-1"></a>}</span>
-<span id="cb22-38"><a href="optimal-control.html#cb22-38" tabindex="-1"></a></span>
-<span id="cb22-39"><a href="optimal-control.html#cb22-39" tabindex="-1"></a>pars_lin <span class="ot">&lt;-</span> kuz_par</span>
-<span id="cb22-40"><a href="optimal-control.html#cb22-40" tabindex="-1"></a>pars_lin<span class="sc">$</span>B <span class="ot">&lt;-</span> kuz_par<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb22-41"><a href="optimal-control.html#cb22-41" tabindex="-1"></a>kuz_bb <span class="ot">&lt;-</span> <span class="fu">fbsm_kuz_bb</span>(pars_lin)</span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="optimal-control.html#cb17-1" tabindex="-1"></a>kuz_cost_lin <span class="ot">&lt;-</span> <span class="cf">function</span>(T, u, h, pars) {</span>
+<span id="cb17-2"><a href="optimal-control.html#cb17-2" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(T)) <span class="fu">return</span>(<span class="cn">Inf</span>)</span>
+<span id="cb17-3"><a href="optimal-control.html#cb17-3" tabindex="-1"></a>  <span class="fu">trap</span>(pars<span class="sc">$</span>A <span class="sc">*</span> T <span class="sc">+</span> pars<span class="sc">$</span>B <span class="sc">*</span> u, h)</span>
+<span id="cb17-4"><a href="optimal-control.html#cb17-4" tabindex="-1"></a>}</span>
+<span id="cb17-5"><a href="optimal-control.html#cb17-5" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="optimal-control.html#cb17-6" tabindex="-1"></a>fbsm_kuz_bb <span class="ot">&lt;-</span> <span class="cf">function</span>(pars, <span class="at">n =</span> <span class="dv">1000</span>, <span class="at">tol =</span> <span class="fl">1e-4</span>, <span class="at">max_iter =</span> <span class="dv">300</span>,</span>
+<span id="cb17-7"><a href="optimal-control.html#cb17-7" tabindex="-1"></a>                        <span class="at">theta0 =</span> <span class="fl">0.5</span>) {</span>
+<span id="cb17-8"><a href="optimal-control.html#cb17-8" tabindex="-1"></a>  h <span class="ot">&lt;-</span> pars<span class="sc">$</span>tf <span class="sc">/</span> n</span>
+<span id="cb17-9"><a href="optimal-control.html#cb17-9" tabindex="-1"></a>  t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, pars<span class="sc">$</span>tf, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb17-10"><a href="optimal-control.html#cb17-10" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">rep</span>(pars<span class="sc">$</span>M, n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb17-11"><a href="optimal-control.html#cb17-11" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u, h, pars)</span>
+<span id="cb17-12"><a href="optimal-control.html#cb17-12" tabindex="-1"></a>  J <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb17-13"><a href="optimal-control.html#cb17-13" tabindex="-1"></a>  theta <span class="ot">&lt;-</span> theta0</span>
+<span id="cb17-14"><a href="optimal-control.html#cb17-14" tabindex="-1"></a></span>
+<span id="cb17-15"><a href="optimal-control.html#cb17-15" tabindex="-1"></a>  <span class="cf">for</span> (it <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>max_iter) {</span>
+<span id="cb17-16"><a href="optimal-control.html#cb17-16" tabindex="-1"></a>    adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb17-17"><a href="optimal-control.html#cb17-17" tabindex="-1"></a>    phi <span class="ot">&lt;-</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T</span>
+<span id="cb17-18"><a href="optimal-control.html#cb17-18" tabindex="-1"></a>    du <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(phi <span class="sc">&lt;</span> <span class="dv">0</span>, pars<span class="sc">$</span>M, <span class="dv">0</span>) <span class="sc">-</span> u</span>
+<span id="cb17-19"><a href="optimal-control.html#cb17-19" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">sum</span>(<span class="fu">abs</span>(du)) <span class="sc">/</span> <span class="fu">max</span>(<span class="fu">sum</span>(<span class="fu">abs</span>(u)), <span class="fl">1e-12</span>) <span class="sc">&lt;</span> tol) <span class="cf">break</span></span>
+<span id="cb17-20"><a href="optimal-control.html#cb17-20" tabindex="-1"></a></span>
+<span id="cb17-21"><a href="optimal-control.html#cb17-21" tabindex="-1"></a>    <span class="cf">repeat</span> {</span>
+<span id="cb17-22"><a href="optimal-control.html#cb17-22" tabindex="-1"></a>      u_try  <span class="ot">&lt;-</span> u <span class="sc">+</span> theta <span class="sc">*</span> du</span>
+<span id="cb17-23"><a href="optimal-control.html#cb17-23" tabindex="-1"></a>      st_try <span class="ot">&lt;-</span> <span class="fu">kuz_forward</span>(u_try, h, pars)</span>
+<span id="cb17-24"><a href="optimal-control.html#cb17-24" tabindex="-1"></a>      J_try  <span class="ot">&lt;-</span> <span class="fu">kuz_cost_lin</span>(st_try<span class="sc">$</span>T, u_try, h, pars)</span>
+<span id="cb17-25"><a href="optimal-control.html#cb17-25" tabindex="-1"></a>      <span class="cf">if</span> (J_try <span class="sc">&lt;</span> J <span class="sc">||</span> theta <span class="sc">&lt;</span> <span class="fl">1e-8</span>) <span class="cf">break</span></span>
+<span id="cb17-26"><a href="optimal-control.html#cb17-26" tabindex="-1"></a>      theta <span class="ot">&lt;-</span> theta <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb17-27"><a href="optimal-control.html#cb17-27" tabindex="-1"></a>    }</span>
+<span id="cb17-28"><a href="optimal-control.html#cb17-28" tabindex="-1"></a>    <span class="cf">if</span> (J_try <span class="sc">&gt;=</span> J) <span class="cf">break</span></span>
+<span id="cb17-29"><a href="optimal-control.html#cb17-29" tabindex="-1"></a></span>
+<span id="cb17-30"><a href="optimal-control.html#cb17-30" tabindex="-1"></a>    u <span class="ot">&lt;-</span> u_try; st <span class="ot">&lt;-</span> st_try; J <span class="ot">&lt;-</span> J_try</span>
+<span id="cb17-31"><a href="optimal-control.html#cb17-31" tabindex="-1"></a>    theta <span class="ot">&lt;-</span> <span class="fu">min</span>(theta0, <span class="dv">2</span> <span class="sc">*</span> theta)</span>
+<span id="cb17-32"><a href="optimal-control.html#cb17-32" tabindex="-1"></a>  }</span>
+<span id="cb17-33"><a href="optimal-control.html#cb17-33" tabindex="-1"></a></span>
+<span id="cb17-34"><a href="optimal-control.html#cb17-34" tabindex="-1"></a>  adj <span class="ot">&lt;-</span> <span class="fu">kuz_backward</span>(st<span class="sc">$</span>E, st<span class="sc">$</span>T, u, h, pars)</span>
+<span id="cb17-35"><a href="optimal-control.html#cb17-35" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">t =</span> t, <span class="at">E =</span> st<span class="sc">$</span>E, <span class="at">T =</span> st<span class="sc">$</span>T, <span class="at">u =</span> u,</span>
+<span id="cb17-36"><a href="optimal-control.html#cb17-36" tabindex="-1"></a>       <span class="at">phi =</span> pars<span class="sc">$</span>B <span class="sc">-</span> pars<span class="sc">$</span>delta <span class="sc">*</span> adj<span class="sc">$</span>lT <span class="sc">*</span> st<span class="sc">$</span>T, <span class="at">J =</span> J, <span class="at">iterations =</span> it)</span>
+<span id="cb17-37"><a href="optimal-control.html#cb17-37" tabindex="-1"></a>}</span>
+<span id="cb17-38"><a href="optimal-control.html#cb17-38" tabindex="-1"></a></span>
+<span id="cb17-39"><a href="optimal-control.html#cb17-39" tabindex="-1"></a>pars_lin <span class="ot">&lt;-</span> kuz_par</span>
+<span id="cb17-40"><a href="optimal-control.html#cb17-40" tabindex="-1"></a>pars_lin<span class="sc">$</span>B <span class="ot">&lt;-</span> kuz_par<span class="sc">$</span>B <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb17-41"><a href="optimal-control.html#cb17-41" tabindex="-1"></a>kuz_bb <span class="ot">&lt;-</span> <span class="fu">fbsm_kuz_bb</span>(pars_lin)</span></code></pre></div>
 <div class="figure"><span style="display:block;" id="fig:oc-kuz-bb"></span>
 <img src="_main_files/figure-html/oc-kuz-bb-1.png" alt="Optimal control of the simplified Kuznetsov model with the quadratic treatment cost (solid) and with the linear treatment cost (dashed), with equal cost at full dose. Left: dose. Middle: tumor cells. Right: effector cells." width="816" />
 <p class="caption">
