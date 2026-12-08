@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 5 Optimal Control | sample2</title>
-  <meta name="description" content="Chapter 5 Optimal Control | sample2" />
+  <title>Chapter 5 Optimal Control | An Introduction to Mathematical Oncology</title>
+  <meta name="description" content="Chapter 5 Optimal Control | An Introduction to Mathematical Oncology" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 5 Optimal Control | sample2" />
+  <meta property="og:title" content="Chapter 5 Optimal Control | An Introduction to Mathematical Oncology" />
   <meta property="og:type" content="book" />
   
   
   <meta name="github-repo" content="nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 5 Optimal Control | sample2" />
+  <meta name="twitter:title" content="Chapter 5 Optimal Control | An Introduction to Mathematical Oncology" />
   
   
   
@@ -549,7 +549,10 @@ div.csl-indent {
 <li class="chapter" data-level="5.2.6" data-path="optimal-control-1.html"><a href="optimal-control-1.html#sufficient-conditions"><i class="fa fa-check"></i><b>5.2.6</b> Sufficient conditions</a></li>
 <li class="chapter" data-level="5.2.7" data-path="optimal-control-1.html"><a href="optimal-control-1.html#uniqueness"><i class="fa fa-check"></i><b>5.2.7</b> Uniqueness</a></li>
 </ul></li>
-<li class="chapter" data-level="5.3" data-path="optimal-control-1.html"><a href="optimal-control-1.html#a-gompertzian-tumor-growth-model"><i class="fa fa-check"></i><b>5.3</b> A Gompertzian Tumor-Growth Model</a></li>
+<li class="chapter" data-level="5.3" data-path="optimal-control-1.html"><a href="optimal-control-1.html#a-gompertzian-tumor-growth-model"><i class="fa fa-check"></i><b>5.3</b> A Gompertzian Tumor-Growth Model</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="optimal-control-1.html"><a href="optimal-control-1.html#objective-functional"><i class="fa fa-check"></i><b>5.3.1</b> Objective functional</a></li>
+</ul></li>
 <li class="chapter" data-level="5.4" data-path="optimal-control-1.html"><a href="optimal-control-1.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution"><i class="fa fa-check"></i><b>5.4</b> Derivation of the Optimality System for the Gompertzian Model and numerical solution</a></li>
 <li class="chapter" data-level="5.5" data-path="optimal-control-1.html"><a href="optimal-control-1.html#an-optimal-control-approach-for-the-kuznetsov-model"><i class="fa fa-check"></i><b>5.5</b> An Optimal Control Approach for the Kuznetsov Model</a></li>
 </ul></li>
@@ -588,7 +591,6 @@ div.csl-indent {
 <li class="chapter" data-level="6.4.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-logistic-regression"><i class="fa fa-check"></i><b>6.4.6</b> Multiple Logistic Regression</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="7" data-path="hello.html"><a href="hello.html"><i class="fa fa-check"></i><b>7</b> Hello</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li class="toc-footer"><a href="https://github.com/nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" target="blank">UTM &amp; FSU Oncology Repository</a></li>
@@ -602,7 +604,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">sample2</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">An Introduction to Mathematical Oncology</a>
           </h1>
         </div>
 
@@ -810,9 +812,557 @@ u(t)=u^*(t)
 </div>
 <div id="a-gompertzian-tumor-growth-model" class="section level2 hasAnchor" number="5.3">
 <h2><span class="header-section-number">5.3</span> A Gompertzian Tumor-Growth Model<a href="optimal-control-1.html#a-gompertzian-tumor-growth-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>To illustrate the application of optimal control theory to cancer modeling, we consider a tumor population <span class="math inline">\(N(t)\)</span> that follows Gompertzian growth in the absence of treatment.</p>
+<p>The uncontrolled Gompertzian model is given by</p>
+<p><span class="math display">\[
+\frac{dN}{dt}
+=
+rN\ln\left(\frac{1}{N}\right),
+\qquad
+N(0)=N_0.
+\]</span></p>
+<p>Here, the tumor population is normalized so that the carrying capacity is one. The parameter <span class="math inline">\(r&gt;0\)</span> represents the tumor growth rate, and the initial tumor population satisfies <span class="math inline">\(0&lt;N_0&lt;1\)</span>.</p>
+<p>To incorporate chemotherapy into the model, we introduce a time-dependent control variable <span class="math inline">\(u(t)\)</span> representing treatment intensity. The controlled Gompertzian model is then given by</p>
+<p><span class="math display">\[
+\frac{dN}{dt}
+=
+rN\ln\left(\frac{1}{N}\right)
+-
+\delta u(t)N,
+\qquad
+N(0)=N_0,
+\]</span></p>
+<p>where <span class="math inline">\(\delta&gt;0\)</span> represents the efficacy of the treatment.</p>
+<p>The first term represents natural tumor growth, while the second term represents treatment-induced tumor reduction. The treatment intensity is constrained by</p>
+<p><span class="math display">\[
+0\leq u(t)\leq M,
+\]</span></p>
+<p>where <span class="math inline">\(M\)</span> is the maximum allowable treatment intensity.</p>
+<div id="objective-functional" class="section level3 hasAnchor" number="5.3.1">
+<h3><span class="header-section-number">5.3.1</span> Objective functional<a href="optimal-control-1.html#objective-functional" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The goal of treatment is to reduce the tumor population while avoiding unnecessarily intensive chemotherapy. To represent this trade-off, we consider the objective functional</p>
+<p><span class="math display">\[
+J(u)
+=
+\int_0^{t_f}
+\left[aN(t)^2+u(t)^2\right]\,dt.
+\]</span></p>
+<p>The parameter <span class="math inline">\(a&gt;0\)</span> determines the relative importance of reducing the tumor population compared to minimizing treatment intensity.</p>
+<p>The first term penalizes tumor burden, while the second term penalizes intensive treatment. Increasing <span class="math inline">\(a\)</span> places greater emphasis on reducing the tumor population.</p>
+<p>Since there is no terminal cost in this formulation, the objective functional accounts for tumor burden and treatment intensity throughout the entire treatment period rather than only considering the tumor population at the final time.</p>
+</div>
 </div>
 <div id="derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution" class="section level2 hasAnchor" number="5.4">
 <h2><span class="header-section-number">5.4</span> Derivation of the Optimality System for the Gompertzian Model and numerical solution<a href="optimal-control-1.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>We now apply Pontryagin’s Maximum Principle to the controlled Gompertzian tumor-growth model. Introducing the adjoint variable <span class="math inline">\(\lambda(t)\)</span>, the Hamiltonian is given by</p>
+<p><span class="math display">\[
+H(N,u,\lambda)
+=
+aN^2+u^2
++
+\lambda
+\left[
+rN\ln\left(\frac{1}{N}\right)
+-
+\delta uN
+\right].
+\]</span></p>
+<p>The adjoint equation is obtained by taking the negative partial derivative of the Hamiltonian with respect to the state variable <span class="math inline">\(N\)</span>:</p>
+<p><span class="math display">\[
+\lambda&#39;
+=
+-\frac{\partial H}{\partial N}.
+\]</span></p>
+<p>Differentiating the Hamiltonian with respect to <span class="math inline">\(N\)</span> gives</p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial N}
+=
+2aN
++
+\lambda
+\left[
+r\ln\left(\frac{1}{N}\right)
+-
+r
+-
+\delta u
+\right].
+\]</span></p>
+<p>Therefore, the adjoint equation is</p>
+<p><span class="math display">\[
+\lambda&#39;
+=
+-2aN
+-
+\lambda
+\left[
+r\ln\left(\frac{1}{N}\right)
+-
+r
+-
+\delta u
+\right].
+\]</span></p>
+<p>Since the objective functional does not contain a terminal cost, the transversality condition is</p>
+<p><span class="math display">\[
+\lambda(t_f)=0.
+\]</span></p>
+<p>To characterize the optimal control, we differentiate the Hamiltonian with respect to the control variable <span class="math inline">\(u\)</span>:</p>
+<p><span class="math display">\[
+\frac{\partial H}{\partial u}
+=
+2u-\lambda\delta N.
+\]</span></p>
+<p>For an interior optimal control, we set this derivative equal to zero:</p>
+<p><span class="math display">\[
+2u-\lambda\delta N=0.
+\]</span></p>
+<p>Solving for <span class="math inline">\(u\)</span> gives the unconstrained optimal control</p>
+<p><span class="math display">\[
+\widetilde{u}(t)
+=
+\frac{\lambda(t)\delta N(t)}{2}.
+\]</span></p>
+<p>Since the second partial derivative of the Hamiltonian with respect to <span class="math inline">\(u\)</span> is</p>
+<p><span class="math display">\[
+\frac{\partial^2 H}{\partial u^2}=2&gt;0,
+\]</span></p>
+<p>the Hamiltonian is strictly convex with respect to the control. However, the treatment intensity must also satisfy the control constraint <span class="math inline">\(0\leq u(t)\leq M\)</span>. Projecting the unconstrained control onto the admissible interval gives</p>
+<p><span class="math display">\[
+u^*(t)
+=
+\min\left\{
+M,
+\max\left\{
+0,\frac{\lambda(t)\delta N(t)}{2}
+\right\}
+\right\}.
+\]</span></p>
+<p>Combining the state equation, adjoint equation, and optimal control characterization gives the following optimality system:</p>
+<p><span class="math display">\[
+\begin{aligned}
+N&#39; &amp;=
+rN\ln\left(\frac{1}{N}\right)
+-
+\delta u^*N,\\
+\lambda&#39; &amp;=
+-2aN
+-
+\lambda
+\left[
+r\ln\left(\frac{1}{N}\right)
+-
+r
+-
+\delta u^*
+\right],\\
+u^* &amp;=
+\min\left\{
+M,\max\left\{0,\frac{\lambda\delta N}{2}\right\}
+\right\}.
+\end{aligned}
+\]</span></p>
+<p>The system satisfies the boundary conditions</p>
+<p><span class="math display">\[
+N(0)=N_0,
+\qquad
+\lambda(t_f)=0.
+\]</span></p>
+<p>Since the state equation has an initial condition and the adjoint equation has a terminal condition, the optimality system forms a two-point boundary value problem.</p>
+<p>The forward-backward sweep method can be used to numerically approximate a solution to this system. This method alternates between solving the state equation forward in time and solving the adjoint equation backward in time, updating the control at each iteration.</p>
+<p>The forward-backward sweep method consists of the following steps:</p>
+<ol style="list-style-type: decimal">
+<li><p>Discretize the time interval <span class="math inline">\([0,t_f]\)</span> into <span class="math inline">\(n\)</span> time steps of size <span class="math inline">\(h=t_f/n\)</span> and choose an initial guess for the control, such as <span class="math inline">\(u(t)=0\)</span>.</p></li>
+<li><p>Solve the state equation forward in time using the current control and the initial condition <span class="math inline">\(N(0)=N_0\)</span>.</p></li>
+<li><p>Solve the adjoint equation backward in time using the computed state trajectory and the terminal condition <span class="math inline">\(\lambda(t_f)=0\)</span>.</p></li>
+<li><p>Calculate a new control using the optimal control characterization.</p></li>
+<li><p>Update the control by taking a weighted average of the previous and newly calculated controls:</p>
+<p><span class="math display">\[
+u_{\text{updated}}
+=
+\theta u_{\text{new}}
++
+(1-\theta)u_{\text{old}},
+\]</span></p>
+<p>where <span class="math inline">\(0&lt;\theta\leq1\)</span> is the relaxation parameter.</p></li>
+<li><p>Repeat the process until the relative changes in the state, adjoint, and control trajectories fall below a specified tolerance.</p></li>
+</ol>
+<p>The fourth-order Runge-Kutta method (RK4) can be used to numerically integrate both the state and adjoint equations. The relaxation parameter can improve numerical stability and convergence.</p>
+<p>Convergence of the forward-backward sweep method is not guaranteed for every choice of parameters, and convergence to a solution of the optimality system does not independently establish global optimality.</p>
+<p>The following interactive example illustrates the numerical solution of the Gompertzian optimality system. By varying the model parameters, we can examine how tumor growth, treatment efficacy, and the relative importance of reducing tumor burden affect the computed treatment strategy.</p>
+<div id="gompertz-example">
+<p>
+Adjust the parameters below to explore the numerical solution of the Gompertzian optimality system.
+</p>
+<p><label>Tumor growth rate (r):
+<span id="gom-r-value">0.3</span></label>
+<input type="range" id="gom-r" min="0.05" max="0.6"
+       step="0.05" value="0.3"></p>
+<p><br></p>
+<p><label>Tumor burden weight (a):
+<span id="gom-a-value">3</span></label>
+<input type="range" id="gom-a" min="0.5" max="8"
+       step="0.5" value="3"></p>
+<p><br></p>
+<p><label>Treatment efficacy (δ):
+<span id="gom-delta-value">0.45</span></label>
+<input type="range" id="gom-delta" min="0.1" max="1"
+       step="0.05" value="0.45"></p>
+<p><br></p>
+<p><label>Initial tumor population:
+<span id="gom-N0-value">0.975</span></label>
+<input type="range" id="gom-N0" min="0.05" max="0.975"
+       step="0.025" value="0.975"></p>
+<p><br></p>
+<p><label>Maximum treatment intensity (M):
+<span id="gom-M-value">1</span></label>
+<input type="range" id="gom-M" min="0.1" max="2"
+       step="0.1" value="1"></p>
+<p><br></p>
+<p><label>Treatment duration:
+<span id="gom-tf-value">20</span></label>
+<input type="range" id="gom-tf" min="5" max="30"
+       step="1" value="20"></p>
+<div id="gom-tumor" style="width:100%; height:350px;">
+
+</div>
+<div id="gom-control" style="width:100%; height:350px;">
+
+</div>
+<div id="gom-adjoint" style="width:100%; height:350px;">
+
+</div>
+<p id="gom-results">
+</p>
+<button type="button" id="gom-reset">
+Reset parameters
+</button>
+</div>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+(function() {
+
+    // Forward-backward sweep method
+    function fbsm(r, a, delta, N0, M, tf) {
+
+        const n = 1000;
+        const h = tf / n;
+        const tol = 1e-3;
+        const maxIter = 500;
+        const theta = 0.25;
+        const eps = 1e-12;
+
+        const t = Array.from(
+            {length: n + 1},
+            (_, i) => i * h
+        );
+
+        let N = new Array(n + 1).fill(0);
+        let lambda = new Array(n + 1).fill(0);
+        let u = new Array(n + 1).fill(0);
+
+        let err = Infinity;
+        let iterations = 0;
+
+        // State equation
+        function fN(N, u) {
+            return r * N * Math.log(1 / N)
+                   - delta * u * N;
+        }
+
+        // Adjoint equation
+        function fLambda(N, lambda, u) {
+            return -2 * a * N
+                   - lambda * (
+                       r * Math.log(1 / N)
+                       - r - delta * u
+                   );
+        }
+
+        function sweep() {
+
+            // Forward sweep using RK4
+            N[0] = N0;
+
+            for (let i = 0; i < n; i++) {
+
+                let um = (u[i] + u[i + 1]) / 2;
+
+                let k1 = fN(N[i], u[i]);
+
+                let k2 = fN(
+                    N[i] + h * k1 / 2, um
+                );
+
+                let k3 = fN(
+                    N[i] + h * k2 / 2, um
+                );
+
+                let k4 = fN(
+                    N[i] + h * k3, u[i + 1]
+                );
+
+                N[i + 1] = N[i] + h / 6 *
+                    (k1 + 2*k2 + 2*k3 + k4);
+            }
+
+            // Backward sweep using RK4
+            lambda[n] = 0;
+
+            for (let i = n; i > 0; i--) {
+
+                let um = (u[i] + u[i - 1]) / 2;
+                let Nm = (N[i] + N[i - 1]) / 2;
+
+                let k1 = fLambda(
+                    N[i], lambda[i], u[i]
+                );
+
+                let k2 = fLambda(
+                    Nm, lambda[i] - h*k1/2, um
+                );
+
+                let k3 = fLambda(
+                    Nm, lambda[i] - h*k2/2, um
+                );
+
+                let k4 = fLambda(
+                    N[i - 1],
+                    lambda[i] - h*k3,
+                    u[i - 1]
+                );
+
+                lambda[i - 1] = lambda[i] - h / 6 *
+                    (k1 + 2*k2 + 2*k3 + k4);
+            }
+        }
+
+        // Relative convergence error
+        function relativeError(current, previous) {
+
+            let numerator = 0;
+            let denominator = 0;
+
+            for (let i = 0; i <= n; i++) {
+                numerator += Math.abs(
+                    current[i] - previous[i]
+                );
+
+                denominator += Math.abs(current[i]);
+            }
+
+            return numerator /
+                   Math.max(denominator, eps);
+        }
+
+        // Repeat until convergence
+        for (let it = 0; it < maxIter; it++) {
+
+            let uOld = u.slice();
+            let NOld = N.slice();
+            let lambdaOld = lambda.slice();
+
+            sweep();
+
+            // Update and constrain the control
+            for (let i = 0; i <= n; i++) {
+
+                let uStar = Math.min(
+                    M,
+                    Math.max(
+                        0,
+                        lambda[i] * delta * N[i] / 2
+                    )
+                );
+
+                u[i] = theta * uStar
+                       + (1 - theta) * uOld[i];
+            }
+
+            let errU = relativeError(u, uOld);
+            let errN = relativeError(N, NOld);
+
+            let errLambda = relativeError(
+                lambda, lambdaOld
+            );
+
+            err = Math.max(errU, errN, errLambda);
+            iterations = it + 1;
+
+            if (err < tol) {
+                break;
+            }
+        }
+
+        // Recompute trajectories using final control
+        sweep();
+
+        // Exact solution without treatment
+        let untreated = t.map(time =>
+            Math.exp(
+                Math.log(N0) * Math.exp(-r * time)
+            )
+        );
+
+        // Evaluate objective using trapezoidal rule
+        let J = 0;
+        let Juntreated = 0;
+
+        for (let i = 0; i <= n; i++) {
+
+            let weight = (i === 0 || i === n)
+                         ? 0.5 : 1;
+
+            J += h * weight *
+                 (a * N[i]**2 + u[i]**2);
+
+            Juntreated += h * weight *
+                          a * untreated[i]**2;
+        }
+
+        return {
+            t, N, u, lambda, untreated,
+            J, Juntreated, iterations, err
+        };
+    }
+
+    // Read the current slider values
+    function parameter(name) {
+
+        let value = Number(
+            document.getElementById(
+                "gom-" + name
+            ).value
+        );
+
+        document.getElementById(
+            "gom-" + name + "-value"
+        ).textContent = value;
+
+        return value;
+    }
+
+    // Update all three plots
+    function updatePlots() {
+
+        let r = parameter("r");
+        let a = parameter("a");
+        let delta = parameter("delta");
+        let N0 = parameter("N0");
+        let M = parameter("M");
+        let tf = parameter("tf");
+
+        let result = fbsm(r, a, delta, N0, M, tf);
+
+        const config = {responsive: true};
+
+        // Tumor population
+        Plotly.react("gom-tumor", [
+            {
+                x: result.t,
+                y: result.N,
+                name: "Computed treatment",
+                mode: "lines",
+                line: {color: "blue"}
+            },
+            {
+                x: result.t,
+                y: result.untreated,
+                name: "No treatment",
+                mode: "lines",
+                line: {color: "gray", dash: "dash"}
+            }
+        ], {
+            title: "Tumor Population",
+            xaxis: {title: "Time"},
+            yaxis: {
+                title: "N(t)",
+                range: [0, 1.05]
+            }
+        }, config);
+
+        // Treatment intensity
+        Plotly.react("gom-control", [
+            {
+                x: result.t,
+                y: result.u,
+                mode: "lines",
+                line: {color: "red"}
+            }
+        ], {
+            title: "Computed Treatment Intensity",
+            xaxis: {title: "Time"},
+            yaxis: {
+                title: "u(t)",
+                range: [0, M * 1.05]
+            }
+        }, config);
+
+        // Adjoint variable
+        Plotly.react("gom-adjoint", [
+            {
+                x: result.t,
+                y: result.lambda,
+                mode: "lines",
+                line: {color: "purple"}
+            }
+        ], {
+            title: "Adjoint Variable",
+            xaxis: {title: "Time"},
+            yaxis: {title: "λ(t)"}
+        }, config);
+
+        // Display numerical results
+        document.getElementById(
+            "gom-results"
+        ).innerHTML =
+            "Computed objective: " +
+            result.J.toFixed(4) +
+            "<br>Objective without treatment: " +
+            result.Juntreated.toFixed(4) +
+            "<br>Iterations: " +
+            result.iterations +
+            "<br>Convergence error: " +
+            result.err.toExponential(3) +
+            "<br>" +
+            (result.err < 1e-3
+                ? "Convergence tolerance reached."
+                : "Warning: convergence tolerance not reached.");
+    }
+
+    const names = [
+        "r", "a", "delta", "N0", "M", "tf"
+    ];
+
+    const defaults = [
+        0.3, 3, 0.45, 0.975, 1, 20
+    ];
+
+    // Update plots when parameters change
+    names.forEach(name => {
+        document.getElementById(
+            "gom-" + name
+        ).addEventListener("input", updatePlots);
+    });
+
+    // Reset parameters
+    document.getElementById(
+        "gom-reset"
+    ).addEventListener("click", function() {
+
+        names.forEach((name, i) => {
+            document.getElementById(
+                "gom-" + name
+            ).value = defaults[i];
+        });
+
+        updatePlots();
+    });
+
+    updatePlots();
+
+})();
+</script>
 </div>
 <div id="an-optimal-control-approach-for-the-kuznetsov-model" class="section level2 hasAnchor" number="5.5">
 <h2><span class="header-section-number">5.5</span> An Optimal Control Approach for the Kuznetsov Model<a href="optimal-control-1.html#an-optimal-control-approach-for-the-kuznetsov-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>

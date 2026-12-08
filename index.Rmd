@@ -17,4 +17,4 @@ library(systemfonts)
 
 # Welcome
 
-This is our e-book on mathematical oncology
+(Work in progress)

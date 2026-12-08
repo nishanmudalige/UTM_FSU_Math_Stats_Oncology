@@ -74,6 +74,7 @@ multiple-states-and-multiple-controls
 sufficient-conditions
 uniqueness
 a-gompertzian-tumor-growth-model
+objective-functional
 derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution
 an-optimal-control-approach-for-the-kuznetsov-model
 statistical-methods-in-oncology
@@ -112,4 +113,3 @@ sampling-distribution-of-the-slope-estimator-1
 hypothesis-testing-and-confidence-intervals-for-the-slope-1
 confusion-matrix
 multiple-logistic-regression
-hello
