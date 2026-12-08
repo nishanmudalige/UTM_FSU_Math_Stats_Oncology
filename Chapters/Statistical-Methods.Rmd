@@ -86,12 +86,35 @@ Suppose a clinical trial involves $100$ patients receiving a particular cancer t
 
 The expected number of patients who respond is $E(X)=100(0.7)=70$. 
 
-Also, the probability that at least $80$ patients respond to the treatment is
+Also, the probability that more than $72$ patients respond to the treatment is
 
 $$
-P(X \geq 80) = \sum_{x = 80}^{100} \binom{100}{x} (0.7)^x (0.3)^{100-x} \approx 0.01646285
+P(X > 72) = \sum_{x = 73}^{100} \binom{100}{x} (0.7)^x (0.3)^{100-x} \approx 0.2963662
 $$
+Experiment with changing the values of $n$, $p$, and the threshold to investigate how the probability changes.
 
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Binomial Distribution</div>
+
+<textarea class="webr-editor" rows="10">
+# Parameters
+n <- 100
+p <- 0.7
+
+# Calculate P(X > 72)
+pbinom(72, size = n, prob = p, lower.tail = FALSE)
+</textarea>
+
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
 
 
 ### Continuous Probability Distributions
@@ -113,7 +136,7 @@ $$
 
 The expected value and variance are $E(X)=\mu$ and $\operatorname{Var}(X)=\sigma^2.$
 
-If $X \sim N(\mu, sigma^2)$, then $Z = \frac{X-\mu}{\sigma} \sim N(0,1)$. We say $Z$ follows a standard normal distribution.
+If $X \sim N(\mu, \sigma^2)$, then $Z = \frac{X-\mu}{\sigma} \sim N(0,1)$. We say $Z$ follows a standard normal distribution.
 
 Also, if $X_1,X_2,...,X_n$ are normal random variables, then $\sum_{i=1}^n {c_i X_i}$ is also a normal random variable, where $c_1,c_2,...,c_n \in \mathbb{R}$. That is, a linear combination of normal random variables is also normal.
 
@@ -330,132 +353,70 @@ print(p)
 It is particularly useful for statistical inference when the population variance is unknown. In linear regression, t-tests are commonly used to determine whether regression coefficients differ significantly from zero. For example, researchers may use a t-test to investigate whether a patient's age is significantly associated with tumour size after accounting for other explanatory variables. We discuss this in further detail later in the chapter.
 
 
+#### F-Distribution
 
-#### Exponential Distribution
-
-The exponential distribution is a continuous probability distribution frequently used to model waiting times until an event of interest occurs.
-
-Let $X$ follow an exponential distribution with rate parameter $\lambda>0$. We write
-$X\sim\operatorname{Exponential}(\lambda).$
-
-Its probability density function is
+Let $U$ and $V$ be independent chi-squared random variables with $n_1$ and $n_2$ degrees of freedom, respectively. That is,
 
 $$
-f_X(x)=\lambda e^{-\lambda x},
-\qquad x\geq 0.
+U\sim\chi^2_{n_1}
+\qquad\text{and}\qquad
+V\sim\chi^2_{n_2}.
 $$
 
-The expected value and variance are $E(X)=\frac{1}{\lambda}$ and $\operatorname{Var}(X)=\frac{1}{\lambda^2}.$
+Then the random variable
 
-The shape of the exponential distribution depends on its rate parameter, denoted by \(\lambda\). As \(\lambda\) increases, the probability density decreases more rapidly, indicating that shorter waiting times become more likely. Conversely, smaller values of \(\lambda\) correspond to longer expected waiting times. 
+$$
+X=\frac{U/n_1}{V/n_2}
+$$
 
-```{r exponential-distributions, echo=FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=5, fig.align='center', fig.cap="Exponential distributions with different rate parameters."}
-library(ggplot2)
-
-# Range of x-values
-x <- seq(0, 8, length.out = 1000)
-
-# Exponential distributions with different rates
-df <- data.frame(
-  x = rep(x, 5),
-  density = c(
-    dexp(x, rate = 0.5),
-    dexp(x, rate = 1),
-    dexp(x, rate = 1.5),
-    dexp(x, rate = 2),
-    dexp(x, rate = 3)
-  ),
-  Distribution = factor(
-    rep(c(
-      "lambda = 0.5",
-      "lambda = 1",
-      "lambda = 1.5",
-      "lambda = 2",
-      "lambda = 3"
-    ), each = length(x)),
-    levels = c(
-      "lambda = 0.5",
-      "lambda = 1",
-      "lambda = 1.5",
-      "lambda = 2",
-      "lambda = 3"
-    )
-  )
-)
-
-# Create plot
-p <- ggplot(
-  df,
-  aes(x = x, y = density, color = Distribution)
-) +
-  geom_line(linewidth = 1.1) +
-  labs(
-    title = "Exponential Distributions",
-    x = "x",
-    y = "Probability Density",
-    color = "Rate Parameter"
-  ) +
-  theme_minimal(base_size = 13)
-
-# Display plot
-print(p)
-```
-
-
-Moreover, the exponential distribution is important in survival analysis because it assumes a constant hazard function, $h(t)=\lambda.$ Suppose researchers are interested in the time between cancer diagnosis and disease recurrence. Under the assumption that the instantaneous recurrence rate remains constant over time, the time until recurrence may be modelled using an exponential distribution. We discuss hazard functions in more detail later in the chapter. 
-
-
-#### Weibull Distribution
-
-The Weibull distribution is a continuous probability distribution commonly used to model time-to-event data. Unlike the exponential distribution, the Weibull distribution can accommodate hazard functions that increase or decrease over time.
-
-Let $X$ follow a Weibull distribution with shape parameter $k>0$ and scale parameter $\lambda>0$. We write $X\sim\operatorname{Weibull}(k,\lambda).$
+follows an F-distribution with $n_1$ numerator degrees of freedom and $n_2$ denominator degrees of freedom. We write $X\sim F_{n_1,n_2}$.
 
 Its probability density function is
 
 $$
 f_X(x)=
-\frac{k}{\lambda}
-\left(\frac{x}{\lambda}\right)^{k-1}
-\exp\left[-\left(\frac{x}{\lambda}\right)^k\right],
-\qquad x\geq 0.
+\frac{\Gamma((n_1+n_2)/2)}
+{\Gamma(n_1/2)\Gamma(n_2/2)}
+\left(\frac{n_1}{n_2}\right)^{n_1/2}
+\frac{x^{n_1/2-1}}
+{\left(1+\frac{n_1}{n_2}x\right)^{(n_1+n_2)/2}},
+\qquad x>0,
 $$
-
-The expected value and variance are $E(X)=\lambda\Gamma\left(1+\frac{1}{k}\right)$ and $\operatorname{Var}(X)=\lambda^2\left[\Gamma\left(1+\frac{2}{k}\right)-\Gamma^2\left(1+\frac{1}{k}\right)\right]$
 
 where $\Gamma(\cdot)$ denotes the gamma function.
 
+The expected value and variance are $E(X)=\frac{n_2}{n_2-2}$ for $n_2>2$ and $\operatorname{Var}(X)=\frac{2n_2^2(n_1+n_2-2)}{n_1(n_2-2)^2(n_2-4)}$ for $n_2>4.$
 
-```{r weibull-distributions, echo=FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=5, fig.align='center', fig.cap="Weibull distributions with different shape parameters and a fixed scale parameter."}
+```{r f-distributions, echo=FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=5, fig.align='center', fig.cap="F-distributions with different numerator and denominator degrees of freedom."}
 library(ggplot2)
 
 # Range of x-values
-x <- seq(0.01, 8, length.out = 1000)
+x <- seq(0.01, 5, length.out = 1000)
 
-# Weibull distributions with different shapes
+# F-distributions with different degrees of freedom
 df <- data.frame(
   x = rep(x, 5),
   density = c(
-    dweibull(x, shape = 0.5, scale = 2),
-    dweibull(x, shape = 1, scale = 2),
-    dweibull(x, shape = 1.5, scale = 2),
-    dweibull(x, shape = 2, scale = 2),
-    dweibull(x, shape = 3, scale = 2)
+    df(x, df1 = 1, df2 = 5),
+    df(x, df1 = 2, df2 = 5),
+    df(x, df1 = 5, df2 = 5),
+    df(x, df1 = 5, df2 = 10),
+    df(x, df1 = 10, df2 = 20)
   ),
   Distribution = factor(
     rep(c(
-      "k = 0.5",
-      "k = 1",
-      "k = 1.5",
-      "k = 2",
-      "k = 3"
+      "n1 = 1, n2 = 5",
+      "n1 = 2, n2 = 5",
+      "n1 = 5, n2 = 5",
+      "n1 = 5, n2 = 10",
+      "n1 = 10, n2 = 20"
     ), each = length(x)),
     levels = c(
-      "k = 0.5",
-      "k = 1",
-      "k = 1.5",
-      "k = 2",
-      "k = 3"
+      "n1 = 1, n2 = 5",
+      "n1 = 2, n2 = 5",
+      "n1 = 5, n2 = 5",
+      "n1 = 5, n2 = 10",
+      "n1 = 10, n2 = 20"
     )
   )
 )
@@ -467,21 +428,21 @@ p <- ggplot(
 ) +
   geom_line(linewidth = 1.1) +
   labs(
-    title = "Weibull Distributions",
-    subtitle = "Scale parameter = 2",
+    title = "F-Distributions",
     x = "x",
     y = "Probability Density",
-    color = "Shape Parameter"
+    color = "Degrees of Freedom"
   ) +
+  coord_cartesian(ylim = c(0, 1.5)) +
   theme_minimal(base_size = 13)
 
 # Display plot
 print(p)
 ```
 
+The F-distribution is nonnegative and generally right-skewed. Its shape depends on both the numerator and denominator degrees of freedom, becoming increasingly concentrated around one as both degrees of freedom increase.
 
-The Weibull distribution may be used to model the time from cancer diagnosis to death or disease recurrence when the risk of experiencing the event changes over time. For example, the Weibull distribution may be appropriate when the risk of recurrence decreases as time passes after treatment, provided that this pattern is supported by the observed data.
-
+The F-distribution is commonly used in hypothesis testing, particularly when comparing population variances, and testing the significance of regression models which is explored later in the chapter.
 
 ## Simple Linear Regression
 
@@ -515,61 +476,38 @@ Note that a linear association between the response and explanatory variables do
 
 To illustrate the application of simple linear regression in oncology, we consider prostate cancer dataset available in the `faraway` package in R. The dataset contains clinical measurements from 97 men with prostate cancer, including tumour volume, prostate-specific antigen (PSA) levels, age, and other patient characteristics. PSA is a protein produced by cells in the prostate gland, and its concentration in the blood is commonly used in the assessment and monitoring of prostate cancer. 
 
-We are interested in investigating the relationship between tumour volume and PSA levels. Since both variables are right-skewed, we consider their logarithmic transformations, which provide a more suitable basis for linear regression. Let \(X_i\) denote the log tumour volume and \(Y_i\) denote the log PSA level of patient \(i\). Below are the values for PSA levels and tumour values for the 97 men, and plots of the relationship between them. 
+We are interested in investigating the relationship between tumour volume and PSA levels. Since both variables are right-skewed, we consider their logarithmic transformations, which provide a more suitable basis for linear regression. Let \(X_i\) denote the log PSA level (`lpsa`) and \(Y_i\) denote the log tumour volume (`lcavol`) of patient \(i\). 
 
-```{r prostate-table, echo=FALSE, message=FALSE, warning=FALSE, results='asis'}
+Run the following code to display the observations.
 
-library(faraway)
-library(knitr)
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Prostate Cancer Data</div>
 
-data(prostate, package = "faraway")
+<textarea class="webr-editor" rows="10">
+# Load prostate cancer data
+prostate <- read.csv("prostate.csv")
 
-# Select variables
-df <- prostate[, c("lcavol", "lpsa")]
+# Define variables
+X <- prostate$lpsa
+Y <- prostate$lcavol
 
-# Split observations into three sections
-n <- nrow(df)
-rows <- ceiling(n / 3)
+# Display observations
+observations <- data.frame(X, Y)
 
-# Function to create each section
-make_section <- function(start, end) {
+print(observations)
+</textarea>
 
-  indices <- seq.int(start, min(end, n))
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
 
-  section <- data.frame(
-    Patient = indices,
-    Volume = df$lcavol[indices],
-    PSA = df$lpsa[indices]
-  )
-
-  # Pad with empty rows
-  while (nrow(section) < rows) {
-    section[nrow(section) + 1, ] <- NA
-  }
-
-  return(section)
-}
-
-# Create three sections
-section1 <- make_section(1, rows)
-section2 <- make_section(rows + 1, 2 * rows)
-section3 <- make_section(2 * rows + 1, 3 * rows)
-
-# Combine side by side
-table_data <- cbind(section1, section2, section3)
-
-# Create table
-knitr::kable(
-  table_data,
-  digits = 3,
-  col.names = rep(c("Patient", "Log Volume", "Log PSA"), 3),
-  caption = "Prostate Cancer Dataset: Log Tumour Volume and Log PSA",
-  align = "c",
-  booktabs = TRUE,
-  na = ""
-)
+<div class="webr-output-area"></div>
+</div>
 ```
 
+Below are the plots for the relationship between PSA levels and tumour volumes for 97 men. 
 
 ```{r prostate-regression, echo=FALSE, message=FALSE, warning=FALSE, fig.width=11, fig.height=4.5, fig.align='center', fig.cap="Relationship between log tumour volume and log PSA levels, with the fitted regression line and associated residuals."}
 library(faraway)
@@ -579,26 +517,26 @@ library(patchwork)
 data(prostate, package = "faraway")
 
 # Fit simple linear regression
-model <- lm(lpsa ~ lcavol, data = prostate)
+model <- lm(lcavol ~ lpsa, data = prostate)
 
 # Add fitted values
 prostate$fitted <- fitted(model)
 
 # Plot 1: Scatterplot with fitted regression line
-p1 <- ggplot(prostate, aes(x = lcavol, y = lpsa)) +
+p1 <- ggplot(prostate, aes(x = lpsa, y = lcavol)) +
   geom_point(color = "steelblue", size = 2) +
   geom_smooth(method = "lm", se = FALSE,
               color = "firebrick", linewidth = 0.9) +
   labs(
     title = "Fitted Regression Line (a)",
-    x = "Log Tumour Volume",
-    y = "Log PSA"
+    x = "Log PSA",
+    y = "Log Tumour Volume"
   ) +
   theme_minimal(base_size = 12)
 
 # Plot 2: Scatterplot showing residuals
-p2 <- ggplot(prostate, aes(x = lcavol, y = lpsa)) +
-  geom_segment(aes(xend = lcavol,
+p2 <- ggplot(prostate, aes(x = lpsa, y = lcavol)) +
+  geom_segment(aes(xend = lpsa,
                    yend = fitted),
                color = "lightgreen",
                linewidth = 0.6,
@@ -610,8 +548,8 @@ p2 <- ggplot(prostate, aes(x = lcavol, y = lpsa)) +
               linewidth = 0.9) +
   labs(
     title = "Regression Residuals (b)",
-    x = "Log Tumour Volume",
-    y = "Log PSA"
+    x = "Log PSA",
+    y = "Log Tumour Volume"
   ) +
   theme_minimal(base_size = 12)
 
@@ -620,7 +558,7 @@ p1 + p2
 ```
 
 
-Figure (a) illustrates the fitted least squares regression line, which describes the estimated linear relationship between log tumour volume and log PSA levels. Each point represents an observed log PSA level for a given log tumour volume, while the red line represents the predicted log PSA level. Figure (b) additionally displays the residuals, represented by the green vertical segments. Each residual measures the difference between an observed log PSA level and its predicted value under the fitted regression model.
+Figure (a) illustrates the fitted least squares regression line, which describes the estimated linear relationship between log tumour volume and log PSA levels. Each point represents an observed log tumour volume for a given log PSA level, while the red line represents the predicted log tumour volume. Figure (b) additionally displays the residuals, represented by the green vertical segments. Each residual measures the difference between an observed log tumour volume and its predicted value under the fitted regression model.
 
 We demonstrate how to obtain the fitted regression line and to further analyse if a linear association between log tumour volume and log PSA levels is statistically significant.
 
@@ -771,16 +709,61 @@ $$
 $$
 
 
-We wish to fit the prostate cancer data. Using  Table \@ref(tab:prostate-table), we obtain $\bar{x}= 1.35001,$ $\bar{y}= 2.478387,$ $S_{xx}= 133.359,$ and $S_{xy}= 95.92784$. 
+We wish to fit the prostate cancer data.
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Estimation of SLR Coefficients</div>
+
+<textarea class="webr-editor" rows="20">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Define variables
+x <- prostate$lpsa
+y <- prostate$lcavol
+
+# Calculate sample means
+x_bar <- mean(x)
+y_bar <- mean(y)
+
+# Calculate Sxx and Sxy
+Sxx <- sum((x - x_bar)^2)
+Sxy <- sum((x - x_bar) * (y - y_bar))
+
+# Calculate the LSEs
+beta1_hat <- Sxy / Sxx
+beta0_hat <- y_bar - beta1_hat * x_bar
+
+# Display the estimates
+cat("Intercept:", beta0_hat, "\n")
+cat("Slope:", beta1_hat, "\n")
+
+# Alternatively, R can calculate the least-squares estimates directly
+# Verify using R's lm() function
+model <- lm(y ~ x)
+
+coef(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+We obtain $\bar{x}= 2.478387,$ $\bar{y}= 1.35001,$ $S_{xx}= 127.9176,$ and $S_{xy}= 95.92784$. 
 
 Plugging these values into the OLS estimators for $\beta_0$ and $\beta_1$, we get
 $$ 
-\hat{\beta_1} = \frac{S_{xy}}{S_{xx}}=\frac{95.92784}{133.359} \approx 0.7193
+\hat{\beta_1} = \frac{S_{xy}}{S_{xx}}=\frac{95.92784}{127.9176} \approx 0.74992
 $$
 $$
-\hat{\beta_0}= \bar{Y}- \hat{\beta_1}\bar{x}= 2.478387 - (0.7193)(1.35001) \approx 1.5073
+\hat{\beta_0}= \bar{Y}- \hat{\beta_1}\bar{x}= 1.35001 - (0.74992)(2.478387) \approx -0.50858
 $$
-Hence, the estimated regression line is $\boxed{\hat{Y_i} = 1.5073 + 0.7193x_i}$
+Hence, the estimated regression line is $\boxed{\hat{Y_i} = -0.50858 + 0.74992x_i}$
 
 ### Interpretation of Regression Coefficients
 
@@ -793,32 +776,32 @@ The slope $\beta_1$ represents the change in the expected response variable asso
 Using the prostate cancer dataset, we obtain the following fitted regression model:
 
 $$
-\widehat{\log(\text{PSA})}
+\widehat{\log(\text{Tumour Volume})}
 =
-1.5073+0.7193\log(\text{Tumour Volume}),
+-0.50858+0.74992\log(\text{PSA}),
 $$
 
 where PSA denotes prostate-specific antigen levels and tumour volume is measured in $\text{cm}^3$.
 
-The estimated intercept is $\hat{\beta}_0=1.5073$, indicating that when tumour volume is $1\text{ cm}^3$, the predicted log PSA level is $1.5073$. Exponentiating, we obtain $e^{1.5073}\approx 4.51$. Thus, when tumour volume is $1\text{ cm}^3$, the model predicts a PSA level of approximately $4.51$ on the original scale.
+The estimated intercept is $\hat{\beta}_0=-0.50858$, indicating that when PSA level is $1$ on the original scale, the predicted log tumour volume is $-0.50858$. Exponentiating, we obtain $e^{-0.50858}\approx 0.60$. Thus, when PSA level is $1$, the model predicts a median tumour volume of approximately $0.60\text{ cm}^3$ on the original scale.
 
-The estimated slope is $\hat{\beta}_1=0.7193$. Since both variables are logarithmically transformed, a $1\%$ increase in tumour volume is associated with an approximately $0.7193\%$ increase in the predicted PSA level, according to the fitted model.
+The estimated slope is $\hat{\beta}_1=0.74992$. Since both variables are logarithmically transformed, a $1\%$ increase in PSA level is associated with an approximately $0.74992\%$ increase in the predicted tumour volume, according to the fitted model.
 
-For example, a patient with a tumour volume of $5\text{ cm}^3$ would have a predicted log PSA level of
+For example, a patient with a PSA level of $5$ would have a predicted log tumour volume of
 
 $$
-\widehat{\log(\text{PSA})}
-=1.5073+0.7193\log(5)
-\approx 2.665.
+\widehat{\log(\text{Tumour Volume})}
+=-0.50858+0.74992\log(5)
+\approx 0.6984.
 $$
 
 Exponentiating gives
 
 $$
-\widehat{\text{PSA}}=e^{2.665}\approx 14.37.
+\widehat{\text{Tumour Volume}}=e^{0.6984}\approx 2.01\text{ cm}^3.
 $$
 
-Thus, the model predicts a median PSA level of approximately $14.37$ on the original scale for a patient with a tumour volume of $5\text{ cm}^3$.
+Thus, the model predicts a median tumour volume of approximately $2.01\text{ cm}^3$ on the original scale for a patient with a PSA level of $5$.
 
 
 ### Assumptions of Simple Linear Regression
@@ -831,7 +814,7 @@ The expected response is assumed to be a linear function of the explanatory vari
 
 Linearity can be assessed using a scatterplot of the response against the explanatory variable, or a plot of residuals against fitted values. If the linearity assumption is reasonable, the residuals should be randomly scattered around zero without a systematic pattern. A pattern may indicate that a nonlinear model is more appropriate.
 
-For the prostate cancer dataset, the scatterplot in Figure \@ref(fig:prostate-regression) suggests a positive relationship between log tumour volume and log PSA levels. The residual plot in Figure \@ref(fig:prostate-diagnostics) appears to be randomly scattered, thus the linearity assumption appears reasonable.
+For the prostate cancer dataset, the scatterplot in Figure \@ref(fig:prostate-regression) suggests a positive relationship between log PSA levels and log tumour volume. The residual plot in Figure \@ref(fig:prostate-diagnostics) can be examined for systematic patterns to assess whether the linearity assumption is reasonable.
 
 **2. Independence**
 
@@ -847,7 +830,7 @@ The variance of the errors is assumed to be constant across all values of the ex
 
 This assumption can be assessed using a plot of residuals against fitted values. Under constant variance, the vertical spread of the residuals should remain approximately the same across the range of fitted values.
 
-For the prostate cancer dataset, the spread of residuals appears relatively consistent across fitted values in Figure \@ref(fig:prostate-diagnostics), suggesting that the constant variance assumption is reasonable.
+For the prostate cancer dataset, the spread of residuals across fitted values in Figure \@ref(fig:prostate-diagnostics) can be examined to assess whether the constant variance assumption is reasonable.
 
 **4. Normality of Errors**
 
@@ -855,11 +838,7 @@ The error terms are assumed to follow a normal distribution. That is, $\varepsil
 
 Normality can be assessed using a normal Q-Q plot of the residuals. If the errors are approximately normally distributed, the points should lie reasonably close to the reference line. Substantial departures from this line may indicate violations of normality.
 
-We may also use the  Shapiro-Wilk test, which is a statistical test used to assess whether a sample is consistent with a normal distribution. The null hypothesis states that the errors follow a normal distribution, while the alternative hypothesis states that the errors do not follow a normal distribution. A p-value less than 0.05 suggests evidence against normality, while a p-value greater than 0.05 indicates insufficient evidence to reject normality.
-
-For the prostate cancer dataset, the normal Q-Q plot in Figure \@ref(fig:prostate-diagnostics) shows that most residuals lie reasonably close to the reference line, with some deviations in the tails. The Shapiro-Wilk test results in a p-value of 0.1419, failing to reject the alternative. Thus, the normality assumption appears reasonable for this example, though not perfect. 
-
-Overall, the diagnostic results suggest that the assumptions of simple linear regression are reasonably plausible for the log-transformed prostate cancer dataset, although some minor deviations are present.
+For the prostate cancer dataset, the normal Q-Q plot in Figure \@ref(fig:prostate-diagnostics) can be used to examine how closely the residuals follow the reference line. Since it is approximately linear with minor deviations, the normality assumption is reasonable 
 
 
 ```{r prostate-diagnostics, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=4.5, fig.align='center', fig.cap="Diagnostic plots for the regression model relating log tumour volume to log PSA levels."}
@@ -870,7 +849,7 @@ library(patchwork)
 
 data(prostate, package = "faraway")
 
-model <- lm(lpsa ~ lcavol, data = prostate)
+model <- lm(lcavol ~ lpsa, data = prostate)
 
 diagnostics <- data.frame(
   fitted = fitted(model),
@@ -886,7 +865,7 @@ p1 <- ggplot(diagnostics,
              linetype = "dashed") +
   labs(
     title = "(a) Residuals vs. Fitted",
-    x = "Fitted Log PSA",
+    x = "Fitted Log Tumour Volume",
     y = "Residuals"
   ) +
   theme_minimal(base_size = 12)
@@ -940,7 +919,55 @@ Notice that $0\leq R^2\leq 1$
 
 An $R^2$ value closer to one indicates that the fitted regression model accounts for a greater proportion of the observed variability in the response variable. Conversely, an $R^2$ value closer to zero indicates that the model accounts for relatively little of the observed variability.
 
-Using the prostate cancer data in Table \@ref(tab:prostate-table), we can compute $SSE = 58.91476$ and $SST = 127.9176$. We get that $R^2 = 1 - \frac{58.91476}{127.9176}= 0.5394319$. This indicates that approximately $53.94\%$ of the total variation in log PSA levels is explained by the linear relationship with log tumour volume. The remaining $46.06\%$ of the variation is not explained by the model and may be associated with other factors or random variability.
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Calculating R-Squared</div>
+
+<textarea class="webr-editor" rows="20">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Define variables
+x <- prostate$lpsa
+y <- prostate$lcavol
+
+# Calculate sample means
+x_bar <- mean(x)
+y_bar <- mean(y)
+
+# Fit the SLR model
+model <- lm(y ~ x)
+
+# Calculate fitted values
+y_hat <- fitted(model)
+
+# Calculate SSE and SST
+SSE <- sum((y - y_hat)^2)
+SST <- sum((y - y_bar)^2)
+
+# Calculate R-squared
+R_squared <- 1 - SSE / SST
+
+# Display results
+cat("SSE:", SSE, "\n")
+cat("SST:", SST, "\n")
+cat("R-squared:", R_squared, "\n")
+
+# Verify using R
+summary(model)$r.squared
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+
+Using the prostate cancer data, we can compute $SSE \approx 61.4209$ and $SST \approx 133.359$. We get that $R^2 = 1 - \frac{61.4209}{133.359}\approx 0.5394$. This indicates that approximately $53.94\%$ of the total variation in log tumour volume is explained by the linear relationship with log PSA level. The remaining $46.06\%$ of the variation is not explained by the model and may be associated with other factors or random variability.
 
 ### Statistical Inference in Simple Linear Regression
 
@@ -1180,22 +1207,893 @@ t_{n-2,1-\alpha/2}
 \frac{\hat{\sigma}}{\sqrt{S_{xx}}}.
 }
 $$
-Suppose we wanted to test $H_0:\beta_1=0$ against $H_1:\beta_1\neq 0$ for the prostate cancer data, at the $0.05$ significance level.  Recall, $\hat{\beta_1} = 0.7193$, $S_{xx}= 133.359$, and $SSE = 58.91476$. Also, $n=97$, so $\hat{\sigma}^2 = \frac{58.91476}{95} \approx 0.6202.$ Putting this together, 
+Suppose we wanted to test $H_0:\beta_1=0$ against $H_1:\beta_1\neq 0$ for the prostate cancer data, at the $0.05$ significance level.  Recall, $\hat{\beta_1} = 0.74992$, $S_{xx}= 127.9176$, and $SSE \approx 61.4209$. Also, $n=97$, so $\hat{\sigma}^2 = \frac{61.4209}{95} \approx 0.64654.$ Putting this together, 
 
-$$T^* = \frac{0.7193}{\sqrt{\frac{0.6202}{133.359}}} \approx 10.5476. $$
+$$T^* = \frac{0.74992}{\sqrt{\frac{0.64654}{127.9176}}} \approx 10.548. $$
  For a $t$ distribution with $95$ degrees of freedom, the rejection region is $R^* = \{T : |T| > 1.985\}$
 
 Since $T^* \in R^*$, we reject the null in favour of the alternative. That is, we have statistically significant evidence that there is a linear association between log PSA levels and log tumour volume. 
 
 
-A 95% confidence interval for $\beta_1$ is 
+A $95\%$ confidence interval for $\beta_1$ is 
 $$ 
-0.7193 \pm 1.985 {\sqrt{\frac{0.6202}{133.359}}}
-= \boxed {(0.5839,  0.8547).}
+0.74992 \pm 1.985 {\sqrt{\frac{0.64654}{127.9176}}}
+\approx \boxed {(0.6088,  0.8911).}
 $$ 
-We are $95\%$ confident that the true population slope lies between $0.5839$ and $0.8547$. Since both variables are logarithmically transformed, this suggests that a 1\% increase in tumour volume is associated with an approximately $0.5839\%$ to $0.8547\%$ increase in PSA levels, on average.
+We are $95\%$ confident that the true population slope lies between $0.6088$ and $0.8911$. Since both variables are logarithmically transformed, this suggests that a $1\%$ increase in PSA level is associated with an approximately $0.6088\%$ to $0.8911\%$ increase in tumour volume, on average.
 
 Furthermore, since the confidence interval contains strictly positive values, there is evidence of a statistically significant positive linear relationship between log tumour volume and log PSA levels at the $5\%$ significance level, further verifying the result found in our hypothesis test.
+
+
+
+## Multiple Linear Regression
+
+Simple linear regression models the relationship between a continuous response variable and a single explanatory variable. However, in many applications, the response variable may depend on several explanatory variables simultaneously. For example, in oncology, tumour size, patient age, treatment type, and other clinical characteristics may all be associated with a patient's response to treatment.
+
+Multiple linear regression (MLR) extends simple linear regression by allowing two or more explanatory variables to be included in the same model. This allows us to examine the relationship between each explanatory variable and the response variable while accounting for the other explanatory variables in the model.
+
+### The Multiple Linear Regression Model
+
+Suppose we have $n$ independent observations and $p$ explanatory variables. The multiple linear regression model is given by
+
+$$
+\boxed{
+Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\cdots+\beta_px_{ip}+\varepsilon_i,
+\qquad i=1,\ldots,n,
+}
+$$
+
+where:
+
+- $Y_i$ is the response variable for the $i$th observation,
+- $x_{ij}$ is the value of the $j$th explanatory variable for the $i$th observation,
+- $\beta_0$ is the population intercept,
+- $\beta_j$ is the population regression coefficient corresponding to the $j$th explanatory variable, for $j=1,\ldots,p$,
+- $\varepsilon_i$ is the random error term,
+- $n$ is the number of observations,
+- $p$ is the number of explanatory variables.
+
+The multiple linear regression model can be written as
+
+$$
+\boxed{
+\mathbf{Y}=\mathbf{X}\boldsymbol{\beta}+\boldsymbol{\varepsilon},
+}
+$$
+
+where
+
+$$
+\mathbf{Y}=
+\begin{pmatrix}
+Y_1\\
+Y_2\\
+\vdots\\
+Y_n
+\end{pmatrix},
+\qquad
+\boldsymbol{\beta}=
+\begin{pmatrix}
+\beta_0\\
+\beta_1\\
+\vdots\\
+\beta_p
+\end{pmatrix},
+\qquad
+\boldsymbol{\varepsilon}=
+\begin{pmatrix}
+\varepsilon_1\\
+\varepsilon_2\\
+\vdots\\
+\varepsilon_n
+\end{pmatrix},
+$$
+and
+
+$$
+\mathbf{X}=
+\begin{pmatrix}
+1 & x_{11} & \cdots & x_{1p}\\
+1 & x_{21} & \cdots & x_{2p}\\
+\vdots & \vdots & \ddots & \vdots\\
+1 & x_{n1} & \cdots & x_{np}
+\end{pmatrix}.
+$$
+Here, $\mathbf{X}$ is called the design matrix and has dimensions $n\times(p+1)$. The first column consists entirely of ones to account for the intercept $\beta_0$. We assume that $n>p+1$ and that the columns of $\mathbf{X}$ are linearly independent. 
+
+As in simple linear regression, we assume that the errors have mean zero and constant variance. We also assume that the errors are independent. For exact hypothesis tests and confidence intervals, we additionally assume that $\varepsilon_i\sim N(0,\sigma^2)$.
+
+The population regression coefficients are generally unknown and must be estimated using observed data. Their estimates are denoted by $\hat{\beta}_0,\hat{\beta}_1,\ldots,\hat{\beta}_p$.
+
+The fitted multiple linear regression equation is
+
+
+$$
+\boxed{
+\hat{\mathbf{Y}}=\mathbf{X}\hat{\boldsymbol{\beta}}
+}.
+$$
+
+Equivalently, the fitted multiple linear regression equation can be written as
+
+$$
+\boxed{
+\hat{Y}_i=\hat{\beta}_0+
+\hat{\beta}_1x_{i1}+\cdots+
+\hat{\beta}_px_{ip},
+}
+$$
+
+where $\hat{Y}_i$ represents the predicted response for the $i$th observation.
+
+
+To illustrate the application of multiple linear regression in oncology, we again consider the prostate cancer dataset available in the `faraway` package in R. Estimating tumour volume is of clinical interest, as it provides information about the extent of cancer. In particular, we may be interested in determining whether tumour volume can be estimated using patient characteristics and clinical measurements, such as prostate-specific antigen (PSA) levels.
+
+For this analysis, we consider the following variables:
+
+- `lcavol`: the logarithm of tumour volume,
+- `lpsa`: the logarithm of prostate-specific antigen (PSA) level,
+- `lweight`: the logarithm of prostate weight,
+- `age`: the age of the patient, measured in years.
+
+We let $Y_i$ denote the log tumour volume, $x_{i1}$ denote the log PSA level, $x_{i2}$ denote the log prostate weight, and $x_{i3}$ denote the age of the $i$th patient.
+
+The multiple linear regression model is therefore given by
+
+$$
+Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}
++\beta_3x_{i3}+\varepsilon_i,
+\qquad i=1,\ldots,97.
+$$
+
+Our objective is to investigate the relationship between each of these explanatory variables and log tumour volume while holding the remaining explanatory variables constant. Furthermore, we are interested in determining whether these clinical characteristics can be used collectively to estimate tumour volume.
+
+Run the following code to display the observations used in the multiple linear regression model.
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Multiple Linear Regression Data</div>
+
+<textarea class="webr-editor" rows="12">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Select the variables
+observations <- data.frame(
+  Y = prostate$lcavol,
+  X1 = prostate$lpsa,
+  X2 = prostate$lweight,
+  X3 = prostate$age
+)
+
+# Display all observations
+print(observations)
+
+# Display the number of observations
+cat("Number of observations:", nrow(observations), "\n")
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+### Least Squares Estimation of the Regression Coefficients
+
+As in simple linear regression, we estimate the regression coefficients using the method of least squares, which minimizes the sum of squared differences between the observed and predicted responses.
+
+For the $i$th observation, the residual is $e_i=Y_i-\hat{Y}_i$.
+
+The sum of squared errors (SSE), also called the residual sum of squares, is
+
+$$
+SSE=\sum_{i=1}^n(Y_i-\hat{Y}_i)^2= \sum_{i=1}^n
+\left(
+Y_i-\beta_0-\sum_{j=1}^p\beta_jx_{ij}
+\right)^2.
+$$
+
+Our objective is to find the values of $\beta_0,\beta_1,\ldots,\beta_p$ that minimize this expression.
+
+Before deriving the least squares estimator for multiple linear regression, we introduce some useful properties of matrix differentiation.
+
+Let $\mathbf{x}=(x_1,\ldots,x_n)^T$ be an $n\times 1$ vector. For a scalar-valued function $f(\mathbf{x})$, the derivative with respect to $\mathbf{x}$ is defined as the gradient vector
+
+$$
+\frac{\partial f(\mathbf{x})}{\partial\mathbf{x}}
+=
+\begin{pmatrix}
+\frac{\partial f}{\partial x_1}\\[4pt]
+\frac{\partial f}{\partial x_2}\\
+\vdots\\
+\frac{\partial f}{\partial x_n}
+\end{pmatrix}.
+$$
+
+Let $c$ be a constant scalar, $\mathbf{a}$ be a constant $n\times 1$ vector, and $\mathbf{A}$ be a constant $n\times n$ matrix. The following properties will be useful.
+
+**Property 1: Derivative of a constant**
+
+$$
+\boxed{
+\frac{\partial c}{\partial\mathbf{x}}
+=\mathbf{0}.
+}
+$$
+
+**Property 2: Derivative of a linear form**
+
+$$
+\boxed{
+\frac{\partial(\mathbf{a}^T\mathbf{x})}
+{\partial\mathbf{x}}
+=
+\frac{\partial(\mathbf{x}^T\mathbf{a})}
+{\partial\mathbf{x}}
+=\mathbf{a}.
+}
+$$
+
+To see this, notice that
+
+$$
+\mathbf{a}^T\mathbf{x}
+=\sum_{i=1}^n a_ix_i.
+$$
+
+Differentiating with respect to each component of $\mathbf{x}$ gives
+
+$$
+\frac{\partial(\mathbf{a}^T\mathbf{x})}
+{\partial\mathbf{x}}
+=
+\begin{pmatrix}
+a_1\\
+a_2\\
+\vdots\\
+a_n
+\end{pmatrix}
+=\mathbf{a}.
+$$
+
+**Property 3: Derivative of a quadratic form**
+
+$$
+\boxed{
+\frac{\partial(\mathbf{x}^T\mathbf{A}\mathbf{x})}
+{\partial\mathbf{x}}
+=
+(\mathbf{A}+\mathbf{A}^T)\mathbf{x}.
+}
+$$
+
+In particular, if $\mathbf{A}$ is symmetric, then
+$\mathbf{A}^T=\mathbf{A}$, and hence
+
+$$
+\boxed{
+\frac{\partial(\mathbf{x}^T\mathbf{A}\mathbf{x})}
+{\partial\mathbf{x}}
+=2\mathbf{A}\mathbf{x}.
+}
+$$
+
+
+These properties allow us to differentiate the sum of squared errors with respect to the vector of regression coefficients and obtain the least squares estimator in matrix form.
+
+Using matrix notation, the sum of squared errors becomes
+
+$$
+SSE(\boldsymbol{\beta})
+=
+(\mathbf{Y}-\mathbf{X}\boldsymbol{\beta})^T
+(\mathbf{Y}-\mathbf{X}\boldsymbol{\beta}).
+$$
+
+Expanding gives
+
+$$
+\begin{aligned}
+SSE(\boldsymbol{\beta})
+&=
+\mathbf{Y}^T\mathbf{Y}
+-\mathbf{Y}^T\mathbf{X}\boldsymbol{\beta}
+-\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{Y}
++\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta}.
+\end{aligned}
+$$
+
+Notice that $\mathbf{Y}^T\mathbf{X}\boldsymbol{\beta}$ is a scalar. Therefore,$\mathbf{Y}^T\mathbf{X}\boldsymbol{\beta}=\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{Y}.$ Hence,
+
+$$
+SSE(\boldsymbol{\beta})
+=
+\mathbf{Y}^T\mathbf{Y}
+-2\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{Y}
++\boldsymbol{\beta}^T\mathbf{X}^T\mathbf{X}\boldsymbol{\beta}.
+$$
+
+To find the least squares estimator, we differentiate with respect to $\boldsymbol{\beta}$ and set the result equal to zero:
+
+$$
+\frac{\partial SSE}{\partial\boldsymbol{\beta}}
+=
+-2\mathbf{X}^T\mathbf{Y}
++2\mathbf{X}^T\mathbf{X}\boldsymbol{\beta}
+=\mathbf{0}.
+$$
+
+Rearranging gives
+
+$$
+\mathbf{X}^T\mathbf{X}\boldsymbol{\beta}
+=
+\mathbf{X}^T\mathbf{Y}.
+$$
+
+
+Since $\mathbf{X}^T\mathbf{X}$ is invertible, multiplying both sides by its inverse gives
+
+$$
+\boxed{
+\hat{\boldsymbol{\beta}}
+=
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\mathbf{Y}.
+}
+$$
+
+
+The fitted response vector is therefore
+
+$$
+\hat{\mathbf{Y}}=\mathbf{X}\hat{\boldsymbol{\beta}},
+$$
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Estimation of MLR Coefficients</div>
+
+<textarea class="webr-editor" rows="25">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Define the response vector
+Y <- as.matrix(prostate$lcavol)
+
+# Define the design matrix
+X <- cbind(
+  1,
+  prostate$lpsa,
+  prostate$lweight,
+  prostate$age
+)
+
+# Calculate X transpose X
+XtX <- t(X) %*% X
+
+# Calculate X transpose Y
+XtY <- t(X) %*% Y
+
+# Calculate the LSEs
+beta_hat <- solve(XtX) %*% XtY
+
+# Display the estimated coefficients
+print(beta_hat)
+
+# Verify using R's lm() function
+model <- lm(lcavol ~ lpsa  + lweight + age,
+            data = prostate)
+
+coef(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+Using R for the prostate cancer data, we obtain $\hat{\beta}_0 = -0.91121$,  $\hat{\beta}_1 = 0.76782$,  $\hat{\beta}_2 = -0.26773$, and  $\hat{\beta}_3 = 0.02092$. Thus, the fitted model is $$\boxed{\hat{Y}_i = -0.91121  + 0.76782 x_{i1} - 0.26773 x_{i2} + 0.02092 x_{i3}}$$
+
+### Interpretation of the Regression Coefficients
+
+The interpretation of the regression coefficients in multiple linear regression is similar to that in simple linear regression. Each coefficient describes the relationship between its corresponding explanatory variable and the response while holding all other explanatory variables constant.
+
+The intercept $\beta_0$ represents the expected value of the response variable when all explanatory variables are equal to zero. However, the intercept may not always have a meaningful practical interpretation, particularly when zero is not a realistic value for one or more explanatory variables.
+
+For $j=1,\ldots,p$, the coefficient $\beta_j$ represents the expected change in the response variable associated with a one-unit increase in $x_j$, while holding all other explanatory variables constant. Thus, if $\beta_j>0$, increasing $x_j$ is associated with an increase in the expected response. If $\beta_j<0$, increasing $x_j$ is associated with a decrease in the expected response, after accounting for the remaining explanatory variables.
+
+For the prostate cancer data, we interpret the estimated regression coefficients as follows:
+
+- $\hat{\beta}_0=-0.91121$: The estimated expected log tumour volume is $-0.91121$ when log PSA level, log prostate weight, and patient age are all equal to zero. However, this intercept does not have a meaningful clinical interpretation, since an age of zero is not within the relevant range of the data.
+
+- $\hat{\beta}_1=0.76782$: For every one-unit increase in log PSA level, the expected log tumour volume is estimated to increase by $0.76782$ units, holding log prostate weight and patient age constant.
+
+- $\hat{\beta}_2=-0.26773$: For every one-unit increase in log prostate weight, the expected log tumour volume is estimated to decrease by $0.26773$ units, holding log PSA level and patient age constant.
+
+- $\hat{\beta}_3=0.02092$: For every additional year of patient age, the expected log tumour volume is estimated to increase by $0.02092$ units, holding log PSA level and log prostate weight constant.
+
+The estimated regression coefficients suggest that PSA level and patient age are positively associated with tumour volume, whereas prostate weight is negatively associated with tumour volume, after accounting for the remaining explanatory variables. However, the signs and magnitudes of the estimated regression coefficients alone do not establish whether these associations are statistically significant. To determine this, we conduct hypothesis tests and construct confidence intervals for the population regression coefficients.
+
+
+### Sampling Distribution of the Least Squares Estimators
+
+To conduct hypothesis tests and construct confidence intervals for the regression coefficients, we first derive the sampling distribution of the least squares estimator.
+
+Recall that
+
+$$
+\hat{\boldsymbol{\beta}}
+=
+(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}.
+$$
+
+Substituting the regression model $\mathbf{Y}=\mathbf{X}\boldsymbol{\beta}+\boldsymbol{\varepsilon}$ gives
+
+$$
+\begin{aligned}
+\hat{\boldsymbol{\beta}}
+&=
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T
+(\mathbf{X}\boldsymbol{\beta}+\boldsymbol{\varepsilon})\\
+&=
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\mathbf{X}\boldsymbol{\beta}
++
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\boldsymbol{\varepsilon}\\
+&=
+\boldsymbol{\beta}
++
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\boldsymbol{\varepsilon}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\hat{\boldsymbol{\beta}}
+=
+\boldsymbol{\beta}
++
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\boldsymbol{\varepsilon}.
+$$
+
+We now determine the expected value and covariance matrix of this estimator, treating the design matrix $\mathbf{X}$ as fixed.
+
+Taking expectations gives
+
+$$
+\begin{aligned}
+E(\hat{\boldsymbol{\beta}})
+&=
+E\left[
+\boldsymbol{\beta}
++
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\boldsymbol{\varepsilon}
+\right]\\
+&=
+\boldsymbol{\beta}
++
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^TE(\boldsymbol{\varepsilon}).
+\end{aligned}
+$$
+
+Since $E(\boldsymbol{\varepsilon})=\mathbf{0}$, we obtain
+
+$$
+E(\hat{\boldsymbol{\beta}})=\boldsymbol{\beta}.
+$$
+
+In particular, $E(\hat{\beta}_j)=\beta_j,\qquad j=0,\ldots,p$.
+
+
+Next, we determine the covariance matrix of $\hat{\boldsymbol{\beta}}$.
+
+Since the errors are independent and have constant variance $\sigma^2$,
+
+$$
+\operatorname{Cov}(\boldsymbol{\varepsilon})
+=\sigma^2\mathbf{I}_n,
+$$
+
+where $\mathbf{I}_n$ is the $n\times n$ identity matrix.
+
+Using the fact that $\operatorname{Cov}(\mathbf{A}\mathbf{Z})=\mathbf{A}\operatorname{Cov}(\mathbf{Z})\mathbf{A}^T$ for a fixed matrix $\mathbf{A}$, we obtain
+
+$$
+\begin{aligned}
+\operatorname{Cov}(\hat{\boldsymbol{\beta}})
+&=
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T
+\operatorname{Cov}(\boldsymbol{\varepsilon})
+\mathbf{X}
+(\mathbf{X}^T\mathbf{X})^{-1}\\
+&=
+\sigma^2
+(\mathbf{X}^T\mathbf{X})^{-1}
+\mathbf{X}^T\mathbf{X}
+(\mathbf{X}^T\mathbf{X})^{-1}\\
+&=
+\sigma^2(\mathbf{X}^T\mathbf{X})^{-1}.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+\boxed{
+\operatorname{Cov}(\hat{\boldsymbol{\beta}})
+=
+\sigma^2(\mathbf{X}^T\mathbf{X})^{-1}.
+}
+$$
+
+The diagonal entries of this matrix give the variances of the individual coefficient estimators, while the off-diagonal entries give their covariances.
+
+Let $c_j$ denote the diagonal entry of $(\mathbf{X}^T\mathbf{X})^{-1}$ corresponding to $\beta_j$. Then $\operatorname{Var}(\hat{\beta}_j)=\sigma^2c_j.$
+
+
+Recall that we assumed $\boldsymbol{\varepsilon}\sim N_n(\mathbf{0},\sigma^2\mathbf{I}_n)$.
+Since $\hat{\boldsymbol{\beta}}$ is a linear transformation of the normally distributed error vector, it follows that $\hat{\boldsymbol{\beta}}\sim N_{p+1}\left(\boldsymbol{\beta},\sigma^2(\mathbf{X}^T\mathbf{X})^{-1}\right).$ Note that $N_{k}$ denotes the $k$-dimensional normal distribution.
+
+Thus, The least squares estimator follows a $(p+1)$-dimensional multivariate normal distribution with mean vector $\boldsymbol{\beta}$ and covariance matrix $\sigma^2(\mathbf{X}^T\mathbf{X})^{-1}$."
+
+Consequently, each individual regression coefficient estimator has the sampling distribution
+
+$$
+\hat{\beta}_j\sim N(\beta_j,\sigma^2c_j),
+\qquad j=0,\ldots,p.
+$$
+
+Standardizing gives
+
+$$
+Z=
+\frac{\hat{\beta}_j-\beta_j}
+{\sigma\sqrt{c_j}}
+\sim N(0,1).
+$$
+
+### Hypothesis Testing and Confidence Intervals for the Regression Coefficients
+
+As in simple linear regression, we may be interested in determining whether an explanatory variable is significantly associated with the response variable.
+
+In multiple linear regression, we test whether an individual population regression coefficient is equal to zero while accounting for the remaining explanatory variables.
+
+For the $j$th explanatory variable, we consider the hypotheses $H_0:\beta_j=0$ versus $H_1:\beta_j\neq 0$.
+
+Under the null hypothesis, the $j$th explanatory variable has no linear association with the expected response after accounting for the other explanatory variables in the model.
+
+The population error variance $\sigma^2$ is generally unknown and must be estimated from the data. In multiple linear regression, we estimate $p+1$ coefficients, leaving $n-p-1$ residual degrees of freedom. An unbiased estimator of $\sigma^2$ is therefore
+
+$$
+S^2=\frac{SSE}{n-p-1}.
+$$
+
+Under the normality assumption, we also have
+
+$$
+\frac{(n-p-1)S^2}{\sigma^2}
+=
+\frac{SSE}{\sigma^2}
+\sim\chi^2_{n-p-1}.
+$$
+
+Furthermore, $\hat{\boldsymbol{\beta}}$ and $S^2$ are independent. We omit the proofs of these facts for conciseness.
+
+Combining these results gives
+
+$$
+\boxed{
+T=
+\frac{\hat{\beta}_j-\beta_j}
+{S\sqrt{c_j}}
+\sim t_{n-p-1}.
+}
+$$
+
+The estimated standard error of $\hat{\beta}_j$ is $SE(\hat{\beta}_j)=S\sqrt{c_j}$.
+
+This sampling distribution is used to construct hypothesis tests and confidence intervals for the regression coefficients.
+
+
+Under $H_0:\beta_j=0$, the test statistic becomes
+
+$$
+\boxed{
+T=\frac{\hat{\beta}_j}{SE(\hat{\beta}_j)}.
+}
+$$
+
+Under the null hypothesis, $T\sim t_{n-p-1}.$
+
+For a two-sided hypothesis test at significance level $\alpha$, the rejection region is $R^*=\left\{T:|T|>t_{1-\alpha/2,n-p-1}\right\},$ where $t_{1-\alpha/2,n-p-1}$ is the $(1-\alpha/2)$ quantile of a Student's $t$ distribution with $n-p-1$ degrees of freedom.
+
+If the observed test statistic falls in the rejection region, we reject $H_0$ and conclude that there is statistically significant evidence of an association between the explanatory variable and the expected response, after adjusting for the other variables in the model. Otherwise, we fail to reject $H_0$.
+
+In addition to hypothesis testing, we may wish to construct confidence intervals for the unknown population regression coefficients. To find a $100(1-\alpha)\%$ conidence interval for $\beta_j$, we follow a similar procedure as in SLR.
+
+$$
+P\left(
+-t_{1-\alpha/2,n-p-1}
+\leq
+\frac{\hat{\beta}_j-\beta_j}{SE(\hat{\beta}_j)}
+\leq
+t_{1-\alpha/2,n-p-1}
+\right)
+=1-\alpha.
+$$
+
+Rearranging gives
+
+$$
+P\left(
+\hat{\beta}_j-t_{1-\alpha/2,n-p-1}SE(\hat{\beta}_j)
+\leq\beta_j\leq
+\hat{\beta}_j+t_{1-\alpha/2,n-p-1}SE(\hat{\beta}_j)
+\right)
+=1-\alpha.
+$$
+
+Thus, a $100(1-\alpha)\%$ confidence interval for $\beta_j$ is
+
+$$
+\boxed{
+\hat{\beta}_j
+\pm
+t_{1-\alpha/2,n-p-1}
+SE(\hat{\beta}_j).
+}
+$$
+
+If a two-sided $95\%$ confidence interval for $\beta_j$ does not contain zero, we reject $H_0:\beta_j=0$ in the corresponding two-sided hypothesis test at the $5\%$ significance level. If the interval contains zero, we fail to reject the null hypothesis.
+
+We are interested in determining whether log PSA level, log prostate weight, and patient age are significantly associated with log tumour volume after accounting for the remaining explanatory variables.
+
+For each regression coefficient, we consider the hypotheses
+
+$$
+H_0:\beta_j=0
+\qquad\text{versus}\qquad
+H_1:\beta_j\neq 0,
+\qquad j=0,1,2,3.
+$$
+
+We conduct two-sided hypothesis tests at the $\alpha=0.05$ significance level. Recall that the test statistic is given by
+
+$$
+T=\frac{\hat{\beta}_j}{SE(\hat{\beta}_j)},
+$$
+
+which follows a Student's $t$ distribution with $n-p-1$ degrees of freedom under $H_0$.
+
+Since we have $n=97$ observations and $p=3$ explanatory variables, the degrees of freedom are
+
+$$
+n-p-1=97-3-1=93.
+$$
+
+Therefore, the rejection region is
+
+$$
+R^*=\left\{
+T:|T|>t_{0.975,93}
+\right\}
+=\left\{
+T:|T|>1.9858
+\right\}.
+$$
+
+Using the estimated regression coefficients and their corresponding standard errors obtained in R, we calculate the observed test statistics using the R summary as follows:
+
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Hypothesis Testing for MLR Coefficients</div>
+
+<textarea class="webr-editor" rows="12">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit the multiple linear regression model
+model <- lm(
+  lcavol ~ lpsa + lweight + age,
+  data = prostate
+)
+
+# Display the regression summary
+summary(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+
+
+$$
+\begin{aligned}
+T_0&=\frac{-0.91121}{0.81073}
+\approx -1.124,\\[6pt]
+T_1&=\frac{0.76782}{0.07526}
+\approx 10.202,\\[6pt]
+T_2&=\frac{-0.26773}{0.18118}
+\approx -1.478,\\[6pt]
+T_3&=\frac{0.02092}{0.01147}
+\approx 1.824.
+\end{aligned}
+$$
+
+We interpret the results as follows:
+
+- For $\beta_0$, since $|T_0|=1.124<1.9858$, we fail to reject $H_0$. There is insufficient evidence to conclude that the population intercept differs from zero.
+
+- For $\beta_1$, since $|T_1|=10.202>1.9858$, we reject $H_0$. There is statistically significant evidence that log PSA level is associated with log tumour volume, after accounting for log prostate weight and patient age.
+
+- For $\beta_2$, since $|T_2|=1.478<1.9858$, we fail to reject $H_0$. There is insufficient evidence to conclude that log prostate weight is associated with log tumour volume, after accounting for log PSA level and patient age.
+
+- For $\beta_3$, since $|T_3|=1.824<1.9858$, we fail to reject $H_0$. There is insufficient evidence to conclude that patient age is associated with log tumour volume, after accounting for log PSA level and log prostate weight.
+
+Thus, at the $5\%$ significance level, log PSA level is the only explanatory variable that is individually statistically significant in our multiple linear regression model.
+
+In addition to conducting hypothesis tests, we construct $95\%$ confidence intervals for each population regression coefficient.
+
+Recall that a $100(1-\alpha)\%$ confidence interval for $\beta_j$ is given by
+
+$$
+\hat{\beta}_j
+\pm t_{1-\alpha/2,n-p-1}
+SE(\hat{\beta}_j).
+$$
+
+Setting $\alpha=0.05$ and substituting the corresponding critical value gives
+
+$$
+\hat{\beta}_j
+\pm 1.9858SE(\hat{\beta}_j).
+$$
+
+Using the estimated regression coefficients and their corresponding standard errors, we obtain the following confidence intervals:
+
+$$
+\begin{aligned}
+\beta_0:\quad
+&-0.91121\pm 1.9858(0.81073)\\
+&=(-2.5212,\ 0.6987),\\[8pt]
+\beta_1:\quad
+&0.76782\pm 1.9858(0.07526)\\
+&=(0.6184,\ 0.9173),\\[8pt]
+\beta_2:\quad
+&-0.26773\pm 1.9858(0.18118)\\
+&=(-0.6275,\ 0.0921),\\[8pt]
+\beta_3:\quad
+&0.02092\pm 1.9858(0.01147)\\
+&=(-0.0019,\ 0.0437).
+\end{aligned}
+$$
+
+Notice that the confidence interval for $\beta_1$ is the only interval that does not contain zero. This is consistent with the results of our hypothesis tests.
+
+In particular, we estimate with $95\%$ confidence that a one-unit increase in log PSA level is associated with an increase in the expected log tumour volume of between $0.6184$ and $0.9173$ units, holding log prostate weight and patient age constant.
+
+Although the estimated regression coefficients for log prostate weight and patient age suggest negative and positive associations with log tumour volume, respectively, neither association is statistically significant at the $5\%$ significance level. This does not necessarily imply that these variables have no association with tumour volume, but rather that the observed data provide insufficient evidence of such associations after accounting for the remaining explanatory variables.
+
+
+#### Overall Significance of the Regression Model
+
+In addition to testing individual coefficients, we may wish to determine whether the explanatory variables, considered together, help explain variation in the response variable.
+
+This is accomplished using an F-test for the overall significance of the regression model.
+
+We consider the hypotheses $H_0:\beta_1=\beta_2=\cdots=\beta_p=0$ versus $H_1:\text{At least one }\beta_j\neq 0.$
+
+Under $H_0$, the expected response does not depend on any of the explanatory variables, and the model reduces to
+
+$$
+Y_i=\beta_0+\varepsilon_i.
+$$
+
+To construct the test statistic, we compare the sum of squared errors from the full regression model with the sum of squared errors from the reduced, intercept-only model.
+
+Let $SSE_F$ denote the sum of squared errors from the full model and $SSE_R$ denote the sum of squared errors from the reduced model.
+
+The test statistic is
+
+$$
+\boxed{
+F=
+\frac{(SSE_R-SSE_F)/p}
+{SSE_F/(n-p-1)}.
+}
+$$
+
+Under $H_0$ and the normality assumptions, $F\sim F_{p,n-p-1},$ where $F_{p,n-p-1}$ denotes an F-distribution with $p$ numerator degrees of freedom and $n-p-1$ denominator degrees of freedom.
+
+For a hypothesis test at significance level $\alpha$, the rejection region is $R^*=\left\{F:F>F_{1-\alpha;p,n-p-1}\right\}$, where $F_{1-\alpha;p,n-p-1}$ is the $(1-\alpha)$ quantile of the corresponding F-distribution.
+
+If the observed F-statistic falls in the rejection region, we reject $H_0$ and conclude that at least one explanatory variable is linearly associated with the response after accounting for the others.
+
+Note that a significant overall F-test does not imply that every individual regression coefficient is statistically significant.
+
+For the prostate cancer data we consider the hypotheses $H_0:\beta_1=\beta_2=\beta_3=0$ versus
+$H_1:\text{At least one }\beta_j\neq 0$, for $j=1,2,3.$
+
+Under $H_0$, the test statistic follows an F-distribution with $p$ numerator degrees of freedom and $n-p-1$ denominator degrees of freedom. Since $n=97$ and $p=3$, we have $F\sim F_{3,93}$.
+
+We conduct the hypothesis test at the $\alpha=0.05$ significance level. The rejection region is
+
+$$
+R^*=\left\{
+F:F>F_{0.95;3,93}
+\right\}
+=\left\{
+F:F>2.7025
+\right\}.
+$$
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Overall Significance of the MLR Model</div>
+
+<textarea class="webr-editor" rows="16">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit the MLR model
+model <- lm(lcavol ~ lpsa + age + lweight,
+            data = prostate)
+
+# Display model summary
+summary(model)
+
+# Extract F-statistic and degrees of freedom
+F_info <- summary(model)$fstatistic
+
+# Critical value at alpha = 0.05
+F_critical <- qf(0.95, F_info[2], F_info[3])
+
+# Apply rejection region
+cat("F-statistic:", F_info[1], "\n")
+cat("Critical value:", F_critical, "\n")
+
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+
+Using R, we obtain the observed test statistic $F=39.48$. Since $39.48>2.7025,$ the observed test statistic falls within the rejection region. Therefore, we reject $H_0$ at the $5\%$ significance level.
+
+We conclude that there is statistically significant evidence that at least one of the three explanatory variables is linearly associated with log tumour volume, after accounting for the remaining explanatory variables. Thus, the multiple linear regression model provides a statistically significant improvement over the intercept-only model.
+
+Note that rejecting the null hypothesis in the overall F-test does not imply that every explanatory variable is individually statistically significant. This is consistent with our previous hypothesis tests, in which only log PSA level was found to be individually statistically significant at the $5\%$ significance level.
+
 
 ## Logistic Regression 
 
@@ -1240,7 +2138,6 @@ where $\hat{p}_i$ represents the predicted probability that $Y_i=1$ for observat
 
 Note that an association between the response and explanatory variables does not imply a causal relationship between them.
 
-
 In logistic regression, the odds of success are defined as the ratio of the probability of success to the probability of failure. That is,
 
 $$
@@ -1250,6 +2147,74 @@ $$
 Unlike probabilities, which range from $0$ to $1$, odds range from $0$ to infinity. Odds greater than $1$ indicate that success is more likely than failure, while odds less than $1$ indicate that failure is more likely than success. 
 
 Notice that logistic regression models the logarithm of the odds as a linear function of the explanatory variable.
+
+To illustrate the application of logistic regression in oncology, we again consider the prostate cancer dataset available in the `faraway` package in R. Seminal vesicle invasion (SVI) occurs when prostate cancer spreads into the seminal vesicles, which are glands located near the prostate.
+
+We are interested in investigating the relationship between tumour volume and the probability of seminal vesicle invasion. Since seminal vesicle invasion is a binary outcome, logistic regression is appropriate for modelling its probability. We consider the logarithmic transformation of tumour volume as our explanatory variable. Let $x_i$ denote the log tumour volume and $Y_i$ denote the presence of seminal vesicle invasion for patient $i$, where $Y_i=1$ indicates invasion and $Y_i=0$ indicates no invasion. 
+Run the following code to display the observations used in the logistic regression model.
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Logistic Regression Data</div>
+
+<textarea class="webr-editor" rows="12">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Select the variables
+observations <- data.frame(
+  Y = prostate$svi,
+  X = prostate$lcavol
+)
+
+# Display all observations
+print(observations)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+Below is a plot illustrating the relationship between these variables for 97 men.
+
+```{r prostate-logistic-plots, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=4.5, fig.align='center', fig.cap="Relationship between log tumour volume and seminal vesicle invasion."}
+library(ggplot2)
+library(patchwork)
+
+data(prostate, package = "faraway")
+
+df <- data.frame(
+  lcavol = prostate$lcavol,
+  svi = prostate$svi
+)
+
+# Plot 1: Binary response scatterplot
+p1 <- ggplot(df, aes(x = lcavol, y = svi)) +
+  geom_jitter(
+    width = 0,
+    height = 0.06,
+    color = "steelblue",
+    size = 2,
+    alpha = 0.7
+  ) +
+  scale_y_continuous(
+    breaks = c(0, 1),
+    labels = c("No", "Yes"),
+    limits = c(-0.15, 1.15)
+  ) +
+  labs(
+    x = "Log Tumour Volume",
+    y = "Seminal Vesicle Invasion"
+  ) +
+  theme_minimal()
+
+print(p1)
+```
 
 
 ### Estimation of Regression Coefficients
@@ -1283,7 +2248,6 @@ L(\beta_0,\beta_1)
 {1+\exp(\beta_0+\beta_1x_i)}.
 \end{aligned}
 $$
-
 Rather than maximizing the likelihood function directly, it is more convenient to maximize its natural logarithm. Since the logarithm is a strictly increasing function, maximizing the log-likelihood is equivalent to maximizing the likelihood. The log-likelihood function is
 
 $$
@@ -1346,6 +2310,89 @@ $$
 Unlike the least squares estimators in simple linear regression, these equations do not generally have closed-form solutions. Instead, iterative methods such as the Newton--Raphson algorithm are used to obtain $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
 
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Estimation of Logistic Regression Coefficients</div>
+
+<textarea class="webr-editor" rows="14">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit the logistic regression model
+model <- glm(
+  svi ~ lcavol,
+  data = prostate,
+  family = binomial(link = "logit")
+)
+
+# Obtain estimated coefficients
+coef(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+
+Using R, we obtain $\hat{\beta}_0=-5.0296$ and $\hat{\beta}_1=1.9798$ for the prostate cancer study. Thus, the fitted logistic regression model is
+
+$$
+\log\left(\frac{\hat{p}_i}{1-\hat{p}_i}\right)
+=-5.0296+1.9798x_i,
+$$
+
+or equivalently,
+
+$$
+\hat{p}_i=
+\frac{\exp(-5.0296+1.9798x_i)}
+{1+\exp(-5.0296+1.9798x_i)}.
+$$
+
+We can see the fitted regression curve below.
+
+```{r prostate-logistic-plot-fitted, echo=FALSE, message=FALSE, warning=FALSE, fig.width=10, fig.height=4.5, fig.align='center', fig.cap="Relationship between log tumour volume and seminal vesicle invasion with the fitted logistic regression curve."}
+library(ggplot2)
+
+data(prostate, package = "faraway")
+
+df <- data.frame(
+  lcavol = prostate$lcavol,
+  svi = prostate$svi
+)
+
+ggplot(df, aes(x = lcavol, y = svi)) +
+  geom_jitter(
+    width = 0,
+    height = 0.06,
+    color = "steelblue",
+    size = 2,
+    alpha = 0.7
+  ) +
+  stat_function(
+    fun = function(x) {
+      exp(-5.0296 + 1.9798*x) /
+        (1 + exp(-5.0296 + 1.9798*x))
+    },
+    color = "darkred",
+    linewidth = 1.2
+  ) +
+  scale_y_continuous(
+    breaks = seq(0, 1, by = 0.25),
+    limits = c(-0.15, 1.15)
+  ) +
+  labs(
+    x = "Log Tumour Volume",
+    y = "Probability of Seminal Vesicle Invasion"
+  ) +
+  theme_minimal()
+```
+
 ### Interpretation of Regression Coefficients
 
 In logistic regression, the regression coefficients describe how the explanatory variable affects the log-odds of the outcome, rather than the expected value of the response variable as in simple linear regression. Recall that the logistic regression model is
@@ -1372,6 +2419,24 @@ $$
 - $\beta_1<0$ indicates a decrease in the odds of success.
 - $\beta_1=0$ indicates no change in the odds of success.
 
+Using the prostate cancer data, the estimated intercept $\hat{\beta}_0=-5.0296$ represents the log-odds of seminal vesicle invasion when the log tumour volume is zero. The corresponding predicted probability is
+
+$$
+\hat{p}_i=\frac{\exp(-5.0296)}
+{1+\exp(-5.0296)}\approx 0.0065.
+$$
+
+Thus, a patient with a log tumour volume of zero has an estimated probability of approximately $0.65\%$ of seminal vesicle invasion.
+
+The estimated slope $\hat{\beta}_1=1.9798$ indicates that a one-unit increase in log tumour volume is associated with an increase of $1.9798$ in the log-odds of seminal vesicle invasion. Equivalently, the estimated odds ratio is
+
+$$
+\exp(\hat{\beta}_1)=\exp(1.9798)\approx 7.24.
+$$
+
+Therefore, a one-unit increase in log tumour volume is associated with approximately $7.24$ times the odds of seminal vesicle invasion. Since the explanatory variable is log-transformed, a one-unit increase in log tumour volume corresponds to multiplying the original tumour volume by $e$. Thus, multiplying tumour volume by $e$ is associated with a $7.24$-fold increase in the odds of seminal vesicle invasion.
+
+
 ### Statistical Inference in Logistic Regression
 
 Statistical inference in logistic regression allows us to draw conclusions about the unknown population regression coefficients using observed data. In particular, we may be interested in determining whether an explanatory variable is significantly associated with the probability of an outcome, or constructing confidence intervals for the regression coefficients.
@@ -1380,6 +2445,17 @@ Unlike simple linear regression, where exact sampling distributions can be deriv
 
 
 #### Sampling Distribution of the Slope Estimator
+
+Recall that the maximum likelihood estimator $\hat{\beta}_1$ is obtained by maximizing the log-likelihood function
+
+$$
+\ell(\beta_0,\beta_1)
+=\sum_{i=1}^n
+\left[
+y_i(\beta_0+\beta_1x_i)
+-\log\left(1+\exp(\beta_0+\beta_1x_i)\right)
+\right].
+$$
 
 Unlike simple linear regression, the sampling distribution of $\hat{\beta}_1$ does not generally have a closed-form expression. However, under suitable regularity conditions, the maximum likelihood estimator is asymptotically normally distributed. In particular,
 
@@ -1416,41 +2492,8 @@ I(\beta_0,\beta_1)=
 \displaystyle\sum_{i=1}^n x_ip_i(1-p_i)
 &
 \displaystyle\sum_{i=1}^n x_i^2p_i(1-p_i)
-\end{pmatrix},
+\end{pmatrix}.
 $$
-
-where
-
-$$
-p_i=\frac{\exp(\beta_0+\beta_1x_i)}
-{1+\exp(\beta_0+\beta_1x_i)}.
-$$
-
-The asymptotic variance of $\hat{\beta}_1$ is obtained from the bottom-right entry of $I(\beta_0,\beta_1)^{-1}$. Since the population parameters are unknown, we replace them with their maximum likelihood estimates to obtain
-
-$$
-\widehat{\operatorname{Var}}(\hat{\beta}_1)
-=
-\left[I(\hat{\beta}_0,\hat{\beta}_1)^{-1}\right]_{22}.
-$$
-
-The estimated standard error of $\hat{\beta}_1$ is therefore
-
-$$
-SE(\hat{\beta}_1)
-=
-\sqrt{\widehat{\operatorname{Var}}(\hat{\beta}_1)}.
-$$
-
-Consequently,
-$$
-\boxed{
-\frac{\hat{\beta}_1-\beta_1}
-{SE(\hat{\beta}_1)}
-\dot{\sim}N(0,1).
-}
-$$
-
 
 #### Hypothesis Testing and Confidence Intervals for the Slope
 
@@ -1488,4 +2531,333 @@ $$
 \hat{\beta}_1\pm z_{1-\alpha/2}SE(\hat{\beta}_1).
 }
 $$
+
+
+We are interested in determining whether log tumour volume is significantly associated with the probability of seminal vesicle invasion. We test
+
+$$
+H_0:\beta_1=0
+\qquad \text{versus} \qquad
+H_1:\beta_1\neq 0.
+$$
+
+Under the null hypothesis, log tumour volume is not associated with the log-odds of seminal vesicle invasion. We conduct a two-sided Wald test at the $\alpha=0.05$ significance level.
+
+Recall that the test statistic is
+
+$$
+Z^*=\frac{\hat{\beta}_1}{SE(\hat{\beta}_1)},
+$$
+
+which approximately follows a standard normal distribution under $H_0$. The rejection region is $R^*=\{z : |z|>z_{1-\alpha/2}=z_{0.975}=1.96\}$
+
+```{r prostate-logistic-inference, include=FALSE}
+library(faraway)
+data(prostate, package = "faraway")
+
+model <- glm(svi ~ lcavol,
+             data = prostate,
+             family = binomial)
+
+beta1_hat <- coef(model)["lcavol"]
+SE_beta1 <- summary(model)$coefficients["lcavol", "Std. Error"]
+
+z_stat <- beta1_hat / SE_beta1
+z_crit <- qnorm(0.975)
+
+CI_lower <- beta1_hat - z_crit * SE_beta1
+CI_upper <- beta1_hat + z_crit * SE_beta1
+
+OR_lower <- exp(CI_lower)
+OR_upper <- exp(CI_upper)
+```
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Hypothesis Test and Confidence Interval for Logistic Regression</div>
+
+<textarea class="webr-editor" rows="12">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit logistic regression
+model <- glm(svi ~ lcavol, data = prostate,
+             family = binomial)
+
+# Hypothesis test for coefficients
+summary(model)$coefficients
+
+# 95% Wald confidence intervals
+confint.default(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+Using R, we obtain $\hat{\beta}_1= 1.9798$ and $SE(\hat{\beta}_1)=0.4543$. Therefore, the observed test statistic is
+
+$$
+Z = \frac{1.9798}{0.45432} \approx 4.357913
+$$
+
+Since $4.357913 \in R^*$, there is sufficient statistical evidence to conclude that log tumour volume is associated with the log-odds of seminal vesicle invasion.`
+
+A $95\%$ confidence interval for $\beta_1$ is 
+$$ 
+1.9798 \pm 1.96 (0.4543)=\boxed{(1.0893,  2.8702)}
+$$
+
+We are $95\%$ confident that the true change in the log-odds of seminal vesicle invasion for a one-unit increase in log tumour volume lies within this interval.
+
+Since the confidence interval for the slope contains zero, this is consistent with failing to reject the null hypothesis at the $5\%$ significance level.
+
+
+### Confusion Matrix
+
+In logistic regression, we may be interested in evaluating how accurately the fitted model predicts binary outcomes. A confusion matrix is a table that compares the predicted classifications with the actual observed outcomes.
+
+Recall that logistic regression estimates the probability $\hat{p}_i=P(Y_i=1\mid x_i)$. To classify observations, we select a probability threshold, commonly $0.5$, such that
+
+$$
+\hat{Y}_i=
+\begin{cases}
+1, & \hat{p}_i\geq 0.5,\\
+0, & \hat{p}_i<0.5.
+\end{cases}
+$$
+
+The confusion matrix consists of four possible outcomes:
+
+| | Predicted $Y=0$ | Predicted $Y=1$ |
+|---|---|---|
+| Actual $Y=0$ | True Negative (TN) | False Positive (FP) |
+| Actual $Y=1$ | False Negative (FN) | True Positive (TP) |
+
+These outcomes can be used to calculate several measures of classification performance:
+
+- **Accuracy:** The proportion of observations correctly classified.
+
+$$
+\text{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}.
+$$
+
+- **Sensitivity:** The proportion of actual positive observations correctly identified.
+
+$$
+\text{Sensitivity}=\frac{TP}{TP+FN}.
+$$
+
+- **Specificity:** The proportion of actual negative observations correctly identified.
+
+$$
+\text{Specificity}=\frac{TN}{TN+FP}.
+$$
+
+To illustrate this using the prostate cancer dataset, we consider our simple logistic regression model for predicting seminal vesicle invasion (SVI) based on log tumour volume.
+
+Using R, we obtain the confusion matrix.
+
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Confusion Matrix and Classification Performance</div>
+
+<textarea class="webr-editor" rows="20">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit logistic regression
+model <- glm(svi ~ lcavol, data = prostate,
+             family = binomial)
+
+# Predicted classifications
+predicted <- as.integer(predict(model, type = "response") >= 0.5)
+
+# Confusion matrix
+CM <- table(
+  Actual = factor(prostate$svi, levels = 0:1),
+  Predicted = factor(predicted, levels = 0:1)
+)
+
+print(CM)
+
+# Extract outcomes
+TN <- CM[1,1]
+FP <- CM[1,2]
+FN <- CM[2,1]
+TP <- CM[2,2]
+
+# Classification performance
+cat("Accuracy:", (TP + TN) / sum(CM), "\n")
+cat("Sensitivity:", TP / (TP + FN), "\n")
+cat("Specificity:", TN / (TN + FP), "\n")
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+
+Using the fitted model, we obtain an accuracy of $0.866$, a sensitivity of $0.619$, and a specificity of $0.9342$.
+
+These measures describe how well the fitted model classifies patients according to whether seminal vesicle invasion occurs, using log tumour volume as the explanatory variable. In medical applications, sensitivity and specificity are particularly important, since false negatives and false positives may have different clinical consequences.
+
+
+### Multiple Logistic Regression
+
+Similar to how multiple linear regression extends simple linear regression, multiple logistic regression extends simple logistic regression by allowing two or more explanatory variables to be included in the same model. This is particularly useful in oncology, where the probability of an event, such as tumour recurrence or treatment response, may depend on several patient and clinical characteristics.
+
+Suppose we have $n$ independent observations and $p$ explanatory variables. Let $Y_i$ be a binary response variable, where $Y_i=1$ indicates that the event of interest occurs and $Y_i=0$ otherwise.
+
+We assume that
+
+$$
+Y_i\mid\mathbf{x}_i\sim\operatorname{Bernoulli}(p_i),
+$$
+
+where $p_i=P(Y_i=1\mid\mathbf{x}_i)$ and $\mathbf{x}_i=(x_{i1},\ldots,x_{ip})^T$.
+
+The multiple logistic regression model is given by
+
+$$
+\boxed{
+\log\left(\frac{p_i}{1-p_i}\right)
+=\beta_0+\beta_1x_{i1}+\cdots+\beta_px_{ip}.
+}
+$$
+
+Equivalently, the probability of observing the event is
+
+$$
+\boxed{
+p_i=
+\frac{\exp\left(\beta_0+\sum_{j=1}^p\beta_jx_{ij}\right)}
+{1+\exp\left(\beta_0+\sum_{j=1}^p\beta_jx_{ij}\right)}.
+}
+$$
+
+The regression coefficients $\beta_0,\beta_1,\ldots,\beta_p$ are unknown and must be estimated from the observed data.
+
+The coefficient $\beta_j$ represents the change in the log-odds of the event associated with a one-unit increase in the $j$th explanatory variable, holding all other explanatory variables constant.
+
+If $e^{\beta_j}>1$, the odds of the event increase as $x_j$ increases. If $e^{\beta_j}<1$, the odds decrease. If $e^{\beta_j}=1$, the odds remain unchanged.
+
+As in simple logistic regression, the regression coefficients are estimated using the method of maximum likelihood.
+
+Let $y_1,\ldots,y_n$ denote the observed binary responses. Assuming conditional independence, the likelihood function is
+
+$$
+L(\boldsymbol{\beta})
+=\prod_{i=1}^n p_i^{y_i}(1-p_i)^{1-y_i},
+$$
+
+where $\boldsymbol{\beta}=(\beta_0,\beta_1,\ldots,\beta_p)^T$.
+
+Taking natural logarithms and substituting the logistic regression model gives
+
+$$
+\boxed{
+\ell(\boldsymbol{\beta})
+=
+\sum_{i=1}^n
+\left[
+y_i\left(\beta_0+\sum_{j=1}^p\beta_jx_{ij}\right)
+-
+\log\left(
+1+\exp\left(\beta_0+\sum_{j=1}^p\beta_jx_{ij}\right)
+\right)
+\right].
+}
+$$
+
+The maximum likelihood estimator $\hat{\boldsymbol{\beta}}$ is obtained by maximizing this log-likelihood function. Unlike least squares estimation in multiple linear regression, the maximum likelihood estimates generally do not have a closed-form solution and must be obtained using numerical methods.
+
+To determine whether an explanatory variable is significantly associated with the probability of the event, after accounting for the remaining explanatory variables, we consider $H_0:\beta_j=0$ versus $H_1:\beta_j\neq 0$.
+
+We again use the Wald test, with test statistic
+
+$$
+\boxed{
+Z=\frac{\hat{\beta}_j}{SE(\hat{\beta}_j)}.
+}
+$$
+
+Under $H_0$ and suitable large-sample conditions, the test statistic approximately follows a standard normal distribution.
+
+For a two-sided hypothesis test at significance level $\alpha$, the rejection region is
+
+$$
+R^*=\left\{
+Z:|Z|>z_{1-\alpha/2}
+\right\}.
+$$
+
+Similarly, an approximate $100(1-\alpha)\%$ confidence interval for $\beta_j$ is
+
+$$
+\boxed{
+\hat{\beta}_j\pm z_{1-\alpha/2}SE(\hat{\beta}_j).
+}
+$$
+
+Again, consider the prosate cancer data. Let $Y$ denote seminal vesicle invasion, with explanatory variables $x_1$ representing log tumour volume, $x_2$ representing log PSA level , and $x_3$ representing age.
+
+The multiple logistic regression model is
+
+$$
+\log\left(\frac{p_i}{1-p_i}\right)
+= \beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3},
+$$
+
+where $p_i=P(Y_i=1\mid x_{i1},x_{i2},x_{i3})$.
+
+For each coefficient, we test $H_0:\beta_j=0$ versus $H_1:\beta_j\neq 0$. At the $\alpha=0.05$ significance level, we reject $H_0$ if $|Z_j|>z_{0.975}\approx 1.96$.
+
+
+```{=html}
+<div class="webr-exercise">
+<div class="webr-exercise-header">Multiple Logistic Regression: Hypothesis Testing</div>
+
+<textarea class="webr-editor" rows="14">
+# Load the dataset
+prostate <- read.csv("prostate.csv")
+
+# Fit multiple logistic regression
+model <- glm(
+  svi ~ lcavol + lpsa + age,
+  data = prostate,
+  family = binomial
+)
+
+# Display model summary
+summary(model)
+
+# Critical value at alpha = 0.05
+qnorm(0.975)
+
+# 95% Wald confidence intervals
+confint.default(model)
+</textarea>
+
+<div class="webr-controls">
+<button class="webr-run-btn" disabled>Run</button>
+<button class="webr-reset-btn">Reset</button>
+</div>
+
+<div class="webr-output-area"></div>
+</div>
+```
+
+At the $\alpha=0.05$ significance level, both log tumour volume and log PSA level are statistically significant predictors of seminal vesicle invasion, with $|Z|=2.188$ and $|Z|=2.604$, respectively. However, age is not statistically significant, since $|Z|=0.814<1.96$. Therefore, we reject $H_0$ for the coefficients of log tumour volume and log PSA level, but fail to reject $H_0$ for age. These results suggest that log tumour volume and log PSA level are positively associated with the odds of seminal vesicle invasion after adjusting for the other variables in the model, whereas there is insufficient evidence of an association with age. This is further shown through the confidence intervals, as the confidence interval for age contains $0$. 
 

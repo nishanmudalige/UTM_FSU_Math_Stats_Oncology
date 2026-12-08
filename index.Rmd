@@ -7,6 +7,8 @@ output:
   bookdown::gitbook:
     css: style.css
     split_bib: no
+    includes:
+      in_header: webr-exercises.html
     config:
       toc:
         collapse: subsection
@@ -35,4 +37,4 @@ library(systemfonts)
 
 # Welcome
 
-This is our e-book on mathematical oncology
+(Work in progress)
