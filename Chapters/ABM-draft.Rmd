@@ -1,30 +1,39 @@
+---
+---
+---
+
+------------------------------------------------------------------------
+
+editor_options: markdown: wrap: 72 ---
+
 # Agent-Based Modeling
 
 ## Chapter Overview and Learning Objectives
 
 ### Learning Objectives
+
 - Understand the components of agent-based models in oncology, including agents, environment, and rules of interaction.
 - Understand the differences between continuous approaches (Ordinary/Partial Differential Equations) and discrete modeling methods.
 - Write an introductory agent-based model in R to simulate tumor/immune cell interactions
 
 ## Introduction: Why Agent-Based Modeling in Oncology?
+
 Agent-based modeling (ABM) is a bottom-up computer simulation technique that models the individual behavior of autonomous units. Agent-based models are particularly powerful in oncology because they account for the variability and heterogeneity of the cells in the body of someone with the disease; they allow scientists to simulate the behaviors of individual cells and observe how they drive tumor growth, therapeutic resistance, and immune evasion.
 
 ### Comparing Modeling Approaches: ODEs vs. ABMs
+
 Compared to traditional models, the computational expense of ABMs is very high since they process autonomous entities (agents) concurrently, and they can range from thousands to millions. Models including agents, however, are rarely purely discrete. In recent years, efforts in integrative science have facilitated iterative collaboration (West et al, 2024) not only to overcome computational limitations, but to accurately model a multi-scale disease. ABMs handle intercellular interactions, mutations, and highly variable events, while differential equations handle continuous variables like nutrients and the spread of chemotherapeutic drugs. In oncology, ABMs are also often integrated with differential equations and machine learning.
 
 ### When to Use ABMs in Cancer Biology
-Understanding when to choose an ABM over traditional continuous or aggregate modeling methods is essential for effective computational design. ABMs are best suited for systems with:
-- **High Heterogeneity**: The agents of the system are diverse, unique, and possess distinct states, rules, or behaviors (e.g., different cell types in a tissue, cells at varying stages of the cell cycle, tumor subclones competing for space).
-- **High Environmental Influence**: Physical space, location, distance, movement, and local neighborhood interactions (e.g., crowding, physical collisions, diffusion gradients, spatial segregation).
-- **Decentralized Control**: There is no central controller or master equation dictating the entire system. Macro-level behavior arises from independent, local interactions.
-- **Non-Linear Dynamics and Feedback Loops**: The system features complex feedback loops where individual actions change the environment, which in turn alters how individuals behave.
+
+Understanding when to choose an ABM over traditional continuous or aggregate modeling methods is essential for effective computational design. ABMs are best suited for systems with: - **High Heterogeneity**: The agents of the system are diverse, unique, and possess distinct states, rules, or behaviors (e.g., different cell types in a tissue, cells at varying stages of the cell cycle, tumor subclones competing for space). - **High Environmental Influence**: Physical space, location, distance, movement, and local neighborhood interactions (e.g., crowding, physical collisions, diffusion gradients, spatial segregation). - **Decentralized Control**: There is no central controller or master equation dictating the entire system. Macro-level behavior arises from independent, local interactions. - **Non-Linear Dynamics and Feedback Loops**: The system features complex feedback loops where individual actions change the environment, which in turn alters how individuals behave.
 
 ## The Four Pillar Ingredients of an Oncology ABM
 
 Ordinary differential equation (ODE) models treat populations as continuous averages. In reality, however, cancer is driven by three factors: individual differences between cells, competition for space, and direct interactions with their surroundings. To capture these biological dynamics in a computer simulation, Agent-Based Models (ABMs) rely on four core building blocks:
 
 ### Agents and State Variables
+
 Agents are independent computational entities representing individual biological actors (for example, tumor cells, cytotoxic T lymphocytes, macrophages, or stromal fibroblasts). Each agent maintains its own internal state variables, which may include:
 
 - **Spatial Coordinates:** Position $(x, y)$ on a discrete lattice or continuous coordinate space.
@@ -33,6 +42,7 @@ Agents are independent computational entities representing individual biological
 - **Lifecycle Status:** Active/proliferating, quiescent, senescent, or flagged for death (apoptotic/necrotic).
 
 ### Environment (The World)
+
 The environment represents the physical tissue domain and biochemical landscape in which agents live:
 
 - **Spatial Topology:** Typically presented as a 2D or 3D grid. The boundaries can be reflective (rigid walls) or periodic (wrapping around edges so cells exiting the right re-enter on the left).
@@ -40,6 +50,7 @@ The environment represents the physical tissue domain and biochemical landscape 
 - **Background resources:** Gradients of extracellular nutrients (glucose, oxygen), chemokines, or therapeutic drugs that diffuse, decay, and are consumed by agents.
 
 ### Interaction and Behavior Rules
+
 Rules define how each cell behaves and makes decisions at every step of the simulation. Some examples include:
 
 - **Movement:** Random walks, contact-inhibited crawling, or chemotaxis toward nutrient sources.
@@ -49,25 +60,25 @@ Rules define how each cell behaves and makes decisions at every step of the simu
 - **Cell Death (Apoptosis):** Cell death triggered by starvation (energy dropping below zero), immune destruction, or senescence.
 
 ### Iterative Scheduling Loop
+
 Time advances in discrete increments ($\Delta t$). At each time step:
 
-1. **Activation Order:** Living agents are activated. In asynchronous scheduling, the order is randomized at every step to prevent execution order artifacts.
-2. **Action Execution:** Each agent evaluates its local neighborhood, updates its energy, moves, interacts, and potentially reproduces or dies.
-3. **Environmental Update:** Diffusive fields diffuse/decay and renewable resources regenerate.
-4. **State Census:** Macroscopic summary statistics (e.g., total population counts, spatial clustering) are logged for analysis.
+1.  **Activation Order:** Living agents are activated. In asynchronous scheduling, the order is randomized at every step to prevent execution order artifacts.
+2.  **Action Execution:** Each agent evaluates its local neighborhood, updates its energy, moves, interacts, and potentially reproduces or dies.
+3.  **Environmental Update:** Diffusive fields diffuse/decay and renewable resources regenerate.
+4.  **State Census:** Macroscopic summary statistics (e.g., total population counts, spatial clustering) are logged for analysis.
 
 ## Hands-On Implementation Walkthrough: Tumour-Immune Dynamics in R & Plotly
 
-In Chapter 1, we introduced the classic **Lotka-Volterra** system to describe predator-prey interactions between cytotoxic immune effector cells ($E$, predators) and tumour cells ($T$, prey):
-$$\frac{dT}{dt} = a\, T - b\, T E, \qquad \frac{dE}{dt} = c\, T E - d\, E$$
+In Chapter 1, we introduced the classic **Lotka-Volterra** system to describe predator-prey interactions between cytotoxic immune effector cells ($E$, predators) and tumour cells ($T$, prey): $$\frac{dT}{dt} = a\, T - b\, T E, \qquad \frac{dE}{dt} = c\, T E - d\, E$$
 
 In continuous ordinary differential equations (ODEs), populations are assumed to be "well-mixed" and uniformly distributed across continuous space. However, real clinical tumors grow in complex, structured physical microenvironments where space and local biology govern survival:
 
-1. **Spatial Clustering & Nodule Formation:** Tumours do not disperse evenly; they originate as dense, localized nodules surrounded by healthy tissue and vascular beds.
-2. **Contact Inhibition (Volume Exclusion):** Cells require physical room to divide. Even if nutrients are abundant, cells tightly packed in the tumor core cannot proliferate until space opens up at the tumor margin.
-3. **Chemotaxis (Directed Search):** Immune cells do not wander blindly. Instead, they sense chemical gradients (chemokines) secreted by tumour cells, migrating preferentially toward cancer nests.
-4. **T-Cell Exhaustion:** Chronic antigenic stimulation causes cytotoxic T cells to become functionally exhausted, losing their ability to kill or proliferate.
-5. **Therapeutic Rescue (Immunotherapy):** Immune checkpoint inhibitors (such as anti-PD-1 / anti-PD-L1 antibodies) block inhibitory pathways, reinvigorating exhausted T cells and restoring immune control.
+1.  **Spatial Clustering & Nodule Formation:** Tumours do not disperse evenly; they originate as dense, localized nodules surrounded by healthy tissue and vascular beds.
+2.  **Contact Inhibition (Volume Exclusion):** Cells require physical room to divide. Even if nutrients are abundant, cells tightly packed in the tumor core cannot proliferate until space opens up at the tumor margin.
+3.  **Chemotaxis (Directed Search):** Immune cells do not wander blindly. Instead, they sense chemical gradients (chemokines) secreted by tumour cells, migrating preferentially toward cancer nests.
+4.  **T-Cell Exhaustion:** Chronic antigenic stimulation causes cytotoxic T cells to become functionally exhausted, losing their ability to kill or proliferate.
+5.  **Therapeutic Rescue (Immunotherapy):** Immune checkpoint inhibitors (such as anti-PD-1 / anti-PD-L1 antibodies) block inhibitory pathways, reinvigorating exhausted T cells and restoring immune control.
 
 Here, we translate these Lotka-Volterra tumour-immune dynamics into an **Agent-Based Model (ABM)**.
 
@@ -83,12 +94,12 @@ Here, we translate these Lotka-Volterra tumour-immune dynamics into an **Agent-B
 
 Our simulated tumor environment contains three interacting components:
 
-1. **Tumour Cells ($T$, Prey):** The cells start as a tight cluster in the middle of the tissue. They take up nutrients supplied by nearby blood vessels to fuel their basic survival, move into open surrounding areas, and multiply until they run out of room (*contact-inhibited growth*). If they run out of nutrients and energy (energy drops below zero), they starve and die from *necrosis*.
-2. **Cytotoxic T Lymphocytes ($E$, Predators):** These cells patrol the tissue domain. They detect tumor cells via *chemotaxis* and attack on contact with probability $p_{\text{kill}}$. Killing a target provides them with energy (target lysis) and triggers them to divide. After sustained killing, T cells reach an *exhaustion limit*, losing both their ability to kill (cytotoxicity) and their ability to divide (proliferative potential).
-3. **Vascular Nutrient Field (Resource):** A 2D grid representing oxygen and glucose delivery from the capillary microvasculature. Once a tumor cell feeds at a site, the nutrients are depleted and a countdown starts until nearby blood vessels replenish it.
+1.  **Tumour Cells (**$T$, Prey): The cells start as a tight cluster in the middle of the tissue. They take up nutrients supplied by nearby blood vessels to fuel their basic survival, move into open surrounding areas, and multiply until they run out of room (*contact-inhibited growth*). If they run out of nutrients and energy (energy drops below zero), they starve and die from *necrosis*.
+2.  **Cytotoxic T Lymphocytes (**$E$, Predators): These cells patrol the tissue domain. They detect tumor cells via *chemotaxis* and attack on contact with probability $p_{\text{kill}}$. Killing a target provides them with energy (target lysis) and triggers them to divide. After sustained killing, T cells reach an *exhaustion limit*, losing both their ability to kill (cytotoxicity) and their ability to divide (proliferative potential).
+3.  **Vascular Nutrient Field (Resource):** A 2D grid representing oxygen and glucose delivery from the capillary microvasculature. Once a tumor cell feeds at a site, the nutrients are depleted and a countdown starts until nearby blood vessels replenish it.
 
 | Parameter | Variable | Default Value | Biological Meaning |
-| :--- | :--- | :--- | :--- |
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | **Tissue Dimensions** | `dims` | $40 \times 40$ | Lattice size ($1,600$ discrete tissue patches) |
 | **Initial Tumour Burden** | `n_tumour` | $60$ | Starting size of the central tumor nodule |
 | **Initial Immune Infiltration** | `n_tcell` | $10$ | Starting density of patrolling cytotoxic T cells |
@@ -107,18 +118,20 @@ Our simulated tumor environment contains three interacting components:
 | **Kill Probability Boost** | `therapy_kill_boost` | $1.6\times$ | Factor multiplying kill probability when therapy is active |
 | **Exhaustion Multiplier** | `therapy_exh_mult` | $4\times$ | Factor expanding the exhaustion limit when therapy is active |
 
----
+------------------------------------------------------------------------
 
 ### Data Structures: Demystified for Beginners
 
 If you are new to programming or agent-based modeling in R, two design patterns in our code will make your life much easier:
 
 #### 1. Why We Use an R `environment` (`new.env()`)
+
 In standard R, when you pass a data frame or list into a function, R creates a duplicate copy in memory whenever you modify it (this is called "copy-on-modify"). In an agent-based model where thousands of cells move, eat, and divide across hundreds of time steps, copying the entire world at every tick would make the simulation extremely slow!
 
 An R **`environment`** (`m <- new.env()`) acts like a shared notebook or container box. When functions read and update values inside `m`, they modify the original data directly in place, ensuring our simulation runs at top speed.
 
 #### 2. Why We Use "Parallel Vectors"
+
 Instead of creating hundreds of separate complex objects for every individual cell, we store agent attributes in synchronized, simple 1D vectors:
 
 - `m$x[i]` and `m$y[i]`: the $(x, y)$ coordinate of cell `i`.
@@ -127,32 +140,36 @@ Instead of creating hundreds of separate complex objects for every individual ce
 - `m$kills[i]`: how many tumour cells T cell `i` has eliminated.
 - `m$alive[i]`: `TRUE` if the cell is currently living, `FALSE` if dead.
 
-For example, cell number $7$ is described simply by looking at index $7$ across all vectors: its position is `(m$x[7], m$y[7])` and its energy is `m$energy[7]`. 
+For example, cell number $7$ is described simply by looking at index $7$ across all vectors: its position is `(m$x[7], m$y[7])` and its energy is `m$energy[7]`.
 
 #### 3. Spatial Matrix for Volume Exclusion
-To enforce **contact inhibition** (at most one tumour cell per site), we maintain a 2D integer matrix `m$tum`. If coordinate $(x, y)$ is empty, `m$tum[x, y] == 0`. If occupied, it holds the ID number of that tumour cell. 
+
+To enforce **contact inhibition** (at most one tumour cell per site), we maintain a 2D integer matrix `m$tum`. If coordinate $(x, y)$ is empty, `m$tum[x, y] == 0`. If occupied, it holds the ID number of that tumour cell.
 
 #### 4. The Moore 8-Neighborhood & Periodic Boundary Wrapping
+
 Cells can move or divide into any of their $8$ surrounding neighbors (North, South, East, West, and the 4 diagonals):
 
-```
+```         
 (-1, -1)   ( 0, -1)   ( 1, -1)
 (-1,  0)   [ Cell ]   ( 1,  0)
 (-1,  1)   ( 0,  1)   ( 1,  1)
 ```
 
 To prevent cells from "falling off" the edge of the tissue grid, we use **periodic (toroidal) boundary conditions**: a cell that walks off the right edge wraps around to the left edge, and a cell walking off the top wraps to the bottom. In R's 1-based indexing, this wrap-around is computed cleanly with the modulo operator:
-```r
+
+``` r
 wrapped_x <- ((current_x - 1 + dx) %% grid_width) + 1
 ```
 
----
+------------------------------------------------------------------------
 
 ### Code Walkthrough
 
 Let us now build the complete agent-based model step-by-step.
 
 #### Step 1: Libraries and Biological Constants
+
 We load `plotly` and define our integer identifiers and neighborhood step offsets.
 
 ```{r setup-abm, message=FALSE, warning=FALSE}
@@ -190,6 +207,7 @@ default_params <- list(
 ```
 
 #### Step 2: Initializing the Model Environment
+
 The `initialize_model()` function builds the tissue lattice, seeds the central tumor nodule, places patrolling T cells, and sets up the vascular nutrient grid.
 
 ```{r initialize-model}
@@ -260,6 +278,7 @@ initialize_model <- function(p = default_params) {
 ```
 
 #### Step 3: Helper Functions (Adding, Removing, and Finding Neighbors)
+
 These concise helper functions manage agent lifecycle changes, boundary math, and therapy state.
 
 ```{r agent-helpers}
@@ -307,15 +326,16 @@ neighbours <- function(m, i) {
 ```
 
 #### Step 4: Tumour Cell Behavior Rules
+
 At each time step, every living tumour cell follows four biological rules:
 
-1. **Motility:** With probability `tumour_motility`, it migrates into an unoccupied adjacent patch.
+1.  **Motility:** With probability `tumour_motility`, it migrates into an unoccupied adjacent patch.
 
-2. **Basal Metabolism:** It consumes $1$ unit of energy. If its energy drops below zero, it undergoes necrotic cell death from starvation.
+2.  **Basal Metabolism:** It consumes $1$ unit of energy. If its energy drops below zero, it undergoes necrotic cell death from starvation.
 
-3. **Nutrient Uptake:** If glucose/oxygen is present at its patch, it takes up the nutrient and gains energy (`de_tumour`).
+3.  **Nutrient Uptake:** If glucose/oxygen is present at its patch, it takes up the nutrient and gains energy (`de_tumour`).
 
-4. **Contact-Inhibited Proliferation:** With probability `tumour_div`, it divides into an empty adjacent patch, splitting its energy with the daughter cell. If all $8$ neighboring sites are occupied by other cancer cells, division is physically blocked (*contact inhibition*).
+4.  **Contact-Inhibited Proliferation:** With probability `tumour_div`, it divides into an empty adjacent patch, splitting its energy with the daughter cell. If all $8$ neighboring sites are occupied by other cancer cells, division is physically blocked (*contact inhibition*).
 
 ```{r tumour-rules}
 tumour_step <- function(m, i) {
@@ -362,17 +382,18 @@ tumour_step <- function(m, i) {
 ```
 
 #### Step 5: Cytotoxic T Cell Behavior Rules
+
 Each living T cell acts as a patrolling predator:
 
-1. **Chemotaxis & Movement:** The T cell evaluates its $8$ neighboring patches. If any neighbor holds a tumour cell, it steps toward it with probability `chemotaxis` (chemokine gradient guidance); otherwise, it performs a random walk step.
+1.  **Chemotaxis & Movement:** The T cell evaluates its $8$ neighboring patches. If any neighbor holds a tumour cell, it steps toward it with probability `chemotaxis` (chemokine gradient guidance); otherwise, it performs a random walk step.
 
-2. **Metabolism & Finite Lifespan:** The T cell loses $1$ energy unit per step. If energy drops below zero, it dies of senescence.
+2.  **Metabolism & Finite Lifespan:** The T cell loses $1$ energy unit per step. If energy drops below zero, it dies of senescence.
 
-3. **Exhaustion Check:** If the T cell's cumulative kill count reaches `exhaustion_limit`, it becomes **exhausted**: it remains physically present in the tissue but can no longer attack or proliferate.
+3.  **Exhaustion Check:** If the T cell's cumulative kill count reaches `exhaustion_limit`, it becomes **exhausted**: it remains physically present in the tissue but can no longer attack or proliferate.
 
-4. **Contact Cytotoxicity:** If active (non-exhausted) and sharing a patch with a tumour cell, it attacks with probability `kill_prob`, destroying the tumour cell (cell lysis), gaining energy (`de_tcell`), and logging a kill.
+4.  **Contact Cytotoxicity:** If active (non-exhausted) and sharing a patch with a tumour cell, it attacks with probability `kill_prob`, destroying the tumour cell (cell lysis), gaining energy (`de_tcell`), and logging a kill.
 
-5. **Clonal Expansion:** Following a kill, with probability `tcell_prolif`, the T cell divides into two active daughter T cells.
+5.  **Clonal Expansion:** Following a kill, with probability `tcell_prolif`, the T cell divides into two active daughter T cells.
 
 ```{r tcell-rules}
 tcell_step <- function(m, i) {
@@ -419,6 +440,7 @@ tcell_step <- function(m, i) {
 ```
 
 #### Step 6: Environmental Regeneration and Systemic Recruitment
+
 Between cellular actions, vascular nutrients replenish and new immune cells enter the tissue from systemic circulation in proportion to tumour antigen load:
 
 ```{r environmental-rules}
@@ -473,6 +495,7 @@ record <- function(m) {
 ```
 
 #### Step 7: The Master Scheduling Loop
+
 At each discrete simulation step ($\Delta t$), living agents are activated. Notice that we **randomly shuffle the execution order** (`sample.int(...)`) so that no individual cell receives an unfair "first-move" advantage at every turn:
 
 ```{r model-step-loop}
@@ -503,11 +526,12 @@ model_step <- function(m) {
 }
 ```
 
----
+------------------------------------------------------------------------
 
 ### Interactive Visualizations with Plotly
 
 #### 1. Interactive 2D Spatial Lattice (`plot_grid`)
+
 The spatial microenvironment is visualized by layering an interactive heatmap of vascular nutrient availability beneath scatter markers for tumour cells (purple), active T cells (blue), and exhausted T cells (grey).
 
 ```{r plot-grid-fn}
@@ -589,6 +613,7 @@ plot_grid <- function(m) {
 ```
 
 #### 2. Macroscopic Population Dynamics (`plot_timeseries`)
+
 Tracks the temporal trajectories of tumour cells, active T cells, exhausted T cells, and nutrient availability over simulation steps. Hovering over any point displays a unified summary tooltip.
 
 ```{r plot-timeseries-fn}
@@ -631,6 +656,7 @@ plot_timeseries <- function(m) {
 ```
 
 #### 3. Time-Lapse Animation Player (`plot_animated_simulation`)
+
 Click **Play** or scrub the **Time Slider** to watch tumor growth, immune infiltration, and cell destruction step-by-step.
 
 ```{r plot-animated-fn}
@@ -709,17 +735,18 @@ plot_animated_simulation <- function(m, n_steps = 30) {
 }
 ```
 
----
+------------------------------------------------------------------------
 
 ### Exploring Biological Regimes: The Three "E"s of Cancer Immunoediting
 
 In modern oncology, the interaction between tumours and the immune system is categorized by the **Three "E"s of Cancer Immunoediting**:
 
-1. **Elimination:** The nascent tumor is successfully recognized and eradicated by cytotoxic immune responses.
-2. **Equilibrium:** Tumour cells and immune cells reach a dynamic standoff, keeping the tumor burden stable over extended time scales (the spatial analog of stable Lotka-Volterra coexistence).
-3. **Escape:** Persistent stimulation triggers immune exhaustion and suppresses cytotoxicity, enabling the tumor to break through immune control.
+1.  **Elimination:** The nascent tumor is successfully recognized and eradicated by cytotoxic immune responses.
+2.  **Equilibrium:** Tumour cells and immune cells reach a dynamic standoff, keeping the tumor burden stable over extended time scales (the spatial analog of stable Lotka-Volterra coexistence).
+3.  **Escape:** Persistent stimulation triggers immune exhaustion and suppresses cytotoxicity, enabling the tumor to break through immune control.
 
 #### Scenario 1: Stable Immune Equilibrium
+
 Under our default parameters, the tumor nodule expands until systemic recruitment and chemotaxis mobilize cytotoxic T cells to the tumor boundary, producing a stable standoff:
 
 ```{r run-equilibrium-simulation, message=FALSE, warning=FALSE}
@@ -746,8 +773,8 @@ plot_timeseries(sim_equilibrium)
 ```
 
 #### Scenario 2: Immune Escape and Checkpoint Inhibitor Rescue
-What happens if T-cell exhaustion occurs very rapidly (`exhaustion_limit = 2`)?
-The tumor quickly exhausts its attackers and breaks free (*immune escape*). However, administering **checkpoint inhibitor therapy (anti-PD-1)** at step $120$ quadruples the exhaustion limit and boosts killing efficiency, rejuvenating exhausted cells and controlling the escaping tumor.
+
+What happens if T-cell exhaustion occurs very rapidly (`exhaustion_limit = 2`)? The tumor quickly exhausts its attackers and breaks free (*immune escape*). However, administering **checkpoint inhibitor therapy (anti-PD-1)** at step $120$ quadruples the exhaustion limit and boosts killing efficiency, rejuvenating exhausted cells and controlling the escaping tumor.
 
 ```{r run-escape-therapy-simulation, message=FALSE, warning=FALSE}
 # Configure scenario: low exhaustion limit, with therapy starting at step 120
@@ -771,18 +798,27 @@ plot_timeseries(sim_therapy)
 
 Notice how the purple tumour curve initially skyrockets between steps $40$ and $120$ as active T cells plummet into exhaustion (the dashed grey curve). The moment checkpoint inhibitor therapy is administered at step $120$ (indicated by the vertical green marker), exhausted T cells are rapidly reinvigorated, driving tumour eradication!
 
----
+------------------------------------------------------------------------
 
 ## Standardized Model Documentation: The ODD Protocol
 
-### Motivation: Reproducibility in Computational Modeling
-*(To be developed by Maria)*
+Standardized Model Documentation: The ODD Protocol The Overview, Design concepts, and Details protocol was first proposed in 2006 by Volker Grimm and collaborators to standardize descriptions of individual-based and agent-based models. The ODD protocol was made to allow scientists to replicate experiments by mandating clear execution sequences, specific scales, units, and initial conditions, and allowing reproducibility on different software ecosystems; to name a few. The protocol has evolved over the years, with the newest update describing the following 7 elements grouped into three blocks:
 
-### The Seven Elements of ODD Applied to Cancer Models
-*(To be developed by Maria)*
+```{=latex}
+\begin{table}[ht]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Variable & Mean & Standard Deviation \\
+\hline
+$\alpha$ & 2.5 & 0.34 \\
+\hline
+\end{tabular}
+\caption{Summary statistics for model parameters.}
+\label{tab:summary}
+\end{table}
+```
 
 ## References
-[Agent-based approaches for biological modeling in oncology: A literature review](10.1016/j.artmed.2024.102884)
-[Agent-based methods facilitate integrative science in cancer](https://doi.org/10.1016/j.tcb.2022.10.006)
-[Machine learning meets agent-based modeling](https://ccl.northwestern.edu/papers/agent2006rand.pdf)
-[Synergistic Integration between Machine Learning and Agent-Based Modeling: A Multidisciplinary Review](https://doi.org/10.1109/tnnls.2021.3106777)
+
+[Agent-based approaches for biological modeling in oncology: A literature review](10.1016/j.artmed.2024.102884) [Agent-based methods facilitate integrative science in cancer](https://doi.org/10.1016/j.tcb.2022.10.006) [Machine learning meets agent-based modeling](https://ccl.northwestern.edu/papers/agent2006rand.pdf) [Synergistic Integration between Machine Learning and Agent-Based Modeling: A Multidisciplinary Review](https://doi.org/10.1109/tnnls.2021.3106777)
