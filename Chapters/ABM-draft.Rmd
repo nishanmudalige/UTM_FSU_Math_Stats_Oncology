@@ -99,7 +99,7 @@ Our simulated tumor environment contains three interacting components:
 3.  **Vascular Nutrient Field (Resource):** A 2D grid representing oxygen and glucose delivery from the capillary microvasculature. Once a tumor cell feeds at a site, the nutrients are depleted and a countdown starts until nearby blood vessels replenish it.
 
 | Parameter | Variable | Default Value | Biological Meaning |
-|:-----------------|:-----------------|:-----------------|:-----------------|
+|:---|:---|:---|:---|
 | **Tissue Dimensions** | `dims` | $40 \times 40$ | Lattice size ($1,600$ discrete tissue patches) |
 | **Initial Tumour Burden** | `n_tumour` | $60$ | Starting size of the central tumor nodule |
 | **Initial Immune Infiltration** | `n_tcell` | $10$ | Starting density of patrolling cytotoxic T cells |
@@ -804,20 +804,45 @@ Notice how the purple tumour curve initially skyrockets between steps $40$ and $
 
 Standardized Model Documentation: The ODD Protocol The Overview, Design concepts, and Details protocol was first proposed in 2006 by Volker Grimm and collaborators to standardize descriptions of individual-based and agent-based models. The ODD protocol was made to allow scientists to replicate experiments by mandating clear execution sequences, specific scales, units, and initial conditions, and allowing reproducibility on different software ecosystems; to name a few. The protocol has evolved over the years, with the newest update describing the following 7 elements grouped into three blocks:
 
-```{=latex}
-\begin{table}[ht]
-\centering
-\begin{tabular}{|c|c|c|}
-\hline
-Variable & Mean & Standard Deviation \\
-\hline
-$\alpha$ & 2.5 & 0.34 \\
-\hline
-\end{tabular}
-\caption{Summary statistics for model parameters.}
-\label{tab:summary}
-\end{table}
-```
++-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Blocks          | Elements                                                                                                                                                                                                                                |
++=================+=========================================================================================================================================================================================================================================+
+| Overview        | - Purpose and patterns: Clear formulation of the model’s purpose and benchmark(s) used to evaluate the model (e.g., predicting tumor relapse after chemotherapy and Gompertzian growth).                                                |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Entities, state variables and scales: Full set of entities in the model, state variables (low-level entities), and scales addressed in the model (e.g., tumor cells with spatial coordinates x, y, and a 2 mm by 2 mm tissue domain). |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Process overview and scheduling: Concise outline of what happens during each time step, processes executed by specific entities and order (e.g., at each 30 minute time step, processes execute in the following order…).             |
++-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Design Concepts | Several specific sub-concepts are optional and may or may not apply to an ABM depending on its complexity. However, the complete list consists of:                                                                                      |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Basic principles: Principles and hypotheses driving the model (e.g., based on somatic evolution).                                                                                                                                     |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Emergence: System-level behaviors that arise naturally (e.g., resistant cells take over the tumor boundary).                                                                                                                          |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Adaptation: How agents' behavior changes (e.g., cells adapt to local resource scarcity by entering a quiescent state).                                                                                                                |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Objectives: What criteria adaptive agents try to meet or exceed.                                                                                                                                                                      |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Learning: How agents change their decisions over time.                                                                                                                                                                                |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Prediction: How agents forecast future conditions when making decisions.                                                                                                                                                              |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Sensing: The information that agents can perceive (e.g., cells sense local molecular oxygen at their exact location).                                                                                                                 |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Interaction: How agents affect each other, directly or indirectly (e.g., competition for space).                                                                                                                                      |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Stochasticity: Applications and justification of randomness (e.g., used in mutation probability - 0.0010).                                                                                                                            |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Collectives: Groups or networks that act as entities.                                                                                                                                                                                 |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Observation: Data recorded from the simulation to be analyzed (e.g., cell count recorded every 4 hours).                                                                                                                              |
++-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Details         | - Initialization: The starting state of the system (e.g., world setup, initial tumor, and a preliminary run).                                                                                                                           |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Input: External datasets fed into the model during runtime (e.g., drug dose schedule).                                                                                                                                                |
+|                 |                                                                                                                                                                                                                                         |
+|                 | - Submodels: Equations, logical rules, algorithms, and parameters for process overview and scheduling from the design concepts section (e.g., diffusion-reaction PDEs).                                                                 |
++-----------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 ## References
 
