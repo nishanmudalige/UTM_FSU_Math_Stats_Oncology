@@ -1,6 +1,6 @@
 ---
 title: "An Introduction to Mathematical Oncology"
-author: "Rose Abed Musa, Heba Syed, Bryce Morsky, Nishan Mudalige"
+author: "Rose Abed Musa, Heba Syed, John Miller, Nazanin Mokari, Addison Mayer, Maria Fernandez, Bryce Morsky, Nishan Mudalige"
 date: ""
 site: bookdown::bookdown_site
 output:
@@ -35,6 +35,9 @@ library(patchwork)
 library(systemfonts)
 ```
 
-# Welcome
+<br>
+
+# Welcome{.unlisted .unnumbered}
 
 (Work in progress)
+

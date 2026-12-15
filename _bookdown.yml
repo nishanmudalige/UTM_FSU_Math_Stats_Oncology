@@ -4,6 +4,7 @@ language:
 output_dir: "docs"
 rmd_files:
   - "index.Rmd"
+  - "Chapters/acknowledgements.Rmd"
   - "Chapters/01-introduction.Rmd"
   - "Chapters/Kuznetsov.Rmd"
   - "Chapters/ABM-draft.Rmd"
