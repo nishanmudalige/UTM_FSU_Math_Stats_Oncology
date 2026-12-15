@@ -1,6 +1,12 @@
 # UTM_FSU_Math_Stats_Oncology
 Repository for UTM and FSU to work on building resources to teach mathematical and statistical oncology
 
+## Aims for Week 10 (Nov 26)
+- [X] Addison, Naz:  Work on Optimal Control strategies
+- [X] John, Heba, Maria: Work on Agent-based modelling
+- [X] Rose: Continue working on statistics component
+- [X] Heba: Clean up appearance with 'CSS'
+
 ## Aims for Week 9 (Nov 19)
 - [ ] Everyone: Work together to clean up the repository and content
 - [ ] Everyone: Introduce pictures, graphics etc.
