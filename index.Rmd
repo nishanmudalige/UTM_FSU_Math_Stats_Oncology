@@ -24,9 +24,9 @@ output:
         size: 2
 documentclass: book
 github-repo: nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology
-bibliography: [book.bib]
+bibliography: [references.bib]
 biblio-style: apalike
-link-citations: yes
+link-citations: true
 ---
 
 ```{r setup, include=FALSE}
