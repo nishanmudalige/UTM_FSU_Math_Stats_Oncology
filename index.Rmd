@@ -1,6 +1,6 @@
 ---
 title: "An Introduction to Mathematical Oncology"
-author: "Rose Abed Musa, Heba Syed, John Miller, Nazanin Mokari, Addison Mayer, Maria Fernandez, Bryce Morsky, Nishan Mudalige"
+author: "Rose Abed Musa, Heba Syed, Bryce Morsky, Nishan Mudalige"
 date: ""
 site: bookdown::bookdown_site
 output:
@@ -15,7 +15,7 @@ output:
         before: |
           <li class="toc-brand"><a href="./">An Introduction to Mathematical Oncology</a></li>
         after: |
-          <li class="toc-footer"><a href="https://github.com/nishanmudalige/UTM_FSU_Math_Stats_Oncology" target="blank">UTM &amp; FSU Oncology Repository</a></li>
+          <li class="toc-footer"><a href="https://github.com/nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" target="blank">UTM &amp; FSU Oncology Repository</a></li>
       sharing: no
       info: no
       fontsettings:
@@ -24,9 +24,9 @@ output:
         size: 2
 documentclass: book
 github-repo: nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology
-bibliography: [references.bib]
+bibliography: [book.bib]
 biblio-style: apalike
-link-citations: true
+link-citations: yes
 ---
 
 ```{r setup, include=FALSE}
@@ -35,9 +35,6 @@ library(patchwork)
 library(systemfonts)
 ```
 
-<br>
-
-# Welcome{.unlisted .unnumbered}
+# Welcome
 
 (Work in progress)
-

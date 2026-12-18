@@ -1,31 +1,6 @@
 # UTM_FSU_Math_Stats_Oncology
 Repository for UTM and FSU to work on building resources to teach mathematical and statistical oncology
 
-## Aims for Week 11-12 (Dec 3, Dec 10)
-
-### Testing 
-**Spend remaining time on quality control and testing** <br>
-**Please use the testing report template that was emailed and store completed document on the shared OneDrive Folder** 
-- [ ] Maria and Addison: Check Introduction chapter
-- [ ] Maria and Addison: Check chapter on Kuznetzov model 
-- [ ] Naz: Check chapter on Game theory
-- [ ] Rose: Check chapter on ABM
-- [ ] John: Check chapter on Optimal control
-- [ ] Heba: Check chapter on Statistics
-
-### Other
-- [X] Nishan: Get references and bibliography to work
-
-### Lower priority
-- [ ] Anyone: Create hex sticker for the book
-
-
-## Aims for Week 10 (Nov 26)
-- [X] Addison, Naz:  Work on Optimal Control strategies
-- [X] John, Heba, Maria: Work on Agent-based modelling, game theory
-- [X] Rose: Continue working on statistics component
-- [X] Heba: Clean up appearance with 'CSS'
-
 ## Aims for Week 9 (Nov 19)
 - [ ] Everyone: Work together to clean up the repository and content
 - [ ] Everyone: Introduce pictures, graphics etc.

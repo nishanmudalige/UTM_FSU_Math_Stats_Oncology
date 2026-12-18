@@ -1,3 +1,0 @@
-# Acknowledgements{.unnumbered}
-
-The authors would like to thank Emery Jin for volunteering her time with identifying and gathering resources that supported the development of this e-book.
