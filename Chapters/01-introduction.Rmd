@@ -242,9 +242,9 @@ Thirdly, we are not modelling many factors that are involved in these tumour-eff
 
 Overall, this model simply demonstrates how a system of ordinary differential equations could be used to study tumour cell and effector cell interactions despite its limitations. We will gradually introduce more sophisticated models throughout the text, leading to more realistic models and useful interpretations.
 
-## Introductory Model
+## Volume Loss Model
 
-_need to cite the McElwain paper somewhere: Apoptosis as a Volume Loss Mechanism in Mathematical Models of Solid Tumor Growth_
+This model was taken from the 1979 paper by D. L. S. McElwain and L. E. Morris titled "Apoptosis as a volume loss mechanism in mathematical models of solid tumor growth." The full paper can be found [here](https://doi.org/10.1016/0025-5564(78)90033-0).
 
 The simplest mathematical model to discuss the growing of a tumor would be one that only describes the growth and death of cells. Cancer cells grow and divide at a rapid pace, leading to the development of tumors.
 
