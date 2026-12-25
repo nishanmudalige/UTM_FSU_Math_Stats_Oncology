@@ -410,6 +410,14 @@ with $\tr(J(\mathcal{E}_1))<0$ and
 \end{equation}
 As in the wild-type model, $\mathcal{E}_1$ is stable whenever $\det(J(\mathcal{E}_1))>0$, which holds in particular if $p_Tg/(T^*+g)^2 > m_T$; otherwise, bistability between a low- and high-tumor-burden resistant equilibrium arises via the usual saddle-node bifurcation structure, consistent with the three-root sign-test result above.
 
+<<<<<<< HEAD
+
+## Summary
+
+Starting from the two-population Kuznetsov tumor--immune model, we showed that its coexistence-equilibrium structure is governed by a cubic polynomial whose coefficient signs -- not its explicit roots -- determine whether the system is monostable or bistable. The same sign-test machinery, applied unchanged after remapping three parameters to account for a resistant phenotype, shows that an immune-resistant tumor subpopulation inherits the same qualitative bistability whenever effector activation continues to dominate tumor-induced exhaustion at the resistant phenotype's parameter values. This worked example illustrates a general strategy for analyzing tumor--immune models in this course: reduce the equilibrium condition to a low-degree polynomial, and use a sign test on its coefficients, rather than brute-force root-finding, to characterize the number and type of biologically admissible steady states.
+
+=======
+>>>>>>> 052264a78ea9a24ff24b81e78d1504857311f370
 ## Bifurcation Analysis
 
 So far, we have studied the equilibria and stability of the Kuznetsov tumour-immune model for fixed parameter values. However, the qualitative behaviour of the system may change when one or more model parameters are varied. Parameters such as tumour growth rates, immune response strength, and immune evasion may differ between individuals or change over time. Hence, it is important to consider how the model may change when we vary the parameters.
@@ -421,10 +429,13 @@ For the Kuznetsov model, parameters such as the maximum tumour growth rate $a$, 
 Bifurcation diagrams provide information that cannot be obtained from a single phase plane plot. A phase plane describes the behaviour of the system for one fixed set of parameters, whereas a bifurcation diagram describes how the long-term behaviour of the system changes across a range of parameter values.
 
 
+<<<<<<< HEAD
+=======
 ## Summary
 
 Starting from the two-population Kuznetsov tumor--immune model, we showed that its coexistence-equilibrium structure is governed by a cubic polynomial whose coefficient signs -- not its explicit roots -- determine whether the system is monostable or bistable. The same sign-test machinery, applied unchanged after remapping three parameters to account for a resistant phenotype, shows that an immune-resistant tumor subpopulation inherits the same qualitative bistability whenever effector activation continues to dominate tumor-induced exhaustion at the resistant phenotype's parameter values. This worked example illustrates a general strategy for analyzing tumor--immune models in this course: reduce the equilibrium condition to a low-degree polynomial, and use a sign test on its coefficients, rather than brute-force root-finding, to characterize the number and type of biologically admissible steady states.
 
+>>>>>>> 052264a78ea9a24ff24b81e78d1504857311f370
 
 % \bibliography{ref}
 % \bibliographystyle{abbrv}

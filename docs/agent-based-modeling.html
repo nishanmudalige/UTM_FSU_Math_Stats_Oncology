@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 4 Agent-Based Modeling | An Introduction to Mathematical Oncology</title>
+  <meta name="description" content="Chapter 4 Agent-Based Modeling | An Introduction to Mathematical Oncology" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 4 Agent-Based Modeling | An Introduction to Mathematical Oncology" />
+  <meta property="og:type" content="book" />
+  
+  
+  <meta name="github-repo" content="nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 4 Agent-Based Modeling | An Introduction to Mathematical Oncology" />
+  
+  
+  
+
+<meta name="author" content="Rose Abed Musa, Heba Syed, Bryce Morsky, Nishan Mudalige" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="the-kuznetsov-tumourimmune-model.html"/>
+<link rel="next" href="optimal-control.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<!-- webR Interactive R Exercise Cells -->
+<!-- Loaded via _output.yml in_header for bookdown::gitbook -->
+
+<style>
+/* ── Loading indicator ── */
+#webr-loading-indicator {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid #dee2e6;
+  background-color: #f8f8f8;
+  border-top-left-radius: 5px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #212529;
+  font-family: sans-serif;
+}
+#webr-loading-indicator.webr-ready { display: none; }
+#webr-loading-indicator.webr-error {
+  background-color: #f8d7da;
+  border-color: #f1aeb5;
+  color: #58151c;
+}
+
+/* ── Exercise card ── */
+.webr-exercise {
+  margin: 0.5rem 0;
+  border: 1px solid rgba(0,0,0,0.175);
+  border-radius: 0.375rem;
+  overflow: hidden;
+  font-family: sans-serif;
+  font-size: 0.85em;
+  background: #fff;
+}
+
+/* ── Card header ── */
+.webr-exercise-header {
+  padding: 0.25rem 0.6rem;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid rgba(0,0,0,0.175);
+  font-weight: 600;
+  color: #212529;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.webr-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* ── Run button ── */
+.webr-run-btn {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8em;
+  color: #fff;
+  background-color: #0d6efd;
+  border: 1px solid #0d6efd;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-family: sans-serif;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.webr-run-btn:hover:not(:disabled) { background-color: #0b5ed7; }
+.webr-run-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+/* ── Reset button ── */
+.webr-reset-btn {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.8em;
+  color: #6c757d;
+  background-color: transparent;
+  border: 1px solid #6c757d;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-family: sans-serif;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.webr-reset-btn:hover { background-color: #6c757d; color: #fff; }
+
+/* ── Textarea code editor ── */
+.webr-editor {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0.4rem 0.6rem;
+  background: #fff;
+  color: #212529;
+  border: none;
+  border-bottom: 1px solid #dee2e6;
+  resize: vertical;
+  outline: none;
+  overflow: auto;
+}
+.webr-editor:focus {
+  background: #fafcff;
+}
+
+/* ── Hide original controls (moved to header by JS) ── */
+.webr-controls { display: none; }
+
+/* ── Output area ── */
+.webr-output-area {
+  padding: 0.3rem 0.6rem;
+  background: #fff;
+  color: #212529;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid #dee2e6;
+  display: none;
+}
+.webr-output-area.webr-has-output { display: block; }
+.webr-output-area.webr-error-output { color: #ad0000; background: #fff8f8; }
+
+/* ── Plot area ── */
+.webr-canvas-area {
+  padding: 0.5rem;
+  background: #fff;
+  text-align: center;
+  display: none;
+  border-top: 1px solid #dee2e6;
+}
+.webr-canvas-area.webr-has-plot { display: block; }
+.webr-canvas-area canvas {
+  max-width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+}
+</style>
+
+<div id="webr-loading-indicator">
+  <span id="webr-loading-text">⏳ Loading R engine…</span>
+</div>
+
+<script type="module">
+import { WebR } from 'https://webr.r-wasm.org/latest/webr.mjs';
+
+let webR;
+let webRReady = false;
+
+const indicator     = document.getElementById('webr-loading-indicator');
+const indicatorText = document.getElementById('webr-loading-text');
+
+function setStatus(msg, cssClass) {
+  if (!indicator) return;
+  indicatorText.textContent = msg;
+  indicator.className = cssClass || '';
+}
+
+async function initWebR() {
+  try {
+    webR = new WebR({ interactive: false });
+    await webR.init();
+    setStatus('📦 Installing packages… (first visit only)', '');
+    await webR.installPackages(['ggplot2']);
+    await webR.evalRVoid('suppressMessages(library(ggplot2))');
+
+    // Inline CSV data — no fetch() needed, works with file:// and http://
+    const csvData = {
+      'prostate.csv': `
+"lcavol","lweight","age","lbph","svi","lcp","gleason","pgg45","lpsa"
+-0.5798185,2.7695,50,-1.386294,0,-1.38629,6,0,-0.43078
+-0.9942523,3.3196,58,-1.386294,0,-1.38629,6,0,-0.16252
+-0.5108256,2.6912,74,-1.386294,0,-1.38629,7,20,-0.16252
+-1.2039728,3.2828,58,-1.386294,0,-1.38629,6,0,-0.16252
+0.7514161,3.4324,62,-1.386294,0,-1.38629,6,0,0.37156
+-1.0498221,3.2288,50,-1.386294,0,-1.38629,6,0,0.76547
+0.7371641,3.4735,64,0.615186,0,-1.38629,6,0,0.76547
+0.6931472,3.5395,58,1.536867,0,-1.38629,6,0,0.85442
+-0.7765288,3.5395,47,-1.386294,0,-1.38629,6,0,1.04732
+0.2231436,3.2445,63,-1.386294,0,-1.38629,6,0,1.04732
+0.2546422,3.6041,65,-1.386294,0,-1.38629,6,0,1.26695
+-1.3470736,3.5987,63,1.266948,0,-1.38629,6,0,1.26695
+1.6134299,3.0229,63,-1.386294,0,-0.59784,7,30,1.26695
+1.4770487,2.9982,67,-1.386294,0,-1.38629,7,5,1.34807
+1.2059708,3.442,57,-1.386294,0,-0.43078,7,5,1.39872
+1.5411591,3.0611,66,-1.386294,0,-1.38629,6,0,1.44692
+-0.4155154,3.516,70,1.244155,0,-0.59784,7,30,1.47018
+2.2884862,3.6494,66,-1.386294,0,0.37156,6,0,1.4929
+-0.5621189,3.2677,41,-1.386294,0,-1.38629,6,0,1.55814
+0.1823216,3.8254,70,1.658228,0,-1.38629,6,0,1.59939
+1.1474025,3.4194,59,-1.386294,0,-1.38629,6,0,1.639
+2.0592388,3.501,60,1.474763,0,1.34807,7,20,1.65823
+-0.5447272,3.3759,59,-0.798508,0,-1.38629,6,0,1.69562
+1.7817091,3.4516,63,0.438255,0,1.17865,7,60,1.7138
+0.3852624,3.6674,69,1.599388,0,-1.38629,6,0,1.73166
+1.446919,3.1246,68,0.300105,0,-1.38629,6,0,1.76644
+0.5128236,3.7197,65,-1.386294,0,-0.79851,7,70,1.80006
+-0.4004776,3.866,67,1.816452,0,-1.38629,7,20,1.81645
+1.0402767,3.129,67,0.223144,0,0.04879,7,80,1.84845
+2.4096442,3.3759,65,-1.386294,0,1.61939,6,0,1.89462
+0.2851789,4.0902,65,1.962908,0,-0.79851,6,0,1.92425
+0.1823216,6.1076,65,1.704748,0,-1.38629,6,0,2.00821
+1.2753628,3.0374,71,1.266948,0,-1.38629,6,0,2.00821
+0.0099503,3.2677,54,-1.386294,0,-1.38629,6,0,2.02155
+-0.0100503,3.2169,63,-1.386294,0,-0.79851,6,0,2.04769
+1.3083328,4.1198,64,2.171337,0,-1.38629,7,5,2.08567
+1.4231083,3.6571,73,-0.579818,0,1.65823,8,15,2.15756
+0.4574248,2.3749,64,-1.386294,0,-1.38629,7,15,2.19165
+2.6609586,4.0851,68,1.373716,1,1.83258,7,35,2.21375
+0.7975072,3.0131,56,0.936093,0,-0.16252,7,5,2.27727
+0.6205765,3.142,60,-1.386294,0,-1.38629,9,80,2.29757
+1.442202,3.6826,68,-1.386294,0,-1.38629,7,10,2.30757
+0.5822156,3.866,62,1.713798,0,-0.43078,6,0,2.32728
+1.7715568,3.8969,61,-1.386294,0,0.81093,7,6,2.37491
+1.4861397,3.4095,66,1.7492,0,-0.43078,7,20,2.52172
+1.6639261,3.3928,61,0.615186,0,-1.38629,7,15,2.55334
+2.7278528,3.9954,79,1.879465,1,2.65676,9,100,2.56879
+1.1631508,4.0351,68,1.713798,0,-0.43078,7,40,2.56879
+1.7457155,3.498,43,-1.386294,0,-1.38629,6,0,2.59152
+1.2208299,3.5681,70,1.373716,0,-0.79851,6,0,2.59152
+1.0919233,3.9936,68,-1.386294,0,-1.38629,7,50,2.65676
+1.660131,4.2348,64,2.073172,0,-1.38629,6,0,2.67759
+0.5128236,3.6336,64,1.492904,0,0.04879,7,70,2.68444
+2.1270405,4.1215,68,1.766442,0,1.44692,7,40,2.69124
+3.1535904,3.516,59,-1.386294,0,-1.38629,7,5,2.70471
+1.2669476,4.2801,66,2.122262,0,-1.38629,7,15,2.718
+0.9745596,2.8651,47,-1.386294,0,0.50078,7,4,2.78809
+0.463734,3.7647,49,1.423108,0,-1.38629,6,0,2.79423
+0.5423243,4.1782,70,0.438255,0,-1.38629,7,20,2.80639
+1.0612565,3.8512,61,1.294727,0,-1.38629,7,40,2.81241
+0.4574248,4.5245,73,2.326302,0,-1.38629,6,0,2.842
+1.9974177,3.7197,63,1.619388,1,1.90954,7,40,2.85359
+2.7757088,3.5249,72,-1.386294,0,1.55814,9,95,2.85359
+2.0347056,3.917,66,2.008214,1,2.11021,7,60,2.882
+2.0731719,3.623,64,-1.386294,0,-1.38629,6,0,2.882
+1.458615,3.8362,61,1.321756,0,-0.43078,7,20,2.88759
+2.0228712,3.8785,68,1.783391,0,1.32176,7,70,2.92047
+2.1983351,4.0509,72,2.307573,0,-0.43078,7,10,2.96269
+-0.4462871,4.4085,69,-1.386294,0,-1.38629,6,0,2.96269
+1.1939225,4.7804,72,2.326302,0,-0.79851,7,5,2.97298
+1.8640801,3.5932,60,-1.386294,1,1.32176,7,60,3.01308
+1.1600209,3.3411,77,1.7492,0,-1.38629,7,25,3.03735
+1.2149127,3.8254,69,-1.386294,1,0.22314,7,20,3.05636
+1.8389611,3.2367,60,0.438255,1,1.17865,9,90,3.07501
+2.9992262,3.8491,69,-1.386294,1,1.90954,7,20,3.27526
+3.1411305,3.2638,68,-0.051293,1,2.42037,7,50,3.33755
+2.010895,4.4338,72,2.122262,0,0.50078,7,60,3.39283
+2.5376572,4.3548,78,2.326302,0,-1.38629,7,10,3.4356
+2.6483002,3.5821,69,-1.386294,1,2.584,7,70,3.45789
+2.7794402,3.8232,63,-1.386294,0,0.37156,7,50,3.51304
+1.4678743,3.0704,66,0.559616,0,0.22314,7,40,3.51601
+2.5136561,3.4735,57,0.438255,0,2.32728,7,60,3.53076
+2.6130067,3.8888,77,-0.527633,1,0.55962,7,30,3.5653
+2.677591,3.8384,65,1.115142,0,1.7492,9,70,3.57094
+1.5623463,3.7099,60,1.695616,0,0.81093,7,30,3.58768
+3.3028493,3.519,64,-1.386294,1,2.32728,7,60,3.63099
+2.0241931,3.7317,58,1.638997,0,-1.38629,6,0,3.68009
+1.7316555,3.369,62,-1.386294,1,0.3001,7,30,3.71235
+2.8075938,4.7181,65,-1.386294,1,2.46385,7,60,3.98434
+1.5623463,3.6951,76,0.936093,1,0.81093,7,75,3.9936
+3.246491,4.1018,68,-1.386294,0,-1.38629,6,0,4.02981
+2.5329028,3.6776,61,1.348073,1,-1.38629,7,15,4.12955
+2.8302678,3.8764,68,-1.386294,1,1.32176,7,60,4.38515
+3.8210036,3.8969,44,-1.386294,1,2.16905,7,40,4.68444
+2.9074474,3.3962,52,-1.386294,1,2.46385,7,10,5.14312
+2.8825636,3.7739,68,1.558145,1,1.55814,7,80,5.47751
+3.4719665,3.975,68,0.438255,1,2.90417,7,20,5.58293
+`,
+      'Academic_Performance_A.csv': `student_id,Exam_Score\n1,72\n2,68\n3,85\n4,79\n5,91\n6,74\n7,66\n8,83\n9,77\n10,88\n11,70\n12,65\n13,82\n14,76\n15,90\n16,73\n17,69\n18,84\n19,78\n20,87\n21,71\n22,80\n23,75\n24,92\n25,67`,
+      'sleep_study.csv': `subject_id,hours\n1,7.2\n2,6.8\n3,8.1\n4,7.5\n5,6.5\n6,7.9\n7,7.0\n8,8.3\n9,6.7\n10,7.4\n11,8.0\n12,7.2\n13,6.9\n14,7.8\n15,8.2\n16,7.1\n17,6.6\n18,7.7\n19,8.0\n20,7.3`,
+      'student_admission.csv': `student_id,admitted\n1,1\n2,1\n3,0\n4,1\n5,1\n6,0\n7,1\n8,1\n9,0\n10,1\n11,1\n12,0\n13,1\n14,1\n15,1\n16,0\n17,1\n18,1\n19,0\n20,1\n21,1\n22,1\n23,0\n24,1\n25,1\n26,0\n27,1\n28,1\n29,1\n30,0\n31,1\n32,1\n33,0\n34,1\n35,1\n36,1\n37,0\n38,1\n39,1\n40,0\n41,1\n42,1\n43,1\n44,0\n45,1\n46,1\n47,0\n48,1\n49,1\n50,1\n51,0\n52,1\n53,1\n54,1\n55,0\n56,1\n57,1\n58,0\n59,1\n60,1\n61,1\n62,0\n63,1\n64,1\n65,0\n66,1\n67,1\n68,1\n69,0\n70,1\n71,1\n72,0\n73,1\n74,1\n75,1\n76,0\n77,1\n78,1\n79,0\n80,1`,
+      'plant_yield.csv': `fertilizer_a,fertilizer_b\n52.1,45.3\n48.7,42.8\n55.3,48.1\n49.2,43.6\n53.8,46.9\n47.5,41.2\n56.1,49.4\n50.4,44.7\n54.6,47.5\n48.1,42.3\n51.9,45.8\n53.2,46.1\n49.8,43.9\n55.7,48.6\n50.0,44.2`,
+      'braking_dist.csv': `distance,car\n34.2,X\n36.1,X\n33.8,X\n35.4,X\n34.9,X\n36.7,X\n33.5,X\n35.2,X\n34.6,X\n36.3,X\n33.9,X\n35.8,X\n31.5,Y\n38.4,Y\n29.8,Y\n40.2,Y\n33.1,Y\n37.6,Y\n30.4,Y\n39.7,Y\n32.8,Y\n38.1,Y\n31.2,Y\n40.5,Y`,
+      'ch8-study-methods.csv': `method,score\nLecture,68\nLecture,71\nLecture,75\nLecture,70\nLecture,74\nLecture,77\nLecture,69\nLecture,73\nOnline,72\nOnline,78\nOnline,80\nOnline,75\nOnline,77\nOnline,79\nOnline,74\nOnline,81\nOnline,76\nOnline,77\nGroup,77\nGroup,82\nGroup,84\nGroup,79\nGroup,81\nGroup,83\nGroup,78\nGroup,86\nGroup,80\nGroup,83\nGroup,85\nGroup,82\nTutor,81\nTutor,88\nTutor,90\nTutor,85\nTutor,87\nTutor,91\nTutor,83\nTutor,89\nTutor,86\nSelfStudy,70\nSelfStudy,75\nSelfStudy,78\nSelfStudy,72\nSelfStudy,74\nSelfStudy,77\nSelfStudy,71\nSelfStudy,76\nSelfStudy,73\nSelfStudy,75\nSelfStudy,74`,
+      'ch8-delivery-times.csv': `company,time\nCompanyA,42\nCompanyA,39\nCompanyA,44\nCompanyA,41\nCompanyA,38\nCompanyA,43\nCompanyA,40\nCompanyB,55\nCompanyB,57\nCompanyB,53\nCompanyB,59\nCompanyB,56\nCompanyB,60\nCompanyB,54\nCompanyB,58\nCompanyB,61\nCompanyC,48\nCompanyC,45\nCompanyC,50\nCompanyC,47\nCompanyC,49\nCompanyC,46\nCompanyC,51\nCompanyC,48\nCompanyD,61\nCompanyD,65\nCompanyD,63\nCompanyD,67\nCompanyD,64\nCompanyD,66\nCompanyD,62\nCompanyD,68\nCompanyD,69\nCompanyD,64`,
+      'ch8-fertilizer-yield.csv': `fertilizer,yield\nF1,41\nF1,43\nF1,39\nF1,45\nF1,42\nF1,44\nF1,40\nF1,46\nF2,47\nF2,49\nF2,45\nF2,51\nF2,48\nF2,50\nF2,46\nF2,52\nF2,49\nF2,47\nF3,52\nF3,54\nF3,50\nF3,56\nF3,53\nF3,55\nF3,51\nF3,57\nF3,54\nF3,52\nF3,55\nF3,53\nF4,44\nF4,46\nF4,42\nF4,48\nF4,45\nF4,47\nF4,43\nF4,49\nF4,46`,
+      'heart_rate.csv': `exercise,heartrate\n1.0,85\n1.5,78\n2.0,81\n2.0,78\n2.5,82\n3.0,77\n3.0,80\n3.5,75\n4.0,76\n4.0,72\n4.5,76\n5.0,74\n5.0,72\n5.5,75\n6.0,69\n6.0,72\n6.5,66\n7.0,70\n7.0,67\n7.5,69\n8.0,63\n8.5,66\n9.0,61\n9.5,63\n10.0,59`,
+      'toronto_homes.csv': `size,price\n8,155\n9,177\n10,189\n10,192\n11,205\n12,218\n12,219\n13,231\n13,240\n14,248\n14,252\n15,263\n15,270\n16,273\n16,285\n17,293\n17,299\n18,310\n18,314\n19,321\n19,329\n20,336\n20,350\n21,354\n21,365\n22,371\n22,380\n23,388\n24,403\n25,417`,
+      'co2_annual.csv': `year_code,co2_ppm\n0,369.5\n1,371.1\n2,373.2\n3,375.8\n4,377.5\n5,379.8\n6,381.9\n7,383.8\n8,385.6\n9,387.4`,
+      'marathon_training.csv': `miles,finish_time\n20,298\n22,289\n24,290\n25,282\n25,288\n28,275\n30,271\n30,277\n32,272\n33,264\n35,261\n35,266\n38,259\n38,253\n40,250\n40,254\n42,245\n42,251\n45,239\n45,243\n47,234\n48,237\n50,228\n50,232\n52,223\n53,226\n55,217\n55,221\n57,212\n58,215\n60,206\n62,206\n65,194\n65,200\n70,183`
+    };
+    const enc = new TextEncoder();
+    for (const [fname, content] of Object.entries(csvData)) {
+      await webR.FS.writeFile('/home/web_user/' + fname, enc.encode(content));
+    }
+
+    webRReady = true;
+    setStatus('', 'webr-ready');
+    document.querySelectorAll('.webr-run-btn').forEach(btn => {
+      btn.disabled = false;
+      btn.textContent = '▶ Run';
+    });
+  } catch (e) {
+    setStatus('❌ Failed to load R: ' + e.message, 'webr-error');
+  }
+}
+
+function setupCell(cell) {
+  const textarea  = cell.querySelector('.webr-editor');
+  const runBtn    = cell.querySelector('.webr-run-btn');
+  const resetBtn  = cell.querySelector('.webr-reset-btn');
+  const outArea   = cell.querySelector('.webr-output-area');
+  const canvasDiv = cell.querySelector('.webr-canvas-area');
+  const canvas    = canvasDiv ? canvasDiv.querySelector('canvas') : null;
+  const header    = cell.querySelector('.webr-exercise-header');
+  const origCode  = textarea.value;
+
+  // Auto-size textarea to content
+  function fitHeight() {
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  }
+  fitHeight();
+  textarea.addEventListener('input', fitHeight);
+
+  // Move buttons into header
+  const btnGroup = document.createElement('div');
+  btnGroup.className = 'webr-btn-group';
+  btnGroup.appendChild(runBtn);
+  btnGroup.appendChild(resetBtn);
+  header.appendChild(btnGroup);
+
+  // Reset
+  resetBtn.addEventListener('click', () => {
+    textarea.value = origCode;
+    fitHeight();
+    outArea.textContent = '';
+    outArea.className = 'webr-output-area';
+    if (canvasDiv) canvasDiv.className = 'webr-canvas-area';
+  });
+
+  // Run
+  runBtn.addEventListener('click', async () => {
+    if (!webRReady) return;
+    runBtn.disabled = true;
+    runBtn.textContent = '⏳';
+    outArea.textContent = '';
+    outArea.className = 'webr-output-area';
+    if (canvasDiv) canvasDiv.className = 'webr-canvas-area';
+
+    try {
+      const code = textarea.value;
+      const shelter = await new webR.Shelter();
+      const captureOpts = { withAutoprint: true };
+      if (canvas) captureOpts.captureGraphics = { width: 504, height: 378, bg: 'white' };
+
+      const result = await shelter.captureR(code, captureOpts);
+      await shelter.purge();
+
+      const lines = result.output
+        .filter(x => x.type === 'stdout' || x.type === 'message')
+        .map(x => x.data)
+        .join('\n')
+        .trimEnd();
+
+      if (lines) {
+        outArea.textContent = lines;
+        outArea.classList.add('webr-has-output');
+      }
+
+      if (canvas && result.images && result.images.length > 0) {
+        canvasDiv.classList.add('webr-has-plot');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 504; canvas.height = 378;
+        ctx.clearRect(0, 0, 504, 378);
+        for (const img of result.images) ctx.drawImage(img, 0, 0, 504, 378);
+      }
+    } catch (e) {
+      outArea.textContent = 'Error: ' + e.message;
+      outArea.classList.add('webr-has-output', 'webr-error-output');
+    }
+
+    runBtn.disabled = false;
+    runBtn.textContent = '▶ Run';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cells = document.querySelectorAll('.webr-exercise');
+  if (cells.length === 0) {
+    setStatus('', 'webr-ready');
+    return;
+  }
+  cells.forEach(setupCell);
+  initWebR();
+});
+</script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="toc-brand"><a href="./">An Introduction to Mathematical Oncology</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Welcome</a></li>
+<li class="chapter" data-level="2" data-path="introduction.html"><a href="introduction.html"><i class="fa fa-check"></i><b>2</b> Introduction</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="introduction.html"><a href="introduction.html#recommended-background"><i class="fa fa-check"></i><b>2.1</b> Recommended Background</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="introduction.html"><a href="introduction.html#mathematical-statistical-modelling"><i class="fa fa-check"></i><b>2.1.1</b> Mathematical &amp; Statistical Modelling</a></li>
+<li class="chapter" data-level="2.1.2" data-path="introduction.html"><a href="introduction.html#introductory-biology"><i class="fa fa-check"></i><b>2.1.2</b> Introductory Biology</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="introduction.html"><a href="introduction.html#history-of-mathematical-oncology"><i class="fa fa-check"></i><b>2.2</b> History of Mathematical Oncology</a></li>
+<li class="chapter" data-level="2.3" data-path="introduction.html"><a href="introduction.html#what-is-a-mathematical-model"><i class="fa fa-check"></i><b>2.3</b> What is a Mathematical Model?</a></li>
+<li class="chapter" data-level="2.4" data-path="introduction.html"><a href="introduction.html#systems-of-odes-as-mathematical-models"><i class="fa fa-check"></i><b>2.4</b> Systems of ODEs as Mathematical Models</a></li>
+<li class="chapter" data-level="2.5" data-path="introduction.html"><a href="introduction.html#review-of-mathematical-concepts"><i class="fa fa-check"></i><b>2.5</b> Review of Mathematical Concepts</a>
+<ul>
+<li class="chapter" data-level="2.5.1" data-path="introduction.html"><a href="introduction.html#the-characteristic-equation"><i class="fa fa-check"></i><b>2.5.1</b> The Characteristic Equation</a></li>
+<li class="chapter" data-level="2.5.2" data-path="introduction.html"><a href="introduction.html#the-jacobian-matrix"><i class="fa fa-check"></i><b>2.5.2</b> The Jacobian Matrix</a></li>
+<li class="chapter" data-level="2.5.3" data-path="introduction.html"><a href="introduction.html#equilibrium-points-and-local-stability"><i class="fa fa-check"></i><b>2.5.3</b> Equilibrium Points and Local Stability</a></li>
+<li class="chapter" data-level="2.5.4" data-path="introduction.html"><a href="introduction.html#visualizing-equilibrium-stability"><i class="fa fa-check"></i><b>2.5.4</b> Visualizing equilibrium stability</a></li>
+</ul></li>
+<li class="chapter" data-level="2.6" data-path="introduction.html"><a href="introduction.html#illustrative-example"><i class="fa fa-check"></i><b>2.6</b> Illustrative Example</a></li>
+<li class="chapter" data-level="2.7" data-path="introduction.html"><a href="introduction.html#analysing-this-system"><i class="fa fa-check"></i><b>2.7</b> Analysing this system</a>
+<ul>
+<li class="chapter" data-level="2.7.1" data-path="introduction.html"><a href="introduction.html#phase-portrait-of-the-lotkavolterra-tumourimmune-model"><i class="fa fa-check"></i><b>2.7.1</b> Phase portrait of the Lotka–Volterra tumour–immune model</a></li>
+</ul></li>
+<li class="chapter" data-level="2.8" data-path="introduction.html"><a href="introduction.html#limitations"><i class="fa fa-check"></i><b>2.8</b> Limitations</a></li>
+<li class="chapter" data-level="2.9" data-path="introduction.html"><a href="introduction.html#introductory-model"><i class="fa fa-check"></i><b>2.9</b> Introductory Model</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="introduction.html"><a href="introduction.html#modeling-assumptions"><i class="fa fa-check"></i><b>2.9.1</b> Modeling Assumptions</a></li>
+<li class="chapter" data-level="2.9.2" data-path="introduction.html"><a href="introduction.html#parameters"><i class="fa fa-check"></i><b>2.9.2</b> Parameters</a></li>
+<li class="chapter" data-level="2.9.3" data-path="introduction.html"><a href="introduction.html#model-development"><i class="fa fa-check"></i><b>2.9.3</b> Model Development</a></li>
+<li class="chapter" data-level="2.9.4" data-path="introduction.html"><a href="introduction.html#case-1-fast-growth"><i class="fa fa-check"></i><b>2.9.4</b> Case 1: Fast Growth</a></li>
+<li class="chapter" data-level="2.9.5" data-path="introduction.html"><a href="introduction.html#nondimensionalization"><i class="fa fa-check"></i><b>2.9.5</b> Nondimensionalization</a></li>
+<li class="chapter" data-level="2.9.6" data-path="introduction.html"><a href="introduction.html#further-practice"><i class="fa fa-check"></i><b>2.9.6</b> Further Practice</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html"><i class="fa fa-check"></i><b>3</b> The Kuznetsov Tumour–Immune Model</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov"><i class="fa fa-check"></i><b>3.1</b> The Simple Kuznetsov Model</a></li>
+<li class="chapter" data-level="3.2" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#analysing-the-kuznetsov-model"><i class="fa fa-check"></i><b>3.2</b> Analysing the Kuznetsov Model</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#phase-portrait-of-the-original-kuznetsov-model"><i class="fa fa-check"></i><b>3.2.1</b> Phase portrait of the original Kuznetsov model</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#coexistence-equilibria-root-structure-and-sign-test"><i class="fa fa-check"></i><b>3.3</b> Coexistence equilibria: root structure and sign test</a></li>
+<li class="chapter" data-level="3.4" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#sec:resistant"><i class="fa fa-check"></i><b>3.4</b> Extending the Model: An Immune-Resistant Tumor Subpopulation</a>
+<ul>
+<li class="chapter" data-level="3.4.1" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#mechanistic-derivation-of-theta-p_t-and-m_t"><i class="fa fa-check"></i><b>3.4.1</b> Mechanistic derivation of <span class="math inline">\(\theta\)</span>, <span class="math inline">\(p_T\)</span>, and <span class="math inline">\(m_T\)</span></a></li>
+<li class="chapter" data-level="3.4.2" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#equilibria-and-stability-of-the-extended-model"><i class="fa fa-check"></i><b>3.4.2</b> Equilibria and stability of the extended model</a></li>
+<li class="chapter" data-level="3.4.3" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#root-structure-and-sign-test"><i class="fa fa-check"></i><b>3.4.3</b> Root structure and sign test</a></li>
+<li class="chapter" data-level="3.4.4" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#phase-portrait-of-the-immune-resistant-model"><i class="fa fa-check"></i><b>3.4.4</b> Phase portrait of the immune-resistant model</a></li>
+</ul></li>
+<li class="chapter" data-level="3.5" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#bifurcation-analysis"><i class="fa fa-check"></i><b>3.5</b> Bifurcation Analysis</a></li>
+<li class="chapter" data-level="3.6" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#summary"><i class="fa fa-check"></i><b>3.6</b> Summary</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html"><i class="fa fa-check"></i><b>4</b> Agent-Based Modeling</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#chapter-overview-and-learning-objectives"><i class="fa fa-check"></i><b>4.1</b> Chapter Overview and Learning Objectives</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#learning-objectives"><i class="fa fa-check"></i><b>4.1.1</b> Learning Objectives</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#introduction-why-agent-based-modeling-in-oncology"><i class="fa fa-check"></i><b>4.2</b> Introduction: Why Agent-Based Modeling in Oncology?</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#comparing-modeling-approaches-odes-vs.-abms"><i class="fa fa-check"></i><b>4.2.1</b> Comparing Modeling Approaches: ODEs vs. ABMs</a></li>
+<li class="chapter" data-level="4.2.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#when-to-use-abms-in-cancer-biology"><i class="fa fa-check"></i><b>4.2.2</b> When to Use ABMs in Cancer Biology</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#the-four-pillar-ingredients-of-an-oncology-abm"><i class="fa fa-check"></i><b>4.3</b> The Four Pillar Ingredients of an Oncology ABM</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#agents-and-state-variables"><i class="fa fa-check"></i><b>4.3.1</b> Agents and State Variables</a></li>
+<li class="chapter" data-level="4.3.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#environment-the-world"><i class="fa fa-check"></i><b>4.3.2</b> Environment (The World)</a></li>
+<li class="chapter" data-level="4.3.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interaction-and-behavior-rules"><i class="fa fa-check"></i><b>4.3.3</b> Interaction and Behavior Rules</a></li>
+<li class="chapter" data-level="4.3.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#iterative-scheduling-loop"><i class="fa fa-check"></i><b>4.3.4</b> Iterative Scheduling Loop</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#hands-on-implementation-walkthrough-tumour-immune-dynamics-in-r-plotly"><i class="fa fa-check"></i><b>4.4</b> Hands-On Implementation Walkthrough: Tumour-Immune Dynamics in R &amp; Plotly</a>
+<ul>
+<li class="chapter" data-level="4.4.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#model-formulation-and-biological-parameters"><i class="fa fa-check"></i><b>4.4.1</b> Model Formulation and Biological Parameters</a></li>
+<li class="chapter" data-level="4.4.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#data-structures-demystified-for-beginners"><i class="fa fa-check"></i><b>4.4.2</b> Data Structures: Demystified for Beginners</a></li>
+<li class="chapter" data-level="4.4.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#code-walkthrough"><i class="fa fa-check"></i><b>4.4.3</b> Code Walkthrough</a></li>
+<li class="chapter" data-level="4.4.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-visualizations-with-plotly"><i class="fa fa-check"></i><b>4.4.4</b> Interactive Visualizations with Plotly</a></li>
+<li class="chapter" data-level="4.4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#exploring-biological-regimes-the-three-es-of-cancer-immunoediting"><i class="fa fa-check"></i><b>4.4.5</b> Exploring Biological Regimes: The Three “E”s of Cancer Immunoediting</a></li>
+<li class="chapter" data-level="4.4.6" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-tumour-immune-simulator"><i class="fa fa-check"></i><b>4.4.6</b> Interactive In-Browser Simulator: Explore the Model Live</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#standardized-model-documentation-the-odd-protocol"><i class="fa fa-check"></i><b>4.5</b> Standardized Model Documentation: The ODD Protocol</a>
+<ul>
+<li class="chapter" data-level="4.5.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#motivation-reproducibility-in-computational-modeling"><i class="fa fa-check"></i><b>4.5.1</b> Motivation: Reproducibility in Computational Modeling</a></li>
+<li class="chapter" data-level="4.5.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#the-seven-elements-of-odd-applied-to-cancer-models"><i class="fa fa-check"></i><b>4.5.2</b> The Seven Elements of ODD Applied to Cancer Models</a></li>
+</ul></li>
+<li class="chapter" data-level="4.6" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#references"><i class="fa fa-check"></i><b>4.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="optimal-control.html"><a href="optimal-control.html"><i class="fa fa-check"></i><b>5</b> Optimal Control</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="optimal-control.html"><a href="optimal-control.html#formulation-of-an-optimal-control-problem"><i class="fa fa-check"></i><b>5.1</b> Formulation of an Optimal Control Problem</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="optimal-control.html"><a href="optimal-control.html#state-equations-controls-and-objective"><i class="fa fa-check"></i><b>5.1.1</b> State equations, controls, and objective</a></li>
+<li class="chapter" data-level="5.1.2" data-path="optimal-control.html"><a href="optimal-control.html#components-of-the-objective-functional"><i class="fa fa-check"></i><b>5.1.2</b> Components of the objective functional</a></li>
+<li class="chapter" data-level="5.1.3" data-path="optimal-control.html"><a href="optimal-control.html#why-use-a-quadratic-treatment-cost"><i class="fa fa-check"></i><b>5.1.3</b> Why use a quadratic treatment cost?</a></li>
+<li class="chapter" data-level="5.1.4" data-path="optimal-control.html"><a href="optimal-control.html#existence-of-an-optimal-control"><i class="fa fa-check"></i><b>5.1.4</b> Existence of an optimal control</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="optimal-control.html"><a href="optimal-control.html#pontryagins-maximum-principle"><i class="fa fa-check"></i><b>5.2</b> Pontryagin’s Maximum Principle</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="optimal-control.html"><a href="optimal-control.html#the-hamiltonian-and-adjoint-equations"><i class="fa fa-check"></i><b>5.2.1</b> The Hamiltonian and adjoint equations</a></li>
+<li class="chapter" data-level="5.2.2" data-path="optimal-control.html"><a href="optimal-control.html#interpretation-of-adjoint-variables"><i class="fa fa-check"></i><b>5.2.2</b> Interpretation of adjoint variables</a></li>
+<li class="chapter" data-level="5.2.3" data-path="optimal-control.html"><a href="optimal-control.html#interior-optimal-controls"><i class="fa fa-check"></i><b>5.2.3</b> Interior optimal controls</a></li>
+<li class="chapter" data-level="5.2.4" data-path="optimal-control.html"><a href="optimal-control.html#bounded-optimal-controls"><i class="fa fa-check"></i><b>5.2.4</b> Bounded optimal controls</a></li>
+<li class="chapter" data-level="5.2.5" data-path="optimal-control.html"><a href="optimal-control.html#multiple-states-and-multiple-controls"><i class="fa fa-check"></i><b>5.2.5</b> Multiple states and multiple controls</a></li>
+<li class="chapter" data-level="5.2.6" data-path="optimal-control.html"><a href="optimal-control.html#sufficient-conditions"><i class="fa fa-check"></i><b>5.2.6</b> Sufficient conditions</a></li>
+<li class="chapter" data-level="5.2.7" data-path="optimal-control.html"><a href="optimal-control.html#uniqueness"><i class="fa fa-check"></i><b>5.2.7</b> Uniqueness</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="optimal-control.html"><a href="optimal-control.html#a-gompertzian-tumor-growth-model"><i class="fa fa-check"></i><b>5.3</b> A Gompertzian Tumor-Growth Model</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="optimal-control.html"><a href="optimal-control.html#objective-functional"><i class="fa fa-check"></i><b>5.3.1</b> Objective functional</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="optimal-control.html"><a href="optimal-control.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution"><i class="fa fa-check"></i><b>5.4</b> Derivation of the Optimality System for the Gompertzian Model and numerical solution</a></li>
+<li class="chapter" data-level="5.5" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-kuznetsov"><i class="fa fa-check"></i><b>5.5</b> An Optimal Control Approach for the Kuznetsov Model</a>
+<ul>
+<li class="chapter" data-level="5.5.1" data-path="optimal-control.html"><a href="optimal-control.html#why-the-plain-sweep-fails"><i class="fa fa-check"></i><b>5.5.1</b> Why the plain sweep fails</a></li>
+<li class="chapter" data-level="5.5.2" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-safeguard"><i class="fa fa-check"></i><b>5.5.2</b> A safeguarded sweep</a></li>
+<li class="chapter" data-level="5.5.3" data-path="optimal-control.html"><a href="optimal-control.html#implementation-in-r"><i class="fa fa-check"></i><b>5.5.3</b> Implementation in R</a></li>
+<li class="chapter" data-level="5.5.4" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-linear"><i class="fa fa-check"></i><b>5.5.4</b> Optimal control with a linear treatment cost</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html"><i class="fa fa-check"></i><b>6</b> Evolutionary Game Theory</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#what-is-game-theory"><i class="fa fa-check"></i><b>6.1</b> What is Game Theory?</a></li>
+<li class="chapter" data-level="6.2" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#player-game"><i class="fa fa-check"></i><b>6.2</b> 2 Player Game</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#nash-equilibria"><i class="fa fa-check"></i><b>6.2.1</b> Nash Equilibria</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#evolutionary-game-theory-1"><i class="fa fa-check"></i><b>6.3</b> Evolutionary Game Theory</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#example-in-cancer"><i class="fa fa-check"></i><b>6.3.1</b> Example in Cancer</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html"><i class="fa fa-check"></i><b>7</b> Statistical Methods in Oncology</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#review-of-probability-distributions"><i class="fa fa-check"></i><b>7.1</b> Review of Probability Distributions</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#random-variables-and-probability-distributions"><i class="fa fa-check"></i><b>7.1.1</b> Random Variables and Probability Distributions</a></li>
+<li class="chapter" data-level="7.1.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#discrete-probability-distributions"><i class="fa fa-check"></i><b>7.1.2</b> Discrete Probability Distributions</a></li>
+<li class="chapter" data-level="7.1.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#continuous-probability-distributions"><i class="fa fa-check"></i><b>7.1.3</b> Continuous Probability Distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#simple-linear-regression"><i class="fa fa-check"></i><b>7.2</b> Simple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-simple-linear-regression-model"><i class="fa fa-check"></i><b>7.2.1</b> The Simple Linear Regression Model</a></li>
+<li class="chapter" data-level="7.2.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation"><i class="fa fa-check"></i><b>7.2.2</b> Least Squares Estimation</a></li>
+<li class="chapter" data-level="7.2.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients"><i class="fa fa-check"></i><b>7.2.3</b> Interpretation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.2.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#assumptions-of-simple-linear-regression"><i class="fa fa-check"></i><b>7.2.4</b> Assumptions of Simple Linear Regression</a></li>
+<li class="chapter" data-level="7.2.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#coefficient-of-determination-r2"><i class="fa fa-check"></i><b>7.2.5</b> Coefficient of Determination (<span class="math inline">\(R^2\)</span>)</a></li>
+<li class="chapter" data-level="7.2.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-simple-linear-regression"><i class="fa fa-check"></i><b>7.2.6</b> Statistical Inference in Simple Linear Regression</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-linear-regression"><i class="fa fa-check"></i><b>7.3</b> Multiple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-multiple-linear-regression-model"><i class="fa fa-check"></i><b>7.3.1</b> The Multiple Linear Regression Model</a></li>
+<li class="chapter" data-level="7.3.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.2</b> Least Squares Estimation of the Regression Coefficients</a></li>
+<li class="chapter" data-level="7.3.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.3</b> Interpretation of the Regression Coefficients</a></li>
+<li class="chapter" data-level="7.3.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#sampling-distribution-of-the-least-squares-estimators"><i class="fa fa-check"></i><b>7.3.4</b> Sampling Distribution of the Least Squares Estimators</a></li>
+<li class="chapter" data-level="7.3.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#hypothesis-testing-and-confidence-intervals-for-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.5</b> Hypothesis Testing and Confidence Intervals for the Regression Coefficients</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#logistic-regression"><i class="fa fa-check"></i><b>7.4</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-logistic-regression-model"><i class="fa fa-check"></i><b>7.4.1</b> The Logistic Regression Model</a></li>
+<li class="chapter" data-level="7.4.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#estimation-of-regression-coefficients"><i class="fa fa-check"></i><b>7.4.2</b> Estimation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.4.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients-1"><i class="fa fa-check"></i><b>7.4.3</b> Interpretation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.4.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-logistic-regression"><i class="fa fa-check"></i><b>7.4.4</b> Statistical Inference in Logistic Regression</a></li>
+<li class="chapter" data-level="7.4.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#confusion-matrix"><i class="fa fa-check"></i><b>7.4.5</b> Confusion Matrix</a></li>
+<li class="chapter" data-level="7.4.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-logistic-regression"><i class="fa fa-check"></i><b>7.4.6</b> Multiple Logistic Regression</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-1.html"><a href="references-1.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li class="toc-footer"><a href="https://github.com/nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" target="blank">UTM &amp; FSU Oncology Repository</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">An Introduction to Mathematical Oncology</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="agent-based-modeling" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Chapter 4</span> Agent-Based Modeling<a href="agent-based-modeling.html#agent-based-modeling" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="chapter-overview-and-learning-objectives" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Chapter Overview and Learning Objectives<a href="agent-based-modeling.html#chapter-overview-and-learning-objectives" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="learning-objectives" class="section level3 hasAnchor" number="4.1.1">
+<h3><span class="header-section-number">4.1.1</span> Learning Objectives<a href="agent-based-modeling.html#learning-objectives" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li>Understand the components of agent-based models in oncology, including agents, environment, and rules of interaction.</li>
+<li>Understand the differences between continuous approaches (Ordinary/Partial Differential Equations) and discrete modeling methods.</li>
+<li>Write an introductory agent-based model in R to simulate tumor/immune cell interactions</li>
+</ul>
+</div>
+</div>
+<div id="introduction-why-agent-based-modeling-in-oncology" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Introduction: Why Agent-Based Modeling in Oncology?<a href="agent-based-modeling.html#introduction-why-agent-based-modeling-in-oncology" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Agent-based modeling (ABM) is a bottom-up computer simulation technique that models the individual behavior of autonomous units. Agent-based models are particularly powerful in oncology because they account for the variability and heterogeneity of the cells in the body of someone with the disease; they allow scientists to simulate the behaviors of individual cells and observe how they drive tumor growth, therapeutic resistance, and immune evasion.</p>
+<div id="comparing-modeling-approaches-odes-vs.-abms" class="section level3 hasAnchor" number="4.2.1">
+<h3><span class="header-section-number">4.2.1</span> Comparing Modeling Approaches: ODEs vs. ABMs<a href="agent-based-modeling.html#comparing-modeling-approaches-odes-vs.-abms" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Compared to traditional models, the computational expense of ABMs is very high since they process autonomous entities (agents) concurrently, and they can range from thousands to millions. Models including agents, however, are rarely purely discrete. In recent years, efforts in integrative science have facilitated iterative collaboration (West et al, 2024) not only to overcome computational limitations, but to accurately model a multi-scale disease. ABMs handle intercellular interactions, mutations, and highly variable events, while differential equations handle continuous variables like nutrients and the spread of chemotherapeutic drugs. In oncology, ABMs are also often integrated with differential equations and machine learning.</p>
+</div>
+<div id="when-to-use-abms-in-cancer-biology" class="section level3 hasAnchor" number="4.2.2">
+<h3><span class="header-section-number">4.2.2</span> When to Use ABMs in Cancer Biology<a href="agent-based-modeling.html#when-to-use-abms-in-cancer-biology" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Understanding when to choose an ABM over traditional continuous or aggregate modeling methods is essential for effective computational design. ABMs are best suited for systems with:
+- <strong>High Heterogeneity</strong>: The agents of the system are diverse, unique, and possess distinct states, rules, or behaviors (e.g., different cell types in a tissue, cells at varying stages of the cell cycle, tumor subclones competing for space).
+- <strong>High Environmental Influence</strong>: Physical space, location, distance, movement, and local neighborhood interactions (e.g., crowding, physical collisions, diffusion gradients, spatial segregation).
+- <strong>Decentralized Control</strong>: There is no central controller or master equation dictating the entire system. Macro-level behavior arises from independent, local interactions.
+- <strong>Non-Linear Dynamics and Feedback Loops</strong>: The system features complex feedback loops where individual actions change the environment, which in turn alters how individuals behave.</p>
+</div>
+</div>
+<div id="the-four-pillar-ingredients-of-an-oncology-abm" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> The Four Pillar Ingredients of an Oncology ABM<a href="agent-based-modeling.html#the-four-pillar-ingredients-of-an-oncology-abm" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Ordinary differential equation (ODE) models treat populations as continuous averages. In reality, however, cancer is driven by three factors: individual differences between cells, competition for space, and direct interactions with their surroundings. To capture these biological dynamics in a computer simulation, Agent-Based Models (ABMs) rely on four core building blocks:</p>
+<div id="agents-and-state-variables" class="section level3 hasAnchor" number="4.3.1">
+<h3><span class="header-section-number">4.3.1</span> Agents and State Variables<a href="agent-based-modeling.html#agents-and-state-variables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Agents are independent computational entities representing individual biological actors (for example, tumor cells, cytotoxic T lymphocytes, macrophages, or stromal fibroblasts). Each agent maintains its own internal state variables, which may include:</p>
+<ul>
+<li><strong>Spatial Coordinates:</strong> Position <span class="math inline">\((x, y)\)</span> on a discrete lattice or continuous coordinate space.</li>
+<li><strong>Agent Type / Phenotype:</strong> Cell lineage (e.g., prey/tumor cell vs. predator/immune cell, stem-like vs. differentiated, sensitive vs. drug-resistant).</li>
+<li><strong>Internal Resources / Health:</strong> Energy level, cell volume, or damage accumulation (e.g., DNA double-strand breaks).</li>
+<li><strong>Lifecycle Status:</strong> Active/proliferating, quiescent, senescent, or flagged for death (apoptotic/necrotic).</li>
+</ul>
+</div>
+<div id="environment-the-world" class="section level3 hasAnchor" number="4.3.2">
+<h3><span class="header-section-number">4.3.2</span> Environment (The World)<a href="agent-based-modeling.html#environment-the-world" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The environment represents the physical tissue domain and biochemical landscape in which agents live:</p>
+<ul>
+<li><strong>Spatial Topology:</strong> Typically presented as a 2D or 3D grid. The boundaries can be reflective (rigid walls) or periodic (wrapping around edges so cells exiting the right re-enter on the left).</li>
+<li><strong>Physical Exclusion:</strong> Rules dictating whether a single lattice site can host multiple agents or enforces volume control (carrying capacity per cell).</li>
+<li><strong>Background resources:</strong> Gradients of extracellular nutrients (glucose, oxygen), chemokines, or therapeutic drugs that diffuse, decay, and are consumed by agents.</li>
+</ul>
+</div>
+<div id="interaction-and-behavior-rules" class="section level3 hasAnchor" number="4.3.3">
+<h3><span class="header-section-number">4.3.3</span> Interaction and Behavior Rules<a href="agent-based-modeling.html#interaction-and-behavior-rules" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Rules define how each cell behaves and makes decisions at every step of the simulation. Some examples include:</p>
+<ul>
+<li><strong>Movement:</strong> Random walks, contact-inhibited crawling, or chemotaxis toward nutrient sources.</li>
+<li><strong>Feeding &amp; Metabolism:</strong> Extracting energy from the local environment or prey to fuel baseline basal metabolic costs.</li>
+<li><strong>Immune Attacks (Predation):</strong> Immune cells spotting cancer cells upon physical proximity, causing them to lock onto them and destroy them (cell lysis).</li>
+<li><strong>Reproduction (Proliferation):</strong> Dividing into daughter cells when internal energy exceeds a threshold and space is available.</li>
+<li><strong>Cell Death (Apoptosis):</strong> Cell death triggered by starvation (energy dropping below zero), immune destruction, or senescence.</li>
+</ul>
+</div>
+<div id="iterative-scheduling-loop" class="section level3 hasAnchor" number="4.3.4">
+<h3><span class="header-section-number">4.3.4</span> Iterative Scheduling Loop<a href="agent-based-modeling.html#iterative-scheduling-loop" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Time advances in discrete increments (<span class="math inline">\(\Delta t\)</span>). At each time step:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Activation Order:</strong> Living agents are activated. In asynchronous scheduling, the order is randomized at every step to prevent execution order artifacts.</li>
+<li><strong>Action Execution:</strong> Each agent evaluates its local neighborhood, updates its energy, moves, interacts, and potentially reproduces or dies.</li>
+<li><strong>Environmental Update:</strong> Diffusive fields diffuse/decay and renewable resources regenerate.</li>
+<li><strong>State Census:</strong> Macroscopic summary statistics (e.g., total population counts, spatial clustering) are logged for analysis.</li>
+</ol>
+</div>
+</div>
+<div id="hands-on-implementation-walkthrough-tumour-immune-dynamics-in-r-plotly" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Hands-On Implementation Walkthrough: Tumour-Immune Dynamics in R &amp; Plotly<a href="agent-based-modeling.html#hands-on-implementation-walkthrough-tumour-immune-dynamics-in-r-plotly" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In Chapter 1, we introduced the classic <strong>Lotka-Volterra</strong> system to describe predator-prey interactions between cytotoxic immune effector cells (<span class="math inline">\(E\)</span>, predators) and tumour cells (<span class="math inline">\(T\)</span>, prey):
+<span class="math display">\[\frac{dT}{dt} = a\, T - b\, T E, \qquad \frac{dE}{dt} = c\, T E - d\, E\]</span></p>
+<p>In continuous ordinary differential equations (ODEs), populations are assumed to be “well-mixed” and uniformly distributed across continuous space. However, real clinical tumors grow in complex, structured physical microenvironments where space and local biology govern survival:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Spatial Clustering &amp; Nodule Formation:</strong> Tumours do not disperse evenly; they originate as dense, localized nodules surrounded by healthy tissue and vascular beds.</li>
+<li><strong>Contact Inhibition (Volume Exclusion):</strong> Cells require physical room to divide. Even if nutrients are abundant, cells tightly packed in the tumor core cannot proliferate until space opens up at the tumor margin.</li>
+<li><strong>Chemotaxis (Directed Search):</strong> Immune cells do not wander blindly. Instead, they sense chemical gradients (chemokines) secreted by tumour cells, migrating preferentially toward cancer nests.</li>
+<li><strong>T-Cell Exhaustion:</strong> Chronic antigenic stimulation causes cytotoxic T cells to become functionally exhausted, losing their ability to kill or proliferate.</li>
+<li><strong>Therapeutic Rescue (Immunotherapy):</strong> Immune checkpoint inhibitors (such as anti-PD-1 / anti-PD-L1 antibodies) block inhibitory pathways, reinvigorating exhausted T cells and restoring immune control.</li>
+</ol>
+<p>Here, we translate these Lotka-Volterra tumour-immune dynamics into an <strong>Agent-Based Model (ABM)</strong>.</p>
+<blockquote>
+<h3 id="how-to-run-the-models" class="hasAnchor">How to Run the Models<a href="agent-based-modeling.html#how-to-run-the-models" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<ul>
+<li><strong>Live In-Browser Simulator (No Setup Needed):</strong> <a href="agent-based-modeling.html#interactive-tumour-immune-simulator">Jump straight to the interactive <code>webR</code> simulator</a> embedded below to run this exact R model live in your browser, test clinical presets, and adjust parameters mid-simulation.</li>
+<li><strong>Running in R / RStudio:</strong> Run each R code chunk in sequence (or click the green <strong>Run</strong> button at the top-right of each chunk in RStudio) to simulate the tumor microenvironment and generate the figures.</li>
+<li><strong>Interactive Plotly Controls:</strong>
+<ul>
+<li><strong>Hover:</strong> Move your cursor over any cell or line to inspect coordinates, remaining energy, and kill counts.</li>
+<li><strong>Zoom &amp; Pan:</strong> Click and drag across the lattice to zoom into localized cell interactions; double-click anywhere to reset.</li>
+</ul></li>
+</ul>
+</blockquote>
+<div id="model-formulation-and-biological-parameters" class="section level3 hasAnchor" number="4.4.1">
+<h3><span class="header-section-number">4.4.1</span> Model Formulation and Biological Parameters<a href="agent-based-modeling.html#model-formulation-and-biological-parameters" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Our simulated tumor environment contains three interacting components:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Tumour Cells (<span class="math inline">\(T\)</span>, Prey):</strong> The cells start as a tight cluster in the middle of the tissue. They take up nutrients supplied by nearby blood vessels to fuel their basic survival, move into open surrounding areas, and multiply until they run out of room (<em>contact-inhibited growth</em>). If they run out of nutrients and energy (energy drops below zero), they starve and die from <em>necrosis</em>.</li>
+<li><strong>Cytotoxic T Lymphocytes (<span class="math inline">\(E\)</span>, Predators):</strong> These cells patrol the tissue domain. They detect tumor cells via <em>chemotaxis</em> and attack on contact with probability <span class="math inline">\(p_{\text{kill}}\)</span>. Killing a target provides them with energy (target lysis) and triggers them to divide. After sustained killing, T cells reach an <em>exhaustion limit</em>, losing both their ability to kill (cytotoxicity) and their ability to divide (proliferative potential).</li>
+<li><strong>Vascular Nutrient Field (Resource):</strong> A 2D grid representing oxygen and glucose delivery from the capillary microvasculature. Once a tumor cell feeds at a site, the nutrients are depleted and a countdown starts until nearby blood vessels replenish it.</li>
+</ol>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Parameter</th>
+<th align="left">Variable</th>
+<th align="left">Default Value</th>
+<th align="left">Biological Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left"><strong>Tissue Dimensions</strong></td>
+<td align="left"><code>dims</code></td>
+<td align="left"><span class="math inline">\(40 \times 40\)</span></td>
+<td align="left">Lattice size (<span class="math inline">\(1,600\)</span> discrete tissue patches)</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Initial Tumour Burden</strong></td>
+<td align="left"><code>n_tumour</code></td>
+<td align="left"><span class="math inline">\(60\)</span></td>
+<td align="left">Starting size of the central tumor nodule</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Initial Immune Infiltration</strong></td>
+<td align="left"><code>n_tcell</code></td>
+<td align="left"><span class="math inline">\(10\)</span></td>
+<td align="left">Starting density of patrolling cytotoxic T cells</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Nutrient Resupply Time</strong></td>
+<td align="left"><code>resupply_time</code></td>
+<td align="left"><span class="math inline">\(12\)</span></td>
+<td align="left">Steps required for vascular nutrients to replenish</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Tumour Nutrient Energy</strong></td>
+<td align="left"><code>de_tumour</code></td>
+<td align="left"><span class="math inline">\(14\)</span></td>
+<td align="left">Energy gained by a tumour cell from consuming a nutrient patch</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Tumour Proliferation Prob.</strong></td>
+<td align="left"><code>tumour_div</code></td>
+<td align="left"><span class="math inline">\(0.06\)</span></td>
+<td align="left">Probability of cell division per time step (if space is free)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Tumour Motility</strong></td>
+<td align="left"><code>tumour_motility</code></td>
+<td align="left"><span class="math inline">\(0.05\)</span></td>
+<td align="left">Probability of random migration to an empty neighbor</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>T-Cell Lysis Energy Gain</strong></td>
+<td align="left"><code>de_tcell</code></td>
+<td align="left"><span class="math inline">\(12\)</span></td>
+<td align="left">Energy gained by a T cell upon destroying a tumour cell</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Base Cytotoxicity</strong></td>
+<td align="left"><code>p_kill</code></td>
+<td align="left"><span class="math inline">\(0.50\)</span></td>
+<td align="left">Probability of successfully killing a contacted tumour cell</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Clonal Proliferation Prob.</strong></td>
+<td align="left"><code>tcell_prolif</code></td>
+<td align="left"><span class="math inline">\(0.40\)</span></td>
+<td align="left">Probability of T-cell division following a successful kill</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Exhaustion Limit</strong></td>
+<td align="left"><code>exhaustion_limit</code></td>
+<td align="left"><span class="math inline">\(6\)</span></td>
+<td align="left">Total kills before a T cell enters a dysfunctional/exhausted state</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Systemic Recruitment</strong></td>
+<td align="left"><code>recruit</code></td>
+<td align="left"><span class="math inline">\(1.0\)</span></td>
+<td align="left">Rate of fresh T-cell influx from circulation (per 100 tumour cells)</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Chemotactic Bias</strong></td>
+<td align="left"><code>chemotaxis</code></td>
+<td align="left"><span class="math inline">\(0.60\)</span></td>
+<td align="left">Probability of directed migration toward a neighboring tumour cell</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Immunotherapy Flag</strong></td>
+<td align="left"><code>therapy</code></td>
+<td align="left"><code>FALSE</code></td>
+<td align="left">Toggle for checkpoint inhibitor (anti-PD-1) therapy</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Therapy Start Step</strong></td>
+<td align="left"><code>therapy_start</code></td>
+<td align="left"><span class="math inline">\(200\)</span></td>
+<td align="left">Simulation step at which checkpoint inhibitor therapy begins</td>
+</tr>
+<tr class="even">
+<td align="left"><strong>Kill Probability Boost</strong></td>
+<td align="left"><code>therapy_kill_boost</code></td>
+<td align="left"><span class="math inline">\(1.6\times\)</span></td>
+<td align="left">Factor multiplying kill probability when therapy is active</td>
+</tr>
+<tr class="odd">
+<td align="left"><strong>Exhaustion Multiplier</strong></td>
+<td align="left"><code>therapy_exh_mult</code></td>
+<td align="left"><span class="math inline">\(4\times\)</span></td>
+<td align="left">Factor expanding the exhaustion limit when therapy is active</td>
+</tr>
+</tbody>
+</table>
+<hr />
+</div>
+<div id="data-structures-demystified-for-beginners" class="section level3 hasAnchor" number="4.4.2">
+<h3><span class="header-section-number">4.4.2</span> Data Structures: Demystified for Beginners<a href="agent-based-modeling.html#data-structures-demystified-for-beginners" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>If you are new to programming or agent-based modeling in R, two design patterns in our code will make your life much easier:</p>
+<div id="why-we-use-an-r-environment-new.env" class="section level4 hasAnchor" number="4.4.2.1">
+<h4><span class="header-section-number">4.4.2.1</span> 1. Why We Use an R <code>environment</code> (<code>new.env()</code>)<a href="agent-based-modeling.html#why-we-use-an-r-environment-new.env" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>In standard R, when you pass a data frame or list into a function, R creates a duplicate copy in memory whenever you modify it (this is called “copy-on-modify”). In an agent-based model where thousands of cells move, eat, and divide across hundreds of time steps, copying the entire world at every tick would make the simulation extremely slow!</p>
+<p>An R <strong><code>environment</code></strong> (<code>m &lt;- new.env()</code>) acts like a shared notebook or container box. When functions read and update values inside <code>m</code>, they modify the original data directly in place, ensuring our simulation runs at top speed.</p>
+</div>
+<div id="why-we-use-parallel-vectors" class="section level4 hasAnchor" number="4.4.2.2">
+<h4><span class="header-section-number">4.4.2.2</span> 2. Why We Use “Parallel Vectors”<a href="agent-based-modeling.html#why-we-use-parallel-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Instead of creating hundreds of separate complex objects for every individual cell, we store agent attributes in synchronized, simple 1D vectors:</p>
+<ul>
+<li><code>m$x[i]</code> and <code>m$y[i]</code>: the <span class="math inline">\((x, y)\)</span> coordinate of cell <code>i</code>.</li>
+<li><code>m$type[i]</code>: whether cell <code>i</code> is a tumour cell (<code>1</code>) or a T cell (<code>2</code>).</li>
+<li><code>m$energy[i]</code>: the remaining metabolic energy of cell <code>i</code>.</li>
+<li><code>m$kills[i]</code>: how many tumour cells T cell <code>i</code> has eliminated.</li>
+<li><code>m$alive[i]</code>: <code>TRUE</code> if the cell is currently living, <code>FALSE</code> if dead.</li>
+</ul>
+<p>For example, cell number <span class="math inline">\(7\)</span> is described simply by looking at index <span class="math inline">\(7\)</span> across all vectors: its position is <code>(m$x[7], m$y[7])</code> and its energy is <code>m$energy[7]</code>.</p>
+</div>
+<div id="spatial-matrix-for-volume-exclusion" class="section level4 hasAnchor" number="4.4.2.3">
+<h4><span class="header-section-number">4.4.2.3</span> 3. Spatial Matrix for Volume Exclusion<a href="agent-based-modeling.html#spatial-matrix-for-volume-exclusion" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>To enforce <strong>contact inhibition</strong> (at most one tumour cell per site), we maintain a 2D integer matrix <code>m$tum</code>. If coordinate <span class="math inline">\((x, y)\)</span> is empty, <code>m$tum[x, y] == 0</code>. If occupied, it holds the ID number of that tumour cell.</p>
+</div>
+<div id="the-moore-8-neighborhood-periodic-boundary-wrapping" class="section level4 hasAnchor" number="4.4.2.4">
+<h4><span class="header-section-number">4.4.2.4</span> 4. The Moore 8-Neighborhood &amp; Periodic Boundary Wrapping<a href="agent-based-modeling.html#the-moore-8-neighborhood-periodic-boundary-wrapping" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Cells can move or divide into any of their <span class="math inline">\(8\)</span> surrounding neighbors (North, South, East, West, and the 4 diagonals):</p>
+<pre><code>(-1, -1)   ( 0, -1)   ( 1, -1)
+(-1,  0)   [ Cell ]   ( 1,  0)
+(-1,  1)   ( 0,  1)   ( 1,  1)</code></pre>
+<p>To prevent cells from “falling off” the edge of the tissue grid, we use <strong>periodic (toroidal) boundary conditions</strong>: a cell that walks off the right edge wraps around to the left edge, and a cell walking off the top wraps to the bottom. In R’s 1-based indexing, this wrap-around is computed cleanly with the modulo operator:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="agent-based-modeling.html#cb2-1" tabindex="-1"></a>wrapped_x <span class="ot">&lt;-</span> ((current_x <span class="sc">-</span> <span class="dv">1</span> <span class="sc">+</span> dx) <span class="sc">%%</span> grid_width) <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="code-walkthrough" class="section level3 hasAnchor" number="4.4.3">
+<h3><span class="header-section-number">4.4.3</span> Code Walkthrough<a href="agent-based-modeling.html#code-walkthrough" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Let us now build the complete agent-based model step-by-step.</p>
+<div id="step-1-libraries-and-biological-constants" class="section level4 hasAnchor" number="4.4.3.1">
+<h4><span class="header-section-number">4.4.3.1</span> Step 1: Libraries and Biological Constants<a href="agent-based-modeling.html#step-1-libraries-and-biological-constants" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>We load <code>plotly</code> and define our integer identifiers and neighborhood step offsets.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="agent-based-modeling.html#cb3-1" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb3-2"><a href="agent-based-modeling.html#cb3-2" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="agent-based-modeling.html#cb3-3" tabindex="-1"></a><span class="co"># Numerical labels for our cell types </span></span>
+<span id="cb3-4"><a href="agent-based-modeling.html#cb3-4" tabindex="-1"></a>TUMOUR <span class="ot">&lt;-</span> <span class="dv">1</span><span class="dt">L</span>  <span class="co"># 1 represents a tumour cell (prey)</span></span>
+<span id="cb3-5"><a href="agent-based-modeling.html#cb3-5" tabindex="-1"></a>TCELL  <span class="ot">&lt;-</span> <span class="dv">2</span><span class="dt">L</span>  <span class="co"># 2 represents a cytotoxic T lymphocyte (predator)</span></span>
+<span id="cb3-6"><a href="agent-based-modeling.html#cb3-6" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="agent-based-modeling.html#cb3-7" tabindex="-1"></a><span class="co"># Moore 8-neighbourhood coordinate offsets (dx and dy for all 8 surrounding patches)</span></span>
+<span id="cb3-8"><a href="agent-based-modeling.html#cb3-8" tabindex="-1"></a>DX <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>,  <span class="dv">0</span><span class="dt">L</span>,  <span class="dv">1</span><span class="dt">L</span>, <span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>, <span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>, <span class="dv">0</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>)</span>
+<span id="cb3-9"><a href="agent-based-modeling.html#cb3-9" tabindex="-1"></a>DY <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>, <span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>, <span class="sc">-</span><span class="dv">1</span><span class="dt">L</span>,  <span class="dv">0</span><span class="dt">L</span>, <span class="dv">0</span><span class="dt">L</span>,  <span class="dv">1</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>)</span>
+<span id="cb3-10"><a href="agent-based-modeling.html#cb3-10" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="agent-based-modeling.html#cb3-11" tabindex="-1"></a><span class="co"># Bundle default parameters into a clean, reusable list</span></span>
+<span id="cb3-12"><a href="agent-based-modeling.html#cb3-12" tabindex="-1"></a>default_params <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-13"><a href="agent-based-modeling.html#cb3-13" tabindex="-1"></a>  <span class="at">dims               =</span> <span class="dv">40</span>,    <span class="co"># 40x40 spatial lattice (1,600 patches)</span></span>
+<span id="cb3-14"><a href="agent-based-modeling.html#cb3-14" tabindex="-1"></a>  <span class="at">n_tumour           =</span> <span class="dv">60</span>,    <span class="co"># Initial tumour cell count</span></span>
+<span id="cb3-15"><a href="agent-based-modeling.html#cb3-15" tabindex="-1"></a>  <span class="at">n_tcell            =</span> <span class="dv">10</span>,    <span class="co"># Initial patrolling T-cell count</span></span>
+<span id="cb3-16"><a href="agent-based-modeling.html#cb3-16" tabindex="-1"></a>  <span class="at">resupply_time      =</span> <span class="dv">12</span>,    <span class="co"># Steps for depleted nutrient to replenish</span></span>
+<span id="cb3-17"><a href="agent-based-modeling.html#cb3-17" tabindex="-1"></a>  <span class="at">de_tumour          =</span> <span class="dv">14</span>,    <span class="co"># Energy gained by tumour from nutrient</span></span>
+<span id="cb3-18"><a href="agent-based-modeling.html#cb3-18" tabindex="-1"></a>  <span class="at">tumour_div         =</span> <span class="fl">0.06</span>,  <span class="co"># Tumour division probability per step</span></span>
+<span id="cb3-19"><a href="agent-based-modeling.html#cb3-19" tabindex="-1"></a>  <span class="at">tumour_motility    =</span> <span class="fl">0.05</span>,  <span class="co"># Tumour migration probability per step</span></span>
+<span id="cb3-20"><a href="agent-based-modeling.html#cb3-20" tabindex="-1"></a>  <span class="at">de_tcell           =</span> <span class="dv">12</span>,    <span class="co"># Energy gained by T cell per tumour kill</span></span>
+<span id="cb3-21"><a href="agent-based-modeling.html#cb3-21" tabindex="-1"></a>  <span class="at">p_kill             =</span> <span class="fl">0.50</span>,  <span class="co"># Base kill probability on contact</span></span>
+<span id="cb3-22"><a href="agent-based-modeling.html#cb3-22" tabindex="-1"></a>  <span class="at">tcell_prolif       =</span> <span class="fl">0.40</span>,  <span class="co"># Clonal expansion probability after kill</span></span>
+<span id="cb3-23"><a href="agent-based-modeling.html#cb3-23" tabindex="-1"></a>  <span class="at">exhaustion_limit   =</span> <span class="dv">6</span>,     <span class="co"># Kills before T cell becomes exhausted</span></span>
+<span id="cb3-24"><a href="agent-based-modeling.html#cb3-24" tabindex="-1"></a>  <span class="at">recruit            =</span> <span class="fl">1.0</span>,   <span class="co"># T-cell recruitment rate per 100 tumour cells</span></span>
+<span id="cb3-25"><a href="agent-based-modeling.html#cb3-25" tabindex="-1"></a>  <span class="at">chemotaxis         =</span> <span class="fl">0.60</span>,  <span class="co"># Chemotactic bias toward neighbouring tumour</span></span>
+<span id="cb3-26"><a href="agent-based-modeling.html#cb3-26" tabindex="-1"></a>  <span class="at">therapy            =</span> <span class="cn">FALSE</span>, <span class="co"># Checkpoint inhibitor therapy active?</span></span>
+<span id="cb3-27"><a href="agent-based-modeling.html#cb3-27" tabindex="-1"></a>  <span class="at">therapy_start      =</span> <span class="dv">200</span>,   <span class="co"># Step at which therapy is initiated</span></span>
+<span id="cb3-28"><a href="agent-based-modeling.html#cb3-28" tabindex="-1"></a>  <span class="at">therapy_kill_boost =</span> <span class="fl">1.6</span>,   <span class="co"># Multiplier for kill probability under therapy</span></span>
+<span id="cb3-29"><a href="agent-based-modeling.html#cb3-29" tabindex="-1"></a>  <span class="at">therapy_exh_mult   =</span> <span class="dv">4</span>,     <span class="co"># Multiplier for exhaustion limit under therapy</span></span>
+<span id="cb3-30"><a href="agent-based-modeling.html#cb3-30" tabindex="-1"></a>  <span class="at">seed               =</span> <span class="dv">1</span>      <span class="co"># Random seed for reproducible results</span></span>
+<span id="cb3-31"><a href="agent-based-modeling.html#cb3-31" tabindex="-1"></a>)</span></code></pre></div>
+</div>
+<div id="step-2-initializing-the-model-environment" class="section level4 hasAnchor" number="4.4.3.2">
+<h4><span class="header-section-number">4.4.3.2</span> Step 2: Initializing the Model Environment<a href="agent-based-modeling.html#step-2-initializing-the-model-environment" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The <code>initialize_model()</code> function builds the tissue lattice, seeds the central tumor nodule, places patrolling T cells, and sets up the vascular nutrient grid.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="agent-based-modeling.html#cb4-1" tabindex="-1"></a>initialize_model <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">p =</span> default_params) {</span>
+<span id="cb4-2"><a href="agent-based-modeling.html#cb4-2" tabindex="-1"></a>  <span class="fu">set.seed</span>(p<span class="sc">$</span>seed)  <span class="co"># Fix seed for reproducible scientific simulations</span></span>
+<span id="cb4-3"><a href="agent-based-modeling.html#cb4-3" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">new.env</span>()    <span class="co"># Create our mutable simulation environment</span></span>
+<span id="cb4-4"><a href="agent-based-modeling.html#cb4-4" tabindex="-1"></a>  </span>
+<span id="cb4-5"><a href="agent-based-modeling.html#cb4-5" tabindex="-1"></a>  W <span class="ot">&lt;-</span> H <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(p<span class="sc">$</span>dims)</span>
+<span id="cb4-6"><a href="agent-based-modeling.html#cb4-6" tabindex="-1"></a>  m<span class="sc">$</span>W <span class="ot">&lt;-</span> W</span>
+<span id="cb4-7"><a href="agent-based-modeling.html#cb4-7" tabindex="-1"></a>  m<span class="sc">$</span>H <span class="ot">&lt;-</span> H</span>
+<span id="cb4-8"><a href="agent-based-modeling.html#cb4-8" tabindex="-1"></a>  m<span class="sc">$</span>p <span class="ot">&lt;-</span> p</span>
+<span id="cb4-9"><a href="agent-based-modeling.html#cb4-9" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="agent-based-modeling.html#cb4-10" tabindex="-1"></a>  <span class="co"># --- Seed the Central Tumour Nodule ---</span></span>
+<span id="cb4-11"><a href="agent-based-modeling.html#cb4-11" tabindex="-1"></a>  <span class="co"># In vivo tumors originate as compact masses. </span></span>
+<span id="cb4-12"><a href="agent-based-modeling.html#cb4-12" tabindex="-1"></a>  <span class="co"># To mimic this, we calculate each lattice site&#39;s distance from the center, add a small amount of random noise,</span></span>
+<span id="cb4-13"><a href="agent-based-modeling.html#cb4-13" tabindex="-1"></a>  <span class="co"># and pick the nearest sites to form a naturally rounded cluster.</span></span>
+<span id="cb4-14"><a href="agent-based-modeling.html#cb4-14" tabindex="-1"></a>  cx <span class="ot">&lt;-</span> (W <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-15"><a href="agent-based-modeling.html#cb4-15" tabindex="-1"></a>  cy <span class="ot">&lt;-</span> (H <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-16"><a href="agent-based-modeling.html#cb4-16" tabindex="-1"></a>  all_sites <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="fu">seq_len</span>(W), <span class="at">y =</span> <span class="fu">seq_len</span>(H))</span>
+<span id="cb4-17"><a href="agent-based-modeling.html#cb4-17" tabindex="-1"></a>  distances <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((all_sites<span class="sc">$</span>x <span class="sc">-</span> cx)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (all_sites<span class="sc">$</span>y <span class="sc">-</span> cy)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb4-18"><a href="agent-based-modeling.html#cb4-18" tabindex="-1"></a>  ordered_sites <span class="ot">&lt;-</span> all_sites[<span class="fu">order</span>(distances <span class="sc">+</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(all_sites), <span class="dv">0</span>, <span class="fl">0.5</span>)), ]</span>
+<span id="cb4-19"><a href="agent-based-modeling.html#cb4-19" tabindex="-1"></a>  </span>
+<span id="cb4-20"><a href="agent-based-modeling.html#cb4-20" tabindex="-1"></a>  nt <span class="ot">&lt;-</span> <span class="fu">min</span>(p<span class="sc">$</span>n_tumour, W <span class="sc">*</span> H)</span>
+<span id="cb4-21"><a href="agent-based-modeling.html#cb4-21" tabindex="-1"></a>  tx <span class="ot">&lt;-</span> ordered_sites<span class="sc">$</span>x[<span class="fu">seq_len</span>(nt)]</span>
+<span id="cb4-22"><a href="agent-based-modeling.html#cb4-22" tabindex="-1"></a>  ty <span class="ot">&lt;-</span> ordered_sites<span class="sc">$</span>y[<span class="fu">seq_len</span>(nt)]</span>
+<span id="cb4-23"><a href="agent-based-modeling.html#cb4-23" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="agent-based-modeling.html#cb4-24" tabindex="-1"></a>  <span class="co"># --- Seed Patrolling T Cells ---</span></span>
+<span id="cb4-25"><a href="agent-based-modeling.html#cb4-25" tabindex="-1"></a>  <span class="co"># T cells begin scattered randomly across the tissue microenvironment</span></span>
+<span id="cb4-26"><a href="agent-based-modeling.html#cb4-26" tabindex="-1"></a>  ncel <span class="ot">&lt;-</span> p<span class="sc">$</span>n_tcell</span>
+<span id="cb4-27"><a href="agent-based-modeling.html#cb4-27" tabindex="-1"></a>  n_total <span class="ot">&lt;-</span> nt <span class="sc">+</span> ncel</span>
+<span id="cb4-28"><a href="agent-based-modeling.html#cb4-28" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="agent-based-modeling.html#cb4-29" tabindex="-1"></a>  <span class="co"># --- Populate Parallel Attribute Vectors ---</span></span>
+<span id="cb4-30"><a href="agent-based-modeling.html#cb4-30" tabindex="-1"></a>  m<span class="sc">$</span>type   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(TUMOUR, nt), <span class="fu">rep</span>(TCELL, ncel))</span>
+<span id="cb4-31"><a href="agent-based-modeling.html#cb4-31" tabindex="-1"></a>  m<span class="sc">$</span>x      <span class="ot">&lt;-</span> <span class="fu">c</span>(tx, <span class="fu">sample.int</span>(W, ncel, <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb4-32"><a href="agent-based-modeling.html#cb4-32" tabindex="-1"></a>  m<span class="sc">$</span>y      <span class="ot">&lt;-</span> <span class="fu">c</span>(ty, <span class="fu">sample.int</span>(H, ncel, <span class="at">replace =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb4-33"><a href="agent-based-modeling.html#cb4-33" tabindex="-1"></a>  m<span class="sc">$</span>energy <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">c</span>(</span>
+<span id="cb4-34"><a href="agent-based-modeling.html#cb4-34" tabindex="-1"></a>    <span class="fu">sample.int</span>(<span class="dv">2</span> <span class="sc">*</span> p<span class="sc">$</span>de_tumour, nt, <span class="at">replace =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="dv">1</span>,</span>
+<span id="cb4-35"><a href="agent-based-modeling.html#cb4-35" tabindex="-1"></a>    <span class="fu">sample.int</span>(<span class="dv">2</span> <span class="sc">*</span> p<span class="sc">$</span>de_tcell,  ncel, <span class="at">replace =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb4-36"><a href="agent-based-modeling.html#cb4-36" tabindex="-1"></a>  ))</span>
+<span id="cb4-37"><a href="agent-based-modeling.html#cb4-37" tabindex="-1"></a>  m<span class="sc">$</span>kills  <span class="ot">&lt;-</span> <span class="fu">integer</span>(n_total)   <span class="co"># Cumulative kills per agent (tracks exhaustion)</span></span>
+<span id="cb4-38"><a href="agent-based-modeling.html#cb4-38" tabindex="-1"></a>  m<span class="sc">$</span>alive  <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, n_total) <span class="co"># Life status: TRUE = active, FALSE = removed</span></span>
+<span id="cb4-39"><a href="agent-based-modeling.html#cb4-39" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="agent-based-modeling.html#cb4-40" tabindex="-1"></a>  <span class="co"># --- Spatial Matrix (Volume Exclusion) ---</span></span>
+<span id="cb4-41"><a href="agent-based-modeling.html#cb4-41" tabindex="-1"></a>  <span class="co"># Holds the agent ID of the occupying tumour cell, or 0 if vacant</span></span>
+<span id="cb4-42"><a href="agent-based-modeling.html#cb4-42" tabindex="-1"></a>  m<span class="sc">$</span>tum <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span><span class="dt">L</span>, W, H)</span>
+<span id="cb4-43"><a href="agent-based-modeling.html#cb4-43" tabindex="-1"></a>  m<span class="sc">$</span>tum[<span class="fu">cbind</span>(tx, ty)] <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(nt)</span>
+<span id="cb4-44"><a href="agent-based-modeling.html#cb4-44" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="agent-based-modeling.html#cb4-45" tabindex="-1"></a>  <span class="co"># --- Vascular Nutrient Field ---</span></span>
+<span id="cb4-46"><a href="agent-based-modeling.html#cb4-46" tabindex="-1"></a>  <span class="co"># TRUE = nutrient patch available; countdown = remaining steps until replenishment</span></span>
+<span id="cb4-47"><a href="agent-based-modeling.html#cb4-47" tabindex="-1"></a>  m<span class="sc">$</span>fully     <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), W <span class="sc">*</span> H, <span class="at">replace =</span> <span class="cn">TRUE</span>), W, H)</span>
+<span id="cb4-48"><a href="agent-based-modeling.html#cb4-48" tabindex="-1"></a>  m<span class="sc">$</span>countdown <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb4-49"><a href="agent-based-modeling.html#cb4-49" tabindex="-1"></a>    <span class="fu">ifelse</span>(m<span class="sc">$</span>fully, p<span class="sc">$</span>resupply_time, <span class="fu">sample.int</span>(p<span class="sc">$</span>resupply_time, W <span class="sc">*</span> H, <span class="at">replace =</span> <span class="cn">TRUE</span>) <span class="sc">-</span> <span class="dv">1</span><span class="dt">L</span>),</span>
+<span id="cb4-50"><a href="agent-based-modeling.html#cb4-50" tabindex="-1"></a>    W, H</span>
+<span id="cb4-51"><a href="agent-based-modeling.html#cb4-51" tabindex="-1"></a>  )</span>
+<span id="cb4-52"><a href="agent-based-modeling.html#cb4-52" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="agent-based-modeling.html#cb4-53" tabindex="-1"></a>  <span class="co"># History tracking vectors for population time series</span></span>
+<span id="cb4-54"><a href="agent-based-modeling.html#cb4-54" tabindex="-1"></a>  m<span class="sc">$</span>step        <span class="ot">&lt;-</span> <span class="dv">0</span><span class="dt">L</span></span>
+<span id="cb4-55"><a href="agent-based-modeling.html#cb4-55" tabindex="-1"></a>  m<span class="sc">$</span>kill_events <span class="ot">&lt;-</span> <span class="dv">0</span><span class="dt">L</span></span>
+<span id="cb4-56"><a href="agent-based-modeling.html#cb4-56" tabindex="-1"></a>  m<span class="sc">$</span>h_step      <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb4-57"><a href="agent-based-modeling.html#cb4-57" tabindex="-1"></a>  m<span class="sc">$</span>h_tumour    <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb4-58"><a href="agent-based-modeling.html#cb4-58" tabindex="-1"></a>  m<span class="sc">$</span>h_active    <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb4-59"><a href="agent-based-modeling.html#cb4-59" tabindex="-1"></a>  m<span class="sc">$</span>h_exhausted <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb4-60"><a href="agent-based-modeling.html#cb4-60" tabindex="-1"></a>  m<span class="sc">$</span>h_nutrient  <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="dv">0</span>)</span>
+<span id="cb4-61"><a href="agent-based-modeling.html#cb4-61" tabindex="-1"></a>  </span>
+<span id="cb4-62"><a href="agent-based-modeling.html#cb4-62" tabindex="-1"></a>  <span class="fu">record</span>(m)  <span class="co"># Take initial census</span></span>
+<span id="cb4-63"><a href="agent-based-modeling.html#cb4-63" tabindex="-1"></a>  m</span>
+<span id="cb4-64"><a href="agent-based-modeling.html#cb4-64" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="step-3-helper-functions-adding-removing-and-finding-neighbors" class="section level4 hasAnchor" number="4.4.3.3">
+<h4><span class="header-section-number">4.4.3.3</span> Step 3: Helper Functions (Adding, Removing, and Finding Neighbors)<a href="agent-based-modeling.html#step-3-helper-functions-adding-removing-and-finding-neighbors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>These concise helper functions manage agent lifecycle changes, boundary math, and therapy state.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="agent-based-modeling.html#cb5-1" tabindex="-1"></a><span class="co"># Check whether checkpoint inhibitor therapy is active at the current step</span></span>
+<span id="cb5-2"><a href="agent-based-modeling.html#cb5-2" tabindex="-1"></a>therapy_on <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb5-3"><a href="agent-based-modeling.html#cb5-3" tabindex="-1"></a>  m<span class="sc">$</span>p<span class="sc">$</span>therapy <span class="sc">&amp;&amp;</span> m<span class="sc">$</span>step <span class="sc">&gt;=</span> m<span class="sc">$</span>p<span class="sc">$</span>therapy_start</span>
+<span id="cb5-4"><a href="agent-based-modeling.html#cb5-4" tabindex="-1"></a>}</span>
+<span id="cb5-5"><a href="agent-based-modeling.html#cb5-5" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="agent-based-modeling.html#cb5-6" tabindex="-1"></a><span class="co"># Dynamic exhaustion threshold (expanded when immunotherapy is active)</span></span>
+<span id="cb5-7"><a href="agent-based-modeling.html#cb5-7" tabindex="-1"></a>exh_limit <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb5-8"><a href="agent-based-modeling.html#cb5-8" tabindex="-1"></a>  m<span class="sc">$</span>p<span class="sc">$</span>exhaustion_limit <span class="sc">*</span> (<span class="cf">if</span> (<span class="fu">therapy_on</span>(m)) m<span class="sc">$</span>p<span class="sc">$</span>therapy_exh_mult <span class="cf">else</span> <span class="dv">1</span>)</span>
+<span id="cb5-9"><a href="agent-based-modeling.html#cb5-9" tabindex="-1"></a>}</span>
+<span id="cb5-10"><a href="agent-based-modeling.html#cb5-10" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="agent-based-modeling.html#cb5-11" tabindex="-1"></a><span class="co"># Dynamic kill probability (boosted when immunotherapy is active)</span></span>
+<span id="cb5-12"><a href="agent-based-modeling.html#cb5-12" tabindex="-1"></a>kill_prob <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb5-13"><a href="agent-based-modeling.html#cb5-13" tabindex="-1"></a>  <span class="fu">min</span>(<span class="fl">1.0</span>, m<span class="sc">$</span>p<span class="sc">$</span>p_kill <span class="sc">*</span> (<span class="cf">if</span> (<span class="fu">therapy_on</span>(m)) m<span class="sc">$</span>p<span class="sc">$</span>therapy_kill_boost <span class="cf">else</span> <span class="dv">1</span>))</span>
+<span id="cb5-14"><a href="agent-based-modeling.html#cb5-14" tabindex="-1"></a>}</span>
+<span id="cb5-15"><a href="agent-based-modeling.html#cb5-15" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="agent-based-modeling.html#cb5-16" tabindex="-1"></a><span class="co"># Add a newborn daughter cell or newly recruited T cell to our parallel vectors</span></span>
+<span id="cb5-17"><a href="agent-based-modeling.html#cb5-17" tabindex="-1"></a>add_agent <span class="ot">&lt;-</span> <span class="cf">function</span>(m, type, x, y, energy, <span class="at">kills =</span> <span class="dv">0</span><span class="dt">L</span>) {</span>
+<span id="cb5-18"><a href="agent-based-modeling.html#cb5-18" tabindex="-1"></a>  m<span class="sc">$</span>type   <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>type, type)</span>
+<span id="cb5-19"><a href="agent-based-modeling.html#cb5-19" tabindex="-1"></a>  m<span class="sc">$</span>x      <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>x, x)</span>
+<span id="cb5-20"><a href="agent-based-modeling.html#cb5-20" tabindex="-1"></a>  m<span class="sc">$</span>y      <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>y, y)</span>
+<span id="cb5-21"><a href="agent-based-modeling.html#cb5-21" tabindex="-1"></a>  m<span class="sc">$</span>energy <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>energy, energy)</span>
+<span id="cb5-22"><a href="agent-based-modeling.html#cb5-22" tabindex="-1"></a>  m<span class="sc">$</span>kills  <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>kills, kills)</span>
+<span id="cb5-23"><a href="agent-based-modeling.html#cb5-23" tabindex="-1"></a>  m<span class="sc">$</span>alive  <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>alive, <span class="cn">TRUE</span>)</span>
+<span id="cb5-24"><a href="agent-based-modeling.html#cb5-24" tabindex="-1"></a>  new_id   <span class="ot">&lt;-</span> <span class="fu">length</span>(m<span class="sc">$</span>alive)</span>
+<span id="cb5-25"><a href="agent-based-modeling.html#cb5-25" tabindex="-1"></a>  <span class="cf">if</span> (type <span class="sc">==</span> TUMOUR) m<span class="sc">$</span>tum[x, y] <span class="ot">&lt;-</span> new_id</span>
+<span id="cb5-26"><a href="agent-based-modeling.html#cb5-26" tabindex="-1"></a>  new_id</span>
+<span id="cb5-27"><a href="agent-based-modeling.html#cb5-27" tabindex="-1"></a>}</span>
+<span id="cb5-28"><a href="agent-based-modeling.html#cb5-28" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="agent-based-modeling.html#cb5-29" tabindex="-1"></a><span class="co"># Mark a cell as dead and clear its coordinate in the spatial matrix</span></span>
+<span id="cb5-30"><a href="agent-based-modeling.html#cb5-30" tabindex="-1"></a>remove_agent <span class="ot">&lt;-</span> <span class="cf">function</span>(m, i) {</span>
+<span id="cb5-31"><a href="agent-based-modeling.html#cb5-31" tabindex="-1"></a>  m<span class="sc">$</span>alive[i] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb5-32"><a href="agent-based-modeling.html#cb5-32" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>type[i] <span class="sc">==</span> TUMOUR) m<span class="sc">$</span>tum[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]] <span class="ot">&lt;-</span> <span class="dv">0</span><span class="dt">L</span></span>
+<span id="cb5-33"><a href="agent-based-modeling.html#cb5-33" tabindex="-1"></a>}</span>
+<span id="cb5-34"><a href="agent-based-modeling.html#cb5-34" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="agent-based-modeling.html#cb5-35" tabindex="-1"></a><span class="co"># Calculate the coordinates of all 8 neighbors with toroidal boundary wrap-around</span></span>
+<span id="cb5-36"><a href="agent-based-modeling.html#cb5-36" tabindex="-1"></a>neighbours <span class="ot">&lt;-</span> <span class="cf">function</span>(m, i) {</span>
+<span id="cb5-37"><a href="agent-based-modeling.html#cb5-37" tabindex="-1"></a>  <span class="fu">list</span>(</span>
+<span id="cb5-38"><a href="agent-based-modeling.html#cb5-38" tabindex="-1"></a>    <span class="at">x =</span> ((m<span class="sc">$</span>x[i] <span class="sc">-</span> <span class="dv">1</span><span class="dt">L</span> <span class="sc">+</span> DX) <span class="sc">%%</span> m<span class="sc">$</span>W) <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span>,</span>
+<span id="cb5-39"><a href="agent-based-modeling.html#cb5-39" tabindex="-1"></a>    <span class="at">y =</span> ((m<span class="sc">$</span>y[i] <span class="sc">-</span> <span class="dv">1</span><span class="dt">L</span> <span class="sc">+</span> DY) <span class="sc">%%</span> m<span class="sc">$</span>H) <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb5-40"><a href="agent-based-modeling.html#cb5-40" tabindex="-1"></a>  )</span>
+<span id="cb5-41"><a href="agent-based-modeling.html#cb5-41" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="step-4-tumour-cell-behavior-rules" class="section level4 hasAnchor" number="4.4.3.4">
+<h4><span class="header-section-number">4.4.3.4</span> Step 4: Tumour Cell Behavior Rules<a href="agent-based-modeling.html#step-4-tumour-cell-behavior-rules" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>At each time step, every living tumour cell follows four biological rules:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Motility:</strong> With probability <code>tumour_motility</code>, it migrates into an unoccupied adjacent patch.</p></li>
+<li><p><strong>Basal Metabolism:</strong> It consumes <span class="math inline">\(1\)</span> unit of energy. If its energy drops below zero, it undergoes necrotic cell death from starvation.</p></li>
+<li><p><strong>Nutrient Uptake:</strong> If glucose/oxygen is present at its patch, it takes up the nutrient and gains energy (<code>de_tumour</code>).</p></li>
+<li><p><strong>Contact-Inhibited Proliferation:</strong> With probability <code>tumour_div</code>, it divides into an empty adjacent patch, splitting its energy with the daughter cell. If all <span class="math inline">\(8\)</span> neighboring sites are occupied by other cancer cells, division is physically blocked (<em>contact inhibition</em>).</p></li>
+</ol>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="agent-based-modeling.html#cb6-1" tabindex="-1"></a>tumour_step <span class="ot">&lt;-</span> <span class="cf">function</span>(m, i) {</span>
+<span id="cb6-2"><a href="agent-based-modeling.html#cb6-2" tabindex="-1"></a>  p  <span class="ot">&lt;-</span> m<span class="sc">$</span>p</span>
+<span id="cb6-3"><a href="agent-based-modeling.html#cb6-3" tabindex="-1"></a>  nb <span class="ot">&lt;-</span> <span class="fu">neighbours</span>(m, i)</span>
+<span id="cb6-4"><a href="agent-based-modeling.html#cb6-4" tabindex="-1"></a>  </span>
+<span id="cb6-5"><a href="agent-based-modeling.html#cb6-5" tabindex="-1"></a>  <span class="co"># Identify which of the 8 neighbouring lattice sites are unoccupied</span></span>
+<span id="cb6-6"><a href="agent-based-modeling.html#cb6-6" tabindex="-1"></a>  free <span class="ot">&lt;-</span> m<span class="sc">$</span>tum[<span class="fu">cbind</span>(nb<span class="sc">$</span>x, nb<span class="sc">$</span>y)] <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span></span>
+<span id="cb6-7"><a href="agent-based-modeling.html#cb6-7" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="agent-based-modeling.html#cb6-8" tabindex="-1"></a>  <span class="co"># 1. Migration: crawl to an empty neighboring patch</span></span>
+<span id="cb6-9"><a href="agent-based-modeling.html#cb6-9" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(free) <span class="sc">&amp;&amp;</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;</span> p<span class="sc">$</span>tumour_motility) {</span>
+<span id="cb6-10"><a href="agent-based-modeling.html#cb6-10" tabindex="-1"></a>    k <span class="ot">&lt;-</span> <span class="fu">which</span>(free)</span>
+<span id="cb6-11"><a href="agent-based-modeling.html#cb6-11" tabindex="-1"></a>    k <span class="ot">&lt;-</span> k[<span class="fu">sample.int</span>(<span class="fu">length</span>(k), <span class="dv">1</span>)]       <span class="co"># Choose one empty neighbor at random</span></span>
+<span id="cb6-12"><a href="agent-based-modeling.html#cb6-12" tabindex="-1"></a>    m<span class="sc">$</span>tum[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]] <span class="ot">&lt;-</span> <span class="dv">0</span><span class="dt">L</span>            <span class="co"># Clear old position</span></span>
+<span id="cb6-13"><a href="agent-based-modeling.html#cb6-13" tabindex="-1"></a>    m<span class="sc">$</span>x[i] <span class="ot">&lt;-</span> nb<span class="sc">$</span>x[k]; m<span class="sc">$</span>y[i] <span class="ot">&lt;-</span> nb<span class="sc">$</span>y[k]   <span class="co"># Update coordinates</span></span>
+<span id="cb6-14"><a href="agent-based-modeling.html#cb6-14" tabindex="-1"></a>    m<span class="sc">$</span>tum[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]] <span class="ot">&lt;-</span> i             <span class="co"># Register new position</span></span>
+<span id="cb6-15"><a href="agent-based-modeling.html#cb6-15" tabindex="-1"></a>    </span>
+<span id="cb6-16"><a href="agent-based-modeling.html#cb6-16" tabindex="-1"></a>    <span class="co"># Re-evaluate empty neighbors after moving</span></span>
+<span id="cb6-17"><a href="agent-based-modeling.html#cb6-17" tabindex="-1"></a>    nb <span class="ot">&lt;-</span> <span class="fu">neighbours</span>(m, i)</span>
+<span id="cb6-18"><a href="agent-based-modeling.html#cb6-18" tabindex="-1"></a>    free <span class="ot">&lt;-</span> m<span class="sc">$</span>tum[<span class="fu">cbind</span>(nb<span class="sc">$</span>x, nb<span class="sc">$</span>y)] <span class="sc">==</span> <span class="dv">0</span><span class="dt">L</span></span>
+<span id="cb6-19"><a href="agent-based-modeling.html#cb6-19" tabindex="-1"></a>  }</span>
+<span id="cb6-20"><a href="agent-based-modeling.html#cb6-20" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="agent-based-modeling.html#cb6-21" tabindex="-1"></a>  <span class="co"># 2. Basal Metabolism: expend 1 energy unit for survival</span></span>
+<span id="cb6-22"><a href="agent-based-modeling.html#cb6-22" tabindex="-1"></a>  m<span class="sc">$</span>energy[i] <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb6-23"><a href="agent-based-modeling.html#cb6-23" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>energy[i] <span class="sc">&lt;</span> <span class="dv">0</span>) {</span>
+<span id="cb6-24"><a href="agent-based-modeling.html#cb6-24" tabindex="-1"></a>    <span class="fu">remove_agent</span>(m, i)  <span class="co"># Starvation: cell undergoes necrosis</span></span>
+<span id="cb6-25"><a href="agent-based-modeling.html#cb6-25" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">invisible</span>())</span>
+<span id="cb6-26"><a href="agent-based-modeling.html#cb6-26" tabindex="-1"></a>  }</span>
+<span id="cb6-27"><a href="agent-based-modeling.html#cb6-27" tabindex="-1"></a></span>
+<span id="cb6-28"><a href="agent-based-modeling.html#cb6-28" tabindex="-1"></a>  <span class="co"># 3. Nutrient Uptake: feed on vascular glucose/oxygen</span></span>
+<span id="cb6-29"><a href="agent-based-modeling.html#cb6-29" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>fully[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]]) {</span>
+<span id="cb6-30"><a href="agent-based-modeling.html#cb6-30" tabindex="-1"></a>    m<span class="sc">$</span>energy[i] <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">+</span> p<span class="sc">$</span>de_tumour</span>
+<span id="cb6-31"><a href="agent-based-modeling.html#cb6-31" tabindex="-1"></a>    m<span class="sc">$</span>fully[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]] <span class="ot">&lt;-</span> <span class="cn">FALSE</span>  <span class="co"># Nutrient patch is now depleted</span></span>
+<span id="cb6-32"><a href="agent-based-modeling.html#cb6-32" tabindex="-1"></a>  }</span>
+<span id="cb6-33"><a href="agent-based-modeling.html#cb6-33" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="agent-based-modeling.html#cb6-34" tabindex="-1"></a>  <span class="co"># 4. Proliferation: divide into a free neighboring site (contact-inhibited)</span></span>
+<span id="cb6-35"><a href="agent-based-modeling.html#cb6-35" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(free) <span class="sc">&amp;&amp;</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;=</span> p<span class="sc">$</span>tumour_div) {</span>
+<span id="cb6-36"><a href="agent-based-modeling.html#cb6-36" tabindex="-1"></a>    k <span class="ot">&lt;-</span> <span class="fu">which</span>(free)</span>
+<span id="cb6-37"><a href="agent-based-modeling.html#cb6-37" tabindex="-1"></a>    k <span class="ot">&lt;-</span> k[<span class="fu">sample.int</span>(<span class="fu">length</span>(k), <span class="dv">1</span>)]</span>
+<span id="cb6-38"><a href="agent-based-modeling.html#cb6-38" tabindex="-1"></a>    m<span class="sc">$</span>energy[i] <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">/</span> <span class="dv">2</span>  <span class="co"># Parent divides energy equally with daughter cell</span></span>
+<span id="cb6-39"><a href="agent-based-modeling.html#cb6-39" tabindex="-1"></a>    <span class="fu">add_agent</span>(m, TUMOUR, nb<span class="sc">$</span>x[k], nb<span class="sc">$</span>y[k], m<span class="sc">$</span>energy[i])</span>
+<span id="cb6-40"><a href="agent-based-modeling.html#cb6-40" tabindex="-1"></a>  }</span>
+<span id="cb6-41"><a href="agent-based-modeling.html#cb6-41" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="step-5-cytotoxic-t-cell-behavior-rules" class="section level4 hasAnchor" number="4.4.3.5">
+<h4><span class="header-section-number">4.4.3.5</span> Step 5: Cytotoxic T Cell Behavior Rules<a href="agent-based-modeling.html#step-5-cytotoxic-t-cell-behavior-rules" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Each living T cell acts as a patrolling predator:</p>
+<ol style="list-style-type: decimal">
+<li><p><strong>Chemotaxis &amp; Movement:</strong> The T cell evaluates its <span class="math inline">\(8\)</span> neighboring patches. If any neighbor holds a tumour cell, it steps toward it with probability <code>chemotaxis</code> (chemokine gradient guidance); otherwise, it performs a random walk step.</p></li>
+<li><p><strong>Metabolism &amp; Finite Lifespan:</strong> The T cell loses <span class="math inline">\(1\)</span> energy unit per step. If energy drops below zero, it dies of senescence.</p></li>
+<li><p><strong>Exhaustion Check:</strong> If the T cell’s cumulative kill count reaches <code>exhaustion_limit</code>, it becomes <strong>exhausted</strong>: it remains physically present in the tissue but can no longer attack or proliferate.</p></li>
+<li><p><strong>Contact Cytotoxicity:</strong> If active (non-exhausted) and sharing a patch with a tumour cell, it attacks with probability <code>kill_prob</code>, destroying the tumour cell (cell lysis), gaining energy (<code>de_tcell</code>), and logging a kill.</p></li>
+<li><p><strong>Clonal Expansion:</strong> Following a kill, with probability <code>tcell_prolif</code>, the T cell divides into two active daughter T cells.</p></li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="agent-based-modeling.html#cb7-1" tabindex="-1"></a>tcell_step <span class="ot">&lt;-</span> <span class="cf">function</span>(m, i) {</span>
+<span id="cb7-2"><a href="agent-based-modeling.html#cb7-2" tabindex="-1"></a>  p  <span class="ot">&lt;-</span> m<span class="sc">$</span>p</span>
+<span id="cb7-3"><a href="agent-based-modeling.html#cb7-3" tabindex="-1"></a>  nb <span class="ot">&lt;-</span> <span class="fu">neighbours</span>(m, i)</span>
+<span id="cb7-4"><a href="agent-based-modeling.html#cb7-4" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="agent-based-modeling.html#cb7-5" tabindex="-1"></a>  <span class="co"># 1. Chemotaxis: sense nearby tumour cells and step toward them</span></span>
+<span id="cb7-6"><a href="agent-based-modeling.html#cb7-6" tabindex="-1"></a>  nearby_tumours <span class="ot">&lt;-</span> <span class="fu">which</span>(m<span class="sc">$</span>tum[<span class="fu">cbind</span>(nb<span class="sc">$</span>x, nb<span class="sc">$</span>y)] <span class="sc">&gt;</span> <span class="dv">0</span><span class="dt">L</span>)</span>
+<span id="cb7-7"><a href="agent-based-modeling.html#cb7-7" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">length</span>(nearby_tumours) <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;</span> p<span class="sc">$</span>chemotaxis) {</span>
+<span id="cb7-8"><a href="agent-based-modeling.html#cb7-8" tabindex="-1"></a>    nearby_tumours[<span class="fu">sample.int</span>(<span class="fu">length</span>(nearby_tumours), <span class="dv">1</span>)]  <span class="co"># Directed step toward tumor</span></span>
+<span id="cb7-9"><a href="agent-based-modeling.html#cb7-9" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb7-10"><a href="agent-based-modeling.html#cb7-10" tabindex="-1"></a>    <span class="fu">sample.int</span>(<span class="dv">8</span><span class="dt">L</span>, <span class="dv">1</span>)                                      <span class="co"># Random exploration step</span></span>
+<span id="cb7-11"><a href="agent-based-modeling.html#cb7-11" tabindex="-1"></a>  }</span>
+<span id="cb7-12"><a href="agent-based-modeling.html#cb7-12" tabindex="-1"></a>  m<span class="sc">$</span>x[i] <span class="ot">&lt;-</span> nb<span class="sc">$</span>x[k]</span>
+<span id="cb7-13"><a href="agent-based-modeling.html#cb7-13" tabindex="-1"></a>  m<span class="sc">$</span>y[i] <span class="ot">&lt;-</span> nb<span class="sc">$</span>y[k]</span>
+<span id="cb7-14"><a href="agent-based-modeling.html#cb7-14" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="agent-based-modeling.html#cb7-15" tabindex="-1"></a>  <span class="co"># 2. Metabolism &amp; Natural Lifespan</span></span>
+<span id="cb7-16"><a href="agent-based-modeling.html#cb7-16" tabindex="-1"></a>  m<span class="sc">$</span>energy[i] <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb7-17"><a href="agent-based-modeling.html#cb7-17" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>energy[i] <span class="sc">&lt;</span> <span class="dv">0</span>) {</span>
+<span id="cb7-18"><a href="agent-based-modeling.html#cb7-18" tabindex="-1"></a>    <span class="fu">remove_agent</span>(m, i)  <span class="co"># T cell dies of natural senescence</span></span>
+<span id="cb7-19"><a href="agent-based-modeling.html#cb7-19" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">invisible</span>())</span>
+<span id="cb7-20"><a href="agent-based-modeling.html#cb7-20" tabindex="-1"></a>  }</span>
+<span id="cb7-21"><a href="agent-based-modeling.html#cb7-21" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="agent-based-modeling.html#cb7-22" tabindex="-1"></a>  <span class="co"># 3. Exhaustion Check: exhausted T cells cannot kill or proliferate</span></span>
+<span id="cb7-23"><a href="agent-based-modeling.html#cb7-23" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>kills[i] <span class="sc">&gt;=</span> <span class="fu">exh_limit</span>(m)) {</span>
+<span id="cb7-24"><a href="agent-based-modeling.html#cb7-24" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">invisible</span>())</span>
+<span id="cb7-25"><a href="agent-based-modeling.html#cb7-25" tabindex="-1"></a>  }</span>
+<span id="cb7-26"><a href="agent-based-modeling.html#cb7-26" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="agent-based-modeling.html#cb7-27" tabindex="-1"></a>  <span class="co"># 4. Contact Cytotoxicity: attack tumour cell at current site</span></span>
+<span id="cb7-28"><a href="agent-based-modeling.html#cb7-28" tabindex="-1"></a>  target <span class="ot">&lt;-</span> m<span class="sc">$</span>tum[m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i]]</span>
+<span id="cb7-29"><a href="agent-based-modeling.html#cb7-29" tabindex="-1"></a>  <span class="cf">if</span> (target <span class="sc">&gt;</span> <span class="dv">0</span><span class="dt">L</span> <span class="sc">&amp;&amp;</span> <span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;=</span> <span class="fu">kill_prob</span>(m)) {</span>
+<span id="cb7-30"><a href="agent-based-modeling.html#cb7-30" tabindex="-1"></a>    <span class="fu">remove_agent</span>(m, target)               <span class="co"># Lyse the tumour cell</span></span>
+<span id="cb7-31"><a href="agent-based-modeling.html#cb7-31" tabindex="-1"></a>    m<span class="sc">$</span>kill_events <span class="ot">&lt;-</span> m<span class="sc">$</span>kill_events <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb7-32"><a href="agent-based-modeling.html#cb7-32" tabindex="-1"></a>    m<span class="sc">$</span>energy[i]   <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">+</span> p<span class="sc">$</span>de_tcell</span>
+<span id="cb7-33"><a href="agent-based-modeling.html#cb7-33" tabindex="-1"></a>    m<span class="sc">$</span>kills[i]    <span class="ot">&lt;-</span> m<span class="sc">$</span>kills[i] <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb7-34"><a href="agent-based-modeling.html#cb7-34" tabindex="-1"></a></span>
+<span id="cb7-35"><a href="agent-based-modeling.html#cb7-35" tabindex="-1"></a>    <span class="co"># 5. Clonal Proliferation: divide following antigenic stimulation</span></span>
+<span id="cb7-36"><a href="agent-based-modeling.html#cb7-36" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">runif</span>(<span class="dv">1</span>) <span class="sc">&lt;=</span> p<span class="sc">$</span>tcell_prolif) {</span>
+<span id="cb7-37"><a href="agent-based-modeling.html#cb7-37" tabindex="-1"></a>      m<span class="sc">$</span>energy[i] <span class="ot">&lt;-</span> m<span class="sc">$</span>energy[i] <span class="sc">/</span> <span class="dv">2</span>     <span class="co"># Parent splits energy with daughter T cell</span></span>
+<span id="cb7-38"><a href="agent-based-modeling.html#cb7-38" tabindex="-1"></a>      <span class="fu">add_agent</span>(m, TCELL, m<span class="sc">$</span>x[i], m<span class="sc">$</span>y[i], m<span class="sc">$</span>energy[i], m<span class="sc">$</span>kills[i])</span>
+<span id="cb7-39"><a href="agent-based-modeling.html#cb7-39" tabindex="-1"></a>    }</span>
+<span id="cb7-40"><a href="agent-based-modeling.html#cb7-40" tabindex="-1"></a>  }</span>
+<span id="cb7-41"><a href="agent-based-modeling.html#cb7-41" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="step-6-environmental-regeneration-and-systemic-recruitment" class="section level4 hasAnchor" number="4.4.3.6">
+<h4><span class="header-section-number">4.4.3.6</span> Step 6: Environmental Regeneration and Systemic Recruitment<a href="agent-based-modeling.html#step-6-environmental-regeneration-and-systemic-recruitment" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Between cellular actions, vascular nutrients replenish and new immune cells enter the tissue from systemic circulation in proportion to tumour antigen load:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="agent-based-modeling.html#cb8-1" tabindex="-1"></a><span class="co"># Nutrient Regrowth: Depleted vascular patches count down and replenish</span></span>
+<span id="cb8-2"><a href="agent-based-modeling.html#cb8-2" tabindex="-1"></a>nutrient_step <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb8-3"><a href="agent-based-modeling.html#cb8-3" tabindex="-1"></a>  R <span class="ot">&lt;-</span> m<span class="sc">$</span>p<span class="sc">$</span>resupply_time</span>
+<span id="cb8-4"><a href="agent-based-modeling.html#cb8-4" tabindex="-1"></a>  growing <span class="ot">&lt;-</span> <span class="sc">!</span>m<span class="sc">$</span>fully</span>
+<span id="cb8-5"><a href="agent-based-modeling.html#cb8-5" tabindex="-1"></a>  ready   <span class="ot">&lt;-</span> growing <span class="sc">&amp;</span> m<span class="sc">$</span>countdown <span class="sc">&lt;=</span> <span class="dv">0</span></span>
+<span id="cb8-6"><a href="agent-based-modeling.html#cb8-6" tabindex="-1"></a>  m<span class="sc">$</span>fully[ready]     <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb8-7"><a href="agent-based-modeling.html#cb8-7" tabindex="-1"></a>  m<span class="sc">$</span>countdown[ready] <span class="ot">&lt;-</span> R</span>
+<span id="cb8-8"><a href="agent-based-modeling.html#cb8-8" tabindex="-1"></a>  dec <span class="ot">&lt;-</span> growing <span class="sc">&amp;</span> <span class="sc">!</span>ready</span>
+<span id="cb8-9"><a href="agent-based-modeling.html#cb8-9" tabindex="-1"></a>  m<span class="sc">$</span>countdown[dec]   <span class="ot">&lt;-</span> m<span class="sc">$</span>countdown[dec] <span class="sc">-</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb8-10"><a href="agent-based-modeling.html#cb8-10" tabindex="-1"></a>}</span>
+<span id="cb8-11"><a href="agent-based-modeling.html#cb8-11" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="agent-based-modeling.html#cb8-12" tabindex="-1"></a><span class="co"># Systemic T-Cell Recruitment:</span></span>
+<span id="cb8-13"><a href="agent-based-modeling.html#cb8-13" tabindex="-1"></a><span class="co"># Bloodborne T cells extravasate into tissue at a rate proportional to tumour antigen load.</span></span>
+<span id="cb8-14"><a href="agent-based-modeling.html#cb8-14" tabindex="-1"></a><span class="co"># The number of new cells arriving each step is sampled from a Poisson distribution.</span></span>
+<span id="cb8-15"><a href="agent-based-modeling.html#cb8-15" tabindex="-1"></a>recruit_tcells <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb8-16"><a href="agent-based-modeling.html#cb8-16" tabindex="-1"></a>  n_tum <span class="ot">&lt;-</span> <span class="fu">sum</span>(m<span class="sc">$</span>alive <span class="sc">&amp;</span> m<span class="sc">$</span>type <span class="sc">==</span> TUMOUR)</span>
+<span id="cb8-17"><a href="agent-based-modeling.html#cb8-17" tabindex="-1"></a>  n_new <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">1</span>, m<span class="sc">$</span>p<span class="sc">$</span>recruit <span class="sc">*</span> n_tum <span class="sc">/</span> <span class="dv">100</span>)</span>
+<span id="cb8-18"><a href="agent-based-modeling.html#cb8-18" tabindex="-1"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(n_new)) {</span>
+<span id="cb8-19"><a href="agent-based-modeling.html#cb8-19" tabindex="-1"></a>    <span class="fu">add_agent</span>(</span>
+<span id="cb8-20"><a href="agent-based-modeling.html#cb8-20" tabindex="-1"></a>      m, TCELL,</span>
+<span id="cb8-21"><a href="agent-based-modeling.html#cb8-21" tabindex="-1"></a>      <span class="fu">sample.int</span>(m<span class="sc">$</span>W, <span class="dv">1</span>), <span class="fu">sample.int</span>(m<span class="sc">$</span>H, <span class="dv">1</span>),</span>
+<span id="cb8-22"><a href="agent-based-modeling.html#cb8-22" tabindex="-1"></a>      <span class="fu">sample.int</span>(<span class="dv">2</span> <span class="sc">*</span> m<span class="sc">$</span>p<span class="sc">$</span>de_tcell, <span class="dv">1</span>) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb8-23"><a href="agent-based-modeling.html#cb8-23" tabindex="-1"></a>    )</span>
+<span id="cb8-24"><a href="agent-based-modeling.html#cb8-24" tabindex="-1"></a>  }</span>
+<span id="cb8-25"><a href="agent-based-modeling.html#cb8-25" tabindex="-1"></a>}</span>
+<span id="cb8-26"><a href="agent-based-modeling.html#cb8-26" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="agent-based-modeling.html#cb8-27" tabindex="-1"></a><span class="co"># Census function: tallies active, exhausted, and tumour populations</span></span>
+<span id="cb8-28"><a href="agent-based-modeling.html#cb8-28" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb8-29"><a href="agent-based-modeling.html#cb8-29" tabindex="-1"></a>  a   <span class="ot">&lt;-</span> m<span class="sc">$</span>alive</span>
+<span id="cb8-30"><a href="agent-based-modeling.html#cb8-30" tabindex="-1"></a>  tc  <span class="ot">&lt;-</span> a <span class="sc">&amp;</span> m<span class="sc">$</span>type <span class="sc">==</span> TCELL</span>
+<span id="cb8-31"><a href="agent-based-modeling.html#cb8-31" tabindex="-1"></a>  exh <span class="ot">&lt;-</span> tc <span class="sc">&amp;</span> (m<span class="sc">$</span>kills <span class="sc">&gt;=</span> <span class="fu">exh_limit</span>(m))</span>
+<span id="cb8-32"><a href="agent-based-modeling.html#cb8-32" tabindex="-1"></a>  <span class="fu">c</span>(</span>
+<span id="cb8-33"><a href="agent-based-modeling.html#cb8-33" tabindex="-1"></a>    <span class="at">tumour    =</span> <span class="fu">sum</span>(a <span class="sc">&amp;</span> m<span class="sc">$</span>type <span class="sc">==</span> TUMOUR),</span>
+<span id="cb8-34"><a href="agent-based-modeling.html#cb8-34" tabindex="-1"></a>    <span class="at">active    =</span> <span class="fu">sum</span>(tc <span class="sc">&amp;</span> <span class="sc">!</span>exh),</span>
+<span id="cb8-35"><a href="agent-based-modeling.html#cb8-35" tabindex="-1"></a>    <span class="at">exhausted =</span> <span class="fu">sum</span>(exh),</span>
+<span id="cb8-36"><a href="agent-based-modeling.html#cb8-36" tabindex="-1"></a>    <span class="at">nutrient  =</span> <span class="fu">sum</span>(m<span class="sc">$</span>fully)</span>
+<span id="cb8-37"><a href="agent-based-modeling.html#cb8-37" tabindex="-1"></a>  )</span>
+<span id="cb8-38"><a href="agent-based-modeling.html#cb8-38" tabindex="-1"></a>}</span>
+<span id="cb8-39"><a href="agent-based-modeling.html#cb8-39" tabindex="-1"></a></span>
+<span id="cb8-40"><a href="agent-based-modeling.html#cb8-40" tabindex="-1"></a><span class="co"># History logger for time-series trajectories</span></span>
+<span id="cb8-41"><a href="agent-based-modeling.html#cb8-41" tabindex="-1"></a>record <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb8-42"><a href="agent-based-modeling.html#cb8-42" tabindex="-1"></a>  cc <span class="ot">&lt;-</span> <span class="fu">counts</span>(m)</span>
+<span id="cb8-43"><a href="agent-based-modeling.html#cb8-43" tabindex="-1"></a>  m<span class="sc">$</span>h_step      <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>h_step, m<span class="sc">$</span>step)</span>
+<span id="cb8-44"><a href="agent-based-modeling.html#cb8-44" tabindex="-1"></a>  m<span class="sc">$</span>h_tumour    <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>h_tumour, cc[[<span class="st">&quot;tumour&quot;</span>]])</span>
+<span id="cb8-45"><a href="agent-based-modeling.html#cb8-45" tabindex="-1"></a>  m<span class="sc">$</span>h_active    <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>h_active, cc[[<span class="st">&quot;active&quot;</span>]])</span>
+<span id="cb8-46"><a href="agent-based-modeling.html#cb8-46" tabindex="-1"></a>  m<span class="sc">$</span>h_exhausted <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>h_exhausted, cc[[<span class="st">&quot;exhausted&quot;</span>]])</span>
+<span id="cb8-47"><a href="agent-based-modeling.html#cb8-47" tabindex="-1"></a>  m<span class="sc">$</span>h_nutrient  <span class="ot">&lt;-</span> <span class="fu">c</span>(m<span class="sc">$</span>h_nutrient, cc[[<span class="st">&quot;nutrient&quot;</span>]])</span>
+<span id="cb8-48"><a href="agent-based-modeling.html#cb8-48" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="step-7-the-master-scheduling-loop" class="section level4 hasAnchor" number="4.4.3.7">
+<h4><span class="header-section-number">4.4.3.7</span> Step 7: The Master Scheduling Loop<a href="agent-based-modeling.html#step-7-the-master-scheduling-loop" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>At each discrete simulation step (<span class="math inline">\(\Delta t\)</span>), living agents are activated. Notice that we <strong>randomly shuffle the execution order</strong> (<code>sample.int(...)</code>) so that no individual cell receives an unfair “first-move” advantage at every turn:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="agent-based-modeling.html#cb9-1" tabindex="-1"></a>model_step <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb9-2"><a href="agent-based-modeling.html#cb9-2" tabindex="-1"></a>  <span class="co"># Asynchronous random scheduling: shuffle living agent indices</span></span>
+<span id="cb9-3"><a href="agent-based-modeling.html#cb9-3" tabindex="-1"></a>  ids <span class="ot">&lt;-</span> <span class="fu">which</span>(m<span class="sc">$</span>alive)</span>
+<span id="cb9-4"><a href="agent-based-modeling.html#cb9-4" tabindex="-1"></a>  ids <span class="ot">&lt;-</span> ids[<span class="fu">sample.int</span>(<span class="fu">length</span>(ids))]</span>
+<span id="cb9-5"><a href="agent-based-modeling.html#cb9-5" tabindex="-1"></a>  </span>
+<span id="cb9-6"><a href="agent-based-modeling.html#cb9-6" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> ids) {</span>
+<span id="cb9-7"><a href="agent-based-modeling.html#cb9-7" tabindex="-1"></a>    <span class="cf">if</span> (<span class="sc">!</span>m<span class="sc">$</span>alive[i]) <span class="cf">next</span></span>
+<span id="cb9-8"><a href="agent-based-modeling.html#cb9-8" tabindex="-1"></a>    <span class="cf">if</span> (m<span class="sc">$</span>type[i] <span class="sc">==</span> TUMOUR) <span class="fu">tumour_step</span>(m, i) <span class="cf">else</span> <span class="fu">tcell_step</span>(m, i)</span>
+<span id="cb9-9"><a href="agent-based-modeling.html#cb9-9" tabindex="-1"></a>  }</span>
+<span id="cb9-10"><a href="agent-based-modeling.html#cb9-10" tabindex="-1"></a>  </span>
+<span id="cb9-11"><a href="agent-based-modeling.html#cb9-11" tabindex="-1"></a>  <span class="fu">nutrient_step</span>(m)   <span class="co"># Regenerate depleted vascular nutrients</span></span>
+<span id="cb9-12"><a href="agent-based-modeling.html#cb9-12" tabindex="-1"></a>  <span class="fu">recruit_tcells</span>(m)  <span class="co"># Recruit circulating T cells based on tumour antigen load</span></span>
+<span id="cb9-13"><a href="agent-based-modeling.html#cb9-13" tabindex="-1"></a>  m<span class="sc">$</span>step <span class="ot">&lt;-</span> m<span class="sc">$</span>step <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span></span>
+<span id="cb9-14"><a href="agent-based-modeling.html#cb9-14" tabindex="-1"></a>  <span class="fu">record</span>(m)          <span class="co"># Record population census</span></span>
+<span id="cb9-15"><a href="agent-based-modeling.html#cb9-15" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="agent-based-modeling.html#cb9-16" tabindex="-1"></a>  <span class="co"># Housekeeping: periodically prune dead agents from memory so vectors stay compact</span></span>
+<span id="cb9-17"><a href="agent-based-modeling.html#cb9-17" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(m<span class="sc">$</span>alive) <span class="sc">&gt;</span> <span class="dv">4</span> <span class="sc">*</span> <span class="fu">sum</span>(m<span class="sc">$</span>alive) <span class="sc">+</span> <span class="dv">500</span>) {</span>
+<span id="cb9-18"><a href="agent-based-modeling.html#cb9-18" tabindex="-1"></a>    keep <span class="ot">&lt;-</span> m<span class="sc">$</span>alive</span>
+<span id="cb9-19"><a href="agent-based-modeling.html#cb9-19" tabindex="-1"></a>    old_ids <span class="ot">&lt;-</span> <span class="fu">which</span>(keep)</span>
+<span id="cb9-20"><a href="agent-based-modeling.html#cb9-20" tabindex="-1"></a>    <span class="cf">for</span> (v <span class="cf">in</span> <span class="fu">c</span>(<span class="st">&quot;type&quot;</span>, <span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>, <span class="st">&quot;energy&quot;</span>, <span class="st">&quot;kills&quot;</span>, <span class="st">&quot;alive&quot;</span>)) m[[v]] <span class="ot">&lt;-</span> m[[v]][keep]</span>
+<span id="cb9-21"><a href="agent-based-modeling.html#cb9-21" tabindex="-1"></a>    remap <span class="ot">&lt;-</span> <span class="fu">integer</span>(<span class="fu">length</span>(keep))</span>
+<span id="cb9-22"><a href="agent-based-modeling.html#cb9-22" tabindex="-1"></a>    remap[old_ids] <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(old_ids)</span>
+<span id="cb9-23"><a href="agent-based-modeling.html#cb9-23" tabindex="-1"></a>    m<span class="sc">$</span>tum[m<span class="sc">$</span>tum <span class="sc">&gt;</span> <span class="dv">0</span><span class="dt">L</span>] <span class="ot">&lt;-</span> remap[m<span class="sc">$</span>tum[m<span class="sc">$</span>tum <span class="sc">&gt;</span> <span class="dv">0</span><span class="dt">L</span>]]</span>
+<span id="cb9-24"><a href="agent-based-modeling.html#cb9-24" tabindex="-1"></a>  }</span>
+<span id="cb9-25"><a href="agent-based-modeling.html#cb9-25" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="interactive-visualizations-with-plotly" class="section level3 hasAnchor" number="4.4.4">
+<h3><span class="header-section-number">4.4.4</span> Interactive Visualizations with Plotly<a href="agent-based-modeling.html#interactive-visualizations-with-plotly" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="interactive-2d-spatial-lattice-plot_grid" class="section level4 hasAnchor" number="4.4.4.1">
+<h4><span class="header-section-number">4.4.4.1</span> 1. Interactive 2D Spatial Lattice (<code>plot_grid</code>)<a href="agent-based-modeling.html#interactive-2d-spatial-lattice-plot_grid" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>The spatial microenvironment is visualized by layering an interactive heatmap of vascular nutrient availability beneath scatter markers for tumour cells (purple), active T cells (blue), and exhausted T cells (grey).</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="agent-based-modeling.html#cb10-1" tabindex="-1"></a><span class="co"># Color palette for intuitive biological distinction</span></span>
+<span id="cb10-2"><a href="agent-based-modeling.html#cb10-2" tabindex="-1"></a>col_tumour    <span class="ot">&lt;-</span> <span class="st">&quot;#8E2C83&quot;</span>  <span class="co"># Distinct purple for tumour cells</span></span>
+<span id="cb10-3"><a href="agent-based-modeling.html#cb10-3" tabindex="-1"></a>col_active    <span class="ot">&lt;-</span> <span class="st">&quot;#1F77B4&quot;</span>  <span class="co"># Vibrant blue for active cytotoxic T cells</span></span>
+<span id="cb10-4"><a href="agent-based-modeling.html#cb10-4" tabindex="-1"></a>col_exhausted <span class="ot">&lt;-</span> <span class="st">&quot;#8C8C8C&quot;</span>  <span class="co"># Neutral grey for exhausted T cells</span></span>
+<span id="cb10-5"><a href="agent-based-modeling.html#cb10-5" tabindex="-1"></a>col_nutrient  <span class="ot">&lt;-</span> <span class="st">&quot;#C9A227&quot;</span>  <span class="co"># Warm golden amber for vascular nutrient patches</span></span>
+<span id="cb10-6"><a href="agent-based-modeling.html#cb10-6" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="agent-based-modeling.html#cb10-7" tabindex="-1"></a>plot_grid <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb10-8"><a href="agent-based-modeling.html#cb10-8" tabindex="-1"></a>  W <span class="ot">&lt;-</span> m<span class="sc">$</span>W; H <span class="ot">&lt;-</span> m<span class="sc">$</span>H; R <span class="ot">&lt;-</span> m<span class="sc">$</span>p<span class="sc">$</span>resupply_time</span>
+<span id="cb10-9"><a href="agent-based-modeling.html#cb10-9" tabindex="-1"></a>  level <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(m<span class="sc">$</span>fully, <span class="dv">1</span>, <span class="dv">1</span> <span class="sc">-</span> m<span class="sc">$</span>countdown <span class="sc">/</span> R)</span>
+<span id="cb10-10"><a href="agent-based-modeling.html#cb10-10" tabindex="-1"></a>  lim <span class="ot">&lt;-</span> <span class="fu">exh_limit</span>(m)</span>
+<span id="cb10-11"><a href="agent-based-modeling.html#cb10-11" tabindex="-1"></a>  tu  <span class="ot">&lt;-</span> <span class="fu">which</span>(m<span class="sc">$</span>alive <span class="sc">&amp;</span> m<span class="sc">$</span>type <span class="sc">==</span> TUMOUR)</span>
+<span id="cb10-12"><a href="agent-based-modeling.html#cb10-12" tabindex="-1"></a>  tc  <span class="ot">&lt;-</span> <span class="fu">which</span>(m<span class="sc">$</span>alive <span class="sc">&amp;</span> m<span class="sc">$</span>type <span class="sc">==</span> TCELL)</span>
+<span id="cb10-13"><a href="agent-based-modeling.html#cb10-13" tabindex="-1"></a>  ex  <span class="ot">&lt;-</span> tc[m<span class="sc">$</span>kills[tc] <span class="sc">&gt;=</span> lim]</span>
+<span id="cb10-14"><a href="agent-based-modeling.html#cb10-14" tabindex="-1"></a>  ac  <span class="ot">&lt;-</span> tc[m<span class="sc">$</span>kills[tc] <span class="sc">&lt;</span> lim]</span>
+<span id="cb10-15"><a href="agent-based-modeling.html#cb10-15" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="agent-based-modeling.html#cb10-16" tabindex="-1"></a>  <span class="co"># Background heatmap: vascular nutrient replenishment level</span></span>
+<span id="cb10-17"><a href="agent-based-modeling.html#cb10-17" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-18"><a href="agent-based-modeling.html#cb10-18" tabindex="-1"></a>    <span class="fu">add_heatmap</span>(</span>
+<span id="cb10-19"><a href="agent-based-modeling.html#cb10-19" tabindex="-1"></a>      <span class="at">x =</span> <span class="fu">seq_len</span>(W), <span class="at">y =</span> <span class="fu">seq_len</span>(H), <span class="at">z =</span> <span class="fu">t</span>(level),</span>
+<span id="cb10-20"><a href="agent-based-modeling.html#cb10-20" tabindex="-1"></a>      <span class="at">zmin =</span> <span class="dv">0</span>, <span class="at">zmax =</span> <span class="dv">1</span>, <span class="at">showscale =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-21"><a href="agent-based-modeling.html#cb10-21" tabindex="-1"></a>      <span class="at">colorscale =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="st">&quot;#5A3A2E&quot;</span>), <span class="fu">c</span>(<span class="dv">1</span>, <span class="st">&quot;#F3DCD4&quot;</span>)),</span>
+<span id="cb10-22"><a href="agent-based-modeling.html#cb10-22" tabindex="-1"></a>      <span class="at">hovertemplate =</span> <span class="st">&quot;site (%{x}, %{y})&lt;br&gt;nutrient resupplied: %{z:.0%}&lt;extra&gt;&lt;/extra&gt;&quot;</span></span>
+<span id="cb10-23"><a href="agent-based-modeling.html#cb10-23" tabindex="-1"></a>    )</span>
+<span id="cb10-24"><a href="agent-based-modeling.html#cb10-24" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="agent-based-modeling.html#cb10-25" tabindex="-1"></a>  <span class="co"># Scatter overlay: Tumour cells</span></span>
+<span id="cb10-26"><a href="agent-based-modeling.html#cb10-26" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(tu) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb10-27"><a href="agent-based-modeling.html#cb10-27" tabindex="-1"></a>    p <span class="ot">&lt;-</span> p <span class="sc">|&gt;</span> <span class="fu">add_markers</span>(</span>
+<span id="cb10-28"><a href="agent-based-modeling.html#cb10-28" tabindex="-1"></a>      <span class="at">x =</span> m<span class="sc">$</span>x[tu], <span class="at">y =</span> m<span class="sc">$</span>y[tu], <span class="at">name =</span> <span class="st">&quot;Tumour cells&quot;</span>,</span>
+<span id="cb10-29"><a href="agent-based-modeling.html#cb10-29" tabindex="-1"></a>      <span class="at">marker =</span> <span class="fu">list</span>(<span class="at">symbol =</span> <span class="st">&quot;circle&quot;</span>, <span class="at">size =</span> <span class="dv">7</span>, <span class="at">color =</span> col_tumour,</span>
+<span id="cb10-30"><a href="agent-based-modeling.html#cb10-30" tabindex="-1"></a>                    <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">width =</span> <span class="fl">0.5</span>)),</span>
+<span id="cb10-31"><a href="agent-based-modeling.html#cb10-31" tabindex="-1"></a>      <span class="at">text =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Tumour cell&lt;br&gt;energy: %.1f&quot;</span>, m<span class="sc">$</span>energy[tu]),</span>
+<span id="cb10-32"><a href="agent-based-modeling.html#cb10-32" tabindex="-1"></a>      <span class="at">hoverinfo =</span> <span class="st">&quot;text&quot;</span></span>
+<span id="cb10-33"><a href="agent-based-modeling.html#cb10-33" tabindex="-1"></a>    )</span>
+<span id="cb10-34"><a href="agent-based-modeling.html#cb10-34" tabindex="-1"></a>  }</span>
+<span id="cb10-35"><a href="agent-based-modeling.html#cb10-35" tabindex="-1"></a>  </span>
+<span id="cb10-36"><a href="agent-based-modeling.html#cb10-36" tabindex="-1"></a>  <span class="co"># Scatter overlay: Active Cytotoxic T cells</span></span>
+<span id="cb10-37"><a href="agent-based-modeling.html#cb10-37" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(ac) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb10-38"><a href="agent-based-modeling.html#cb10-38" tabindex="-1"></a>    p <span class="ot">&lt;-</span> p <span class="sc">|&gt;</span> <span class="fu">add_markers</span>(</span>
+<span id="cb10-39"><a href="agent-based-modeling.html#cb10-39" tabindex="-1"></a>      <span class="at">x =</span> m<span class="sc">$</span>x[ac] <span class="sc">+</span> <span class="fl">0.2</span>, <span class="at">y =</span> m<span class="sc">$</span>y[ac] <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> <span class="fu">runif</span>(<span class="fu">length</span>(ac)), <span class="at">name =</span> <span class="st">&quot;Active T cells&quot;</span>,</span>
+<span id="cb10-40"><a href="agent-based-modeling.html#cb10-40" tabindex="-1"></a>      <span class="at">marker =</span> <span class="fu">list</span>(<span class="at">symbol =</span> <span class="st">&quot;triangle-up&quot;</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">color =</span> col_active,</span>
+<span id="cb10-41"><a href="agent-based-modeling.html#cb10-41" tabindex="-1"></a>                    <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">width =</span> <span class="fl">0.8</span>)),</span>
+<span id="cb10-42"><a href="agent-based-modeling.html#cb10-42" tabindex="-1"></a>      <span class="at">text =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Active T cell&lt;br&gt;energy: %.1f&lt;br&gt;kills: %d&quot;</span>, m<span class="sc">$</span>energy[ac], m<span class="sc">$</span>kills[ac]),</span>
+<span id="cb10-43"><a href="agent-based-modeling.html#cb10-43" tabindex="-1"></a>      <span class="at">hoverinfo =</span> <span class="st">&quot;text&quot;</span></span>
+<span id="cb10-44"><a href="agent-based-modeling.html#cb10-44" tabindex="-1"></a>    )</span>
+<span id="cb10-45"><a href="agent-based-modeling.html#cb10-45" tabindex="-1"></a>  }</span>
+<span id="cb10-46"><a href="agent-based-modeling.html#cb10-46" tabindex="-1"></a>  </span>
+<span id="cb10-47"><a href="agent-based-modeling.html#cb10-47" tabindex="-1"></a>  <span class="co"># Scatter overlay: Exhausted T cells</span></span>
+<span id="cb10-48"><a href="agent-based-modeling.html#cb10-48" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(ex) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb10-49"><a href="agent-based-modeling.html#cb10-49" tabindex="-1"></a>    p <span class="ot">&lt;-</span> p <span class="sc">|&gt;</span> <span class="fu">add_markers</span>(</span>
+<span id="cb10-50"><a href="agent-based-modeling.html#cb10-50" tabindex="-1"></a>      <span class="at">x =</span> m<span class="sc">$</span>x[ex] <span class="sc">+</span> <span class="fl">0.2</span>, <span class="at">y =</span> m<span class="sc">$</span>y[ex] <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">*</span> <span class="fu">runif</span>(<span class="fu">length</span>(ex)), <span class="at">name =</span> <span class="st">&quot;Exhausted T cells&quot;</span>,</span>
+<span id="cb10-51"><a href="agent-based-modeling.html#cb10-51" tabindex="-1"></a>      <span class="at">marker =</span> <span class="fu">list</span>(<span class="at">symbol =</span> <span class="st">&quot;triangle-up&quot;</span>, <span class="at">size =</span> <span class="dv">9</span>, <span class="at">color =</span> col_exhausted,</span>
+<span id="cb10-52"><a href="agent-based-modeling.html#cb10-52" tabindex="-1"></a>                    <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">width =</span> <span class="fl">0.8</span>)),</span>
+<span id="cb10-53"><a href="agent-based-modeling.html#cb10-53" tabindex="-1"></a>      <span class="at">text =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Exhausted T cell&lt;br&gt;energy: %.1f&lt;br&gt;kills: %d&quot;</span>, m<span class="sc">$</span>energy[ex], m<span class="sc">$</span>kills[ex]),</span>
+<span id="cb10-54"><a href="agent-based-modeling.html#cb10-54" tabindex="-1"></a>      <span class="at">hoverinfo =</span> <span class="st">&quot;text&quot;</span></span>
+<span id="cb10-55"><a href="agent-based-modeling.html#cb10-55" tabindex="-1"></a>    )</span>
+<span id="cb10-56"><a href="agent-based-modeling.html#cb10-56" tabindex="-1"></a>  }</span>
+<span id="cb10-57"><a href="agent-based-modeling.html#cb10-57" tabindex="-1"></a></span>
+<span id="cb10-58"><a href="agent-based-modeling.html#cb10-58" tabindex="-1"></a>  status <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="sc">!</span>m<span class="sc">$</span>p<span class="sc">$</span>therapy) <span class="st">&quot;&quot;</span> <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">therapy_on</span>(m)) <span class="st">&quot;  |  therapy ON&quot;</span> <span class="cf">else</span></span>
+<span id="cb10-59"><a href="agent-based-modeling.html#cb10-59" tabindex="-1"></a>    <span class="fu">sprintf</span>(<span class="st">&quot;  |  therapy at step %d&quot;</span>, m<span class="sc">$</span>p<span class="sc">$</span>therapy_start)</span>
+<span id="cb10-60"><a href="agent-based-modeling.html#cb10-60" tabindex="-1"></a></span>
+<span id="cb10-61"><a href="agent-based-modeling.html#cb10-61" tabindex="-1"></a>  p <span class="sc">|&gt;</span></span>
+<span id="cb10-62"><a href="agent-based-modeling.html#cb10-62" tabindex="-1"></a>    <span class="fu">layout</span>(</span>
+<span id="cb10-63"><a href="agent-based-modeling.html#cb10-63" tabindex="-1"></a>      <span class="at">title =</span> <span class="fu">list</span>(</span>
+<span id="cb10-64"><a href="agent-based-modeling.html#cb10-64" tabindex="-1"></a>        <span class="at">text =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Step %d  |  tumour: %d  T cells: %d (%d exhausted)%s&quot;</span>,</span>
+<span id="cb10-65"><a href="agent-based-modeling.html#cb10-65" tabindex="-1"></a>                       m<span class="sc">$</span>step, <span class="fu">length</span>(tu), <span class="fu">length</span>(tc), <span class="fu">length</span>(ex), status),</span>
+<span id="cb10-66"><a href="agent-based-modeling.html#cb10-66" tabindex="-1"></a>        <span class="at">font =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="dv">13</span>)</span>
+<span id="cb10-67"><a href="agent-based-modeling.html#cb10-67" tabindex="-1"></a>      ),</span>
+<span id="cb10-68"><a href="agent-based-modeling.html#cb10-68" tabindex="-1"></a>      <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, W <span class="sc">+</span> <span class="fl">0.5</span>), <span class="at">showgrid =</span> <span class="cn">FALSE</span>, <span class="at">zeroline =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-69"><a href="agent-based-modeling.html#cb10-69" tabindex="-1"></a>                   <span class="at">title =</span> <span class="st">&quot;&quot;</span>, <span class="at">constrain =</span> <span class="st">&quot;domain&quot;</span>),</span>
+<span id="cb10-70"><a href="agent-based-modeling.html#cb10-70" tabindex="-1"></a>      <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, H <span class="sc">+</span> <span class="fl">0.5</span>), <span class="at">showgrid =</span> <span class="cn">FALSE</span>, <span class="at">zeroline =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-71"><a href="agent-based-modeling.html#cb10-71" tabindex="-1"></a>                   <span class="at">title =</span> <span class="st">&quot;&quot;</span>, <span class="at">scaleanchor =</span> <span class="st">&quot;x&quot;</span>, <span class="at">constrain =</span> <span class="st">&quot;domain&quot;</span>),</span>
+<span id="cb10-72"><a href="agent-based-modeling.html#cb10-72" tabindex="-1"></a>      <span class="at">legend =</span> <span class="fu">list</span>(<span class="at">orientation =</span> <span class="st">&quot;h&quot;</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.05</span>),</span>
+<span id="cb10-73"><a href="agent-based-modeling.html#cb10-73" tabindex="-1"></a>      <span class="at">margin =</span> <span class="fu">list</span>(<span class="at">t =</span> <span class="dv">40</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">10</span>, <span class="at">b =</span> <span class="dv">10</span>)</span>
+<span id="cb10-74"><a href="agent-based-modeling.html#cb10-74" tabindex="-1"></a>    )</span>
+<span id="cb10-75"><a href="agent-based-modeling.html#cb10-75" tabindex="-1"></a>}</span></code></pre></div>
+</div>
+<div id="macroscopic-population-dynamics-plot_timeseries" class="section level4 hasAnchor" number="4.4.4.2">
+<h4><span class="header-section-number">4.4.4.2</span> 2. Macroscopic Population Dynamics (<code>plot_timeseries</code>)<a href="agent-based-modeling.html#macroscopic-population-dynamics-plot_timeseries" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Tracks the temporal trajectories of tumour cells, active T cells, exhausted T cells, and nutrient availability over simulation steps. Hovering over any point displays a unified summary tooltip.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="agent-based-modeling.html#cb11-1" tabindex="-1"></a>plot_timeseries <span class="ot">&lt;-</span> <span class="cf">function</span>(m) {</span>
+<span id="cb11-2"><a href="agent-based-modeling.html#cb11-2" tabindex="-1"></a>  shapes <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb11-3"><a href="agent-based-modeling.html#cb11-3" tabindex="-1"></a>  annotations <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb11-4"><a href="agent-based-modeling.html#cb11-4" tabindex="-1"></a>  </span>
+<span id="cb11-5"><a href="agent-based-modeling.html#cb11-5" tabindex="-1"></a>  <span class="co"># Add vertical marker when checkpoint inhibitor therapy is administered</span></span>
+<span id="cb11-6"><a href="agent-based-modeling.html#cb11-6" tabindex="-1"></a>  <span class="cf">if</span> (m<span class="sc">$</span>p<span class="sc">$</span>therapy <span class="sc">&amp;&amp;</span> m<span class="sc">$</span>step <span class="sc">&gt;=</span> m<span class="sc">$</span>p<span class="sc">$</span>therapy_start) {</span>
+<span id="cb11-7"><a href="agent-based-modeling.html#cb11-7" tabindex="-1"></a>    shapes <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">list</span>(</span>
+<span id="cb11-8"><a href="agent-based-modeling.html#cb11-8" tabindex="-1"></a>      <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">x0 =</span> m<span class="sc">$</span>p<span class="sc">$</span>therapy_start, <span class="at">x1 =</span> m<span class="sc">$</span>p<span class="sc">$</span>therapy_start,</span>
+<span id="cb11-9"><a href="agent-based-modeling.html#cb11-9" tabindex="-1"></a>      <span class="at">y0 =</span> <span class="dv">0</span>, <span class="at">y1 =</span> <span class="dv">1</span>, <span class="at">yref =</span> <span class="st">&quot;paper&quot;</span>,</span>
+<span id="cb11-10"><a href="agent-based-modeling.html#cb11-10" tabindex="-1"></a>      <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">&quot;#2CA02C&quot;</span>, <span class="at">dash =</span> <span class="st">&quot;dot&quot;</span>, <span class="at">width =</span> <span class="dv">2</span>)</span>
+<span id="cb11-11"><a href="agent-based-modeling.html#cb11-11" tabindex="-1"></a>    ))</span>
+<span id="cb11-12"><a href="agent-based-modeling.html#cb11-12" tabindex="-1"></a>    annotations <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">list</span>(</span>
+<span id="cb11-13"><a href="agent-based-modeling.html#cb11-13" tabindex="-1"></a>      <span class="at">x =</span> m<span class="sc">$</span>p<span class="sc">$</span>therapy_start, <span class="at">y =</span> <span class="dv">1</span>, <span class="at">yref =</span> <span class="st">&quot;paper&quot;</span>, <span class="at">text =</span> <span class="st">&quot;checkpoint inhibitor&quot;</span>,</span>
+<span id="cb11-14"><a href="agent-based-modeling.html#cb11-14" tabindex="-1"></a>      <span class="at">showarrow =</span> <span class="cn">FALSE</span>, <span class="at">xanchor =</span> <span class="st">&quot;left&quot;</span>, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">&quot;#2CA02C&quot;</span>, <span class="at">size =</span> <span class="dv">11</span>)</span>
+<span id="cb11-15"><a href="agent-based-modeling.html#cb11-15" tabindex="-1"></a>    ))</span>
+<span id="cb11-16"><a href="agent-based-modeling.html#cb11-16" tabindex="-1"></a>  }</span>
+<span id="cb11-17"><a href="agent-based-modeling.html#cb11-17" tabindex="-1"></a>  </span>
+<span id="cb11-18"><a href="agent-based-modeling.html#cb11-18" tabindex="-1"></a>  <span class="fu">plot_ly</span>(<span class="at">x =</span> m<span class="sc">$</span>h_step) <span class="sc">|&gt;</span></span>
+<span id="cb11-19"><a href="agent-based-modeling.html#cb11-19" tabindex="-1"></a>    <span class="fu">add_lines</span>(<span class="at">y =</span> m<span class="sc">$</span>h_tumour, <span class="at">name =</span> <span class="st">&quot;Tumour cells&quot;</span>,</span>
+<span id="cb11-20"><a href="agent-based-modeling.html#cb11-20" tabindex="-1"></a>              <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> col_tumour, <span class="at">width =</span> <span class="fl">2.5</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-21"><a href="agent-based-modeling.html#cb11-21" tabindex="-1"></a>    <span class="fu">add_lines</span>(<span class="at">y =</span> m<span class="sc">$</span>h_active, <span class="at">name =</span> <span class="st">&quot;Active T cells&quot;</span>,</span>
+<span id="cb11-22"><a href="agent-based-modeling.html#cb11-22" tabindex="-1"></a>              <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> col_active, <span class="at">width =</span> <span class="dv">2</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-23"><a href="agent-based-modeling.html#cb11-23" tabindex="-1"></a>    <span class="fu">add_lines</span>(<span class="at">y =</span> m<span class="sc">$</span>h_exhausted, <span class="at">name =</span> <span class="st">&quot;Exhausted T cells&quot;</span>,</span>
+<span id="cb11-24"><a href="agent-based-modeling.html#cb11-24" tabindex="-1"></a>              <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> col_exhausted, <span class="at">width =</span> <span class="dv">2</span>, <span class="at">dash =</span> <span class="st">&quot;dash&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-25"><a href="agent-based-modeling.html#cb11-25" tabindex="-1"></a>    <span class="fu">add_lines</span>(<span class="at">y =</span> m<span class="sc">$</span>h_nutrient, <span class="at">name =</span> <span class="st">&quot;Nutrient-available sites&quot;</span>,</span>
+<span id="cb11-26"><a href="agent-based-modeling.html#cb11-26" tabindex="-1"></a>              <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> col_nutrient, <span class="at">width =</span> <span class="fl">1.5</span>), <span class="at">visible =</span> <span class="st">&quot;legendonly&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-27"><a href="agent-based-modeling.html#cb11-27" tabindex="-1"></a>    <span class="fu">layout</span>(</span>
+<span id="cb11-28"><a href="agent-based-modeling.html#cb11-28" tabindex="-1"></a>      <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">&quot;Simulation Step&quot;</span>),</span>
+<span id="cb11-29"><a href="agent-based-modeling.html#cb11-29" tabindex="-1"></a>      <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">&quot;Cell Count&quot;</span>, <span class="at">rangemode =</span> <span class="st">&quot;tozero&quot;</span>),</span>
+<span id="cb11-30"><a href="agent-based-modeling.html#cb11-30" tabindex="-1"></a>      <span class="at">hovermode =</span> <span class="st">&quot;x unified&quot;</span>,</span>
+<span id="cb11-31"><a href="agent-based-modeling.html#cb11-31" tabindex="-1"></a>      <span class="at">shapes =</span> shapes,</span>
+<span id="cb11-32"><a href="agent-based-modeling.html#cb11-32" tabindex="-1"></a>      <span class="at">annotations =</span> annotations,</span>
+<span id="cb11-33"><a href="agent-based-modeling.html#cb11-33" tabindex="-1"></a>      <span class="at">legend =</span> <span class="fu">list</span>(<span class="at">orientation =</span> <span class="st">&quot;h&quot;</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.2</span>),</span>
+<span id="cb11-34"><a href="agent-based-modeling.html#cb11-34" tabindex="-1"></a>      <span class="at">margin =</span> <span class="fu">list</span>(<span class="at">t =</span> <span class="dv">20</span>)</span>
+<span id="cb11-35"><a href="agent-based-modeling.html#cb11-35" tabindex="-1"></a>    )</span>
+<span id="cb11-36"><a href="agent-based-modeling.html#cb11-36" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+</div>
+</div>
+<div id="exploring-biological-regimes-the-three-es-of-cancer-immunoediting" class="section level3 hasAnchor" number="4.4.5">
+<h3><span class="header-section-number">4.4.5</span> Exploring Biological Regimes: The Three “E”s of Cancer Immunoediting<a href="agent-based-modeling.html#exploring-biological-regimes-the-three-es-of-cancer-immunoediting" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>In modern oncology, the interaction between tumours and the immune system is categorized by the <strong>Three “E”s of Cancer Immunoediting</strong>:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Elimination:</strong> The nascent tumor is successfully recognized and eradicated by cytotoxic immune responses.</li>
+<li><strong>Equilibrium:</strong> Tumour cells and immune cells reach a dynamic standoff, keeping the tumor burden stable over extended time scales (the spatial analog of stable Lotka-Volterra coexistence).</li>
+<li><strong>Escape:</strong> Persistent stimulation triggers immune exhaustion and suppresses cytotoxicity, enabling the tumor to break through immune control.</li>
+</ol>
+<hr />
+</div>
+<div id="interactive-tumour-immune-simulator" class="section level3 hasAnchor" number="4.4.6">
+<h3><span class="header-section-number">4.4.6</span> Interactive In-Browser Simulator: Explore the Model Live<a href="agent-based-modeling.html#interactive-tumour-immune-simulator" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Now put all four ABM pillars together yourself! The interactive simulator below runs our R tumour-immune model directly inside your browser via <strong>webR</strong> (WebAssembly R) and <strong>Plotly</strong>.</p>
+<ul>
+<li><strong>Try Preset Regimes:</strong> Use the <strong>Scenario</strong> dropdown on the left to explore the Three “E”s and immunotherapy rescue directly:
+<ul>
+<li><em>Equilibrium (immune control):</em> Under default parameters, systemic recruitment and chemotaxis mobilize cytotoxic T cells to the tumor margin, producing a stable standoff.</li>
+<li><em>Elimination (strong immune response):</em> High T-cell recruitment clears the nascent tumor nodule completely.</li>
+<li><em>Escape (T-cell exhaustion) &amp; Checkpoint Inhibitor Rescue:</em> Rapid exhaustion (<code>exhaustion_limit = 2</code>) lets the purple tumour curve skyrocket as active T cells fall into exhaustion (grey). Selecting <em>Escape + checkpoint inhibitor at step 200</em> administers anti-PD-1 therapy (vertical green marker), quadrupling the exhaustion limit, boosting cytotoxicity, and reinvigorating T cells to control the tumour.</li>
+</ul></li>
+<li><strong>Modify Parameters Live:</strong> Setup sliders (grid size, initial cell counts, random seed) restart the tissue domain, while biological and <strong>Immunotherapy (anti-PD-1)</strong> controls take effect <strong>immediately, even while the simulation is running</strong>. Try letting a tumour escape and then toggling the checkpoint inhibitor ON mid-run!</li>
+<li><strong>Tip:</strong> Collapse the book’s left Table of Contents (click the <code>☰</code> icon in the top bar or press <code>s</code>) or click <strong>Open Full-Screen App</strong> for an extra-wide side-by-side view of the tissue lattice and population curves.</li>
+</ul>
+<div class="webr-app-embed">
+  <div class="webr-app-toolbar">
+    <span class="webr-app-badge">Interactive R Simulator (webR &middot; Plotly)</span>
+    <a class="webr-app-fullscreen" href="tumour_immune_webr.html" target="_blank" rel="noopener">
+      Open Full-Screen App &#8599;
+    </a>
+  </div>
+  <iframe
+    id="abm-webr-frame"
+    class="webr-app-frame"
+    src="tumour_immune_webr.html"
+    title="Interactive Tumour-Immune Agent-Based Model (webR)"
+    loading="lazy"
+  ></iframe>
+</div>
+<script>
+(function () {
+  var frame = document.getElementById("abm-webr-frame");
+  if (!frame) return;
+  function syncHeight() {
+    try {
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !doc.body) return;
+      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 400) frame.style.height = (h + 16) + "px";
+    } catch (e) {}
+  }
+  frame.addEventListener("load", function () {
+    syncHeight();
+    try {
+      var doc = frame.contentDocument || frame.contentWindow.document;
+      if (window.ResizeObserver && doc && doc.body) {
+        new ResizeObserver(syncHeight).observe(doc.body);
+      } else {
+        setInterval(syncHeight, 800);
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+<hr />
+</div>
+</div>
+<div id="standardized-model-documentation-the-odd-protocol" class="section level2 hasAnchor" number="4.5">
+<h2><span class="header-section-number">4.5</span> Standardized Model Documentation: The ODD Protocol<a href="agent-based-modeling.html#standardized-model-documentation-the-odd-protocol" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="motivation-reproducibility-in-computational-modeling" class="section level3 hasAnchor" number="4.5.1">
+<h3><span class="header-section-number">4.5.1</span> Motivation: Reproducibility in Computational Modeling<a href="agent-based-modeling.html#motivation-reproducibility-in-computational-modeling" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><em>(To be developed by Maria)</em></p>
+</div>
+<div id="the-seven-elements-of-odd-applied-to-cancer-models" class="section level3 hasAnchor" number="4.5.2">
+<h3><span class="header-section-number">4.5.2</span> The Seven Elements of ODD Applied to Cancer Models<a href="agent-based-modeling.html#the-seven-elements-of-odd-applied-to-cancer-models" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><em>(To be developed by Maria)</em></p>
+</div>
+</div>
+<div id="references" class="section level2 hasAnchor" number="4.6">
+<h2><span class="header-section-number">4.6</span> References<a href="agent-based-modeling.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><a href="10.1016/j.artmed.2024.102884">Agent-based approaches for biological modeling in oncology: A literature review</a>
+<a href="https://doi.org/10.1016/j.tcb.2022.10.006">Agent-based methods facilitate integrative science in cancer</a>
+<a href="https://ccl.northwestern.edu/papers/agent2006rand.pdf">Machine learning meets agent-based modeling</a>
+<a href="https://doi.org/10.1109/tnnls.2021.3106777">Synergistic Integration between Machine Learning and Agent-Based Modeling: A Multidisciplinary Review</a></p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="the-kuznetsov-tumourimmune-model.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="optimal-control.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": false,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  },
+  "info": false
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

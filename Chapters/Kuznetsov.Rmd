@@ -13,7 +13,7 @@ $T$: Number of tumor cells located at the tumor site,
 
 $s$: Baseline rate at which mature effector cells enter the tumour region,  
 
-$p$: Rate of tumour stimulated effector cell accumulation 
+$p$: Rate of tumour stimulated effector cell accumulation, 
 
 $g$: Saturation parameter for tumour stimulated effector cell accumulation,  
 
@@ -21,7 +21,7 @@ $m$: Rate of effector cell inactivation due to interactions with tumour cells,
 
 $n$: Rate of tumour cell killing through interactions with effector cells,    
 
-$d$: Rate of ordinary effector cell elimination 
+$d$: Rate of ordinary effector cell elimination,
 
 $a$: Maximum growth rate of the tumor cell population,    
 
@@ -39,7 +39,7 @@ Combining these processes together, we obtain:
 \end{equation}
 
 
-Similarly, to determine the rate of change of the tumour cell population, we consider processes that increase and decrease the number of tumour cells. We assume that tumour cells undergo logistic growth. At low tumour cell numbers, growth is approximately exponential, while at high tumour cell numbers, growth slows due to limitations such as available resources. This gives the logistic growth term $aT(1-bT)$. Tumour cells are also removed through interactions with immune effector cells. We assume that the rate of tumour cell killing is proportional to both the number of tumour cells and the number of effector cells, giving the term $nET$. Combining tumour growth and immune mediated killing, we obtain:
+Similarly, to determine the rate of change of the tumour cell population, we consider processes that increase and decrease the number of tumour cells. We assume that tumour cells undergo logistic growth. At low tumour cell numbers, growth is approximately exponential, while at high tumour cell numbers, growth slows due to limitations such as reduced available resources. This gives the logistic growth term $aT(1-bT)$. Tumour cells are also removed through interactions with immune effector cells. We assume that the rate of tumour cell killing is proportional to both the number of tumour cells and the number of effector cells, giving the term $nET$. Combining tumour growth and immune mediated killing, we obtain:
 
 \begin{equation}
 \frac{dT}{dt} = aT(1-bT) -nET

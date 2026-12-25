@@ -4,25 +4,26 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>Chapter 3 The Kuznetsov Tumour–Immune Model | An Introduction to Mathematical Oncology</title>
-  <meta name="description" content="Chapter 3 The Kuznetsov Tumour–Immune Model | An Introduction to Mathematical Oncology" />
+  <title>Chapter 3 The Kuznetsov Tumour–Immune Model | From the Kuznetsov Model to Immune-Resistant Tumors: Equilibria, Stability, and Root-Sign Analysis</title>
+  <meta name="description" content="Chapter 3 The Kuznetsov Tumour–Immune Model | From the Kuznetsov Model to Immune-Resistant Tumors: Equilibria, Stability, and Root-Sign Analysis" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="Chapter 3 The Kuznetsov Tumour–Immune Model | An Introduction to Mathematical Oncology" />
+  <meta property="og:title" content="Chapter 3 The Kuznetsov Tumour–Immune Model | From the Kuznetsov Model to Immune-Resistant Tumors: Equilibria, Stability, and Root-Sign Analysis" />
   <meta property="og:type" content="book" />
   
   
   <meta name="github-repo" content="nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Chapter 3 The Kuznetsov Tumour–Immune Model | An Introduction to Mathematical Oncology" />
+  <meta name="twitter:title" content="Chapter 3 The Kuznetsov Tumour–Immune Model | From the Kuznetsov Model to Immune-Resistant Tumors: Equilibria, Stability, and Root-Sign Analysis" />
   
   
   
 
-<meta name="author" content="Rose Abed Musa, Heba Syed, Bryce Morsky, Nishan Mudalige" />
+<meta name="author" content="Nazanin Mokari &amp; Bryce Morsky" />
 
 
+<meta name="date" content="2026-10-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -30,7 +31,11 @@
   
   
 <link rel="prev" href="introduction.html"/>
-<link rel="next" href="optimal-control.html"/>
+<<<<<<< HEAD
+<link rel="next" href="sec:resistant.html"/>
+=======
+<link rel="next" href="agent-based-modeling.html"/>
+>>>>>>> 052264a78ea9a24ff24b81e78d1504857311f370
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -436,12 +441,82 @@ function setupCell(cell) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.webr-exercise').forEach(setupCell);
+  const cells = document.querySelectorAll('.webr-exercise');
+  if (cells.length === 0) {
+    setStatus('', 'webr-ready');
+    return;
+  }
+  cells.forEach(setupCell);
   initWebR();
 });
 </script>
 
 
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 
 <style type="text/css">
   
@@ -510,9 +585,32 @@ div.csl-indent {
 <li class="chapter" data-level="2.7.1" data-path="introduction.html"><a href="introduction.html#phase-portrait-of-the-lotkavolterra-tumourimmune-model"><i class="fa fa-check"></i><b>2.7.1</b> Phase portrait of the Lotka–Volterra tumour–immune model</a></li>
 </ul></li>
 <li class="chapter" data-level="2.8" data-path="introduction.html"><a href="introduction.html#limitations"><i class="fa fa-check"></i><b>2.8</b> Limitations</a></li>
+<li class="chapter" data-level="2.9" data-path="introduction.html"><a href="introduction.html#introductory-model"><i class="fa fa-check"></i><b>2.9</b> Introductory Model</a>
+<ul>
+<li class="chapter" data-level="2.9.1" data-path="introduction.html"><a href="introduction.html#modeling-assumptions"><i class="fa fa-check"></i><b>2.9.1</b> Modeling Assumptions</a></li>
+<li class="chapter" data-level="2.9.2" data-path="introduction.html"><a href="introduction.html#parameters"><i class="fa fa-check"></i><b>2.9.2</b> Parameters</a></li>
+<li class="chapter" data-level="2.9.3" data-path="introduction.html"><a href="introduction.html#model-development"><i class="fa fa-check"></i><b>2.9.3</b> Model Development</a></li>
+<li class="chapter" data-level="2.9.4" data-path="introduction.html"><a href="introduction.html#case-1-fast-growth"><i class="fa fa-check"></i><b>2.9.4</b> Case 1: Fast Growth</a></li>
+<li class="chapter" data-level="2.9.5" data-path="introduction.html"><a href="introduction.html#nondimensionalization"><i class="fa fa-check"></i><b>2.9.5</b> Nondimensionalization</a></li>
+<li class="chapter" data-level="2.9.6" data-path="introduction.html"><a href="introduction.html#further-practice"><i class="fa fa-check"></i><b>2.9.6</b> Further Practice</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html"><i class="fa fa-check"></i><b>3</b> The Kuznetsov Tumour–Immune Model</a>
 <ul>
+<<<<<<< HEAD
+<li class="chapter" data-level="3.1" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#analysing-the-kuznetsov-model"><i class="fa fa-check"></i><b>3.1</b> Analysing the Kuznetsov Model</a></li>
+<li class="chapter" data-level="3.2" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#coexistence-equilibria-root-structure-and-sign-test"><i class="fa fa-check"></i><b>3.2</b> Coexistence equilibria: root structure and sign test</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="sec:resistant.html"><a href="sec:resistant.html"><i class="fa fa-check"></i><b>4</b> Extending the Model: An Immune-Resistant Tumor Subpopulation</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="sec:resistant.html"><a href="sec:resistant.html#motivation-and-model-equations"><i class="fa fa-check"></i><b>4.1</b> Motivation and model equations</a></li>
+<li class="chapter" data-level="4.2" data-path="sec:resistant.html"><a href="sec:resistant.html#mechanistic-derivation-of-theta-rho_t-and-mu_t"><i class="fa fa-check"></i><b>4.2</b> Mechanistic derivation of <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\rho_T\)</span>, and <span class="math inline">\(\mu_T\)</span></a></li>
+<li class="chapter" data-level="4.3" data-path="sec:resistant.html"><a href="sec:resistant.html#equilibria-and-stability"><i class="fa fa-check"></i><b>4.3</b> Equilibria and stability</a></li>
+<li class="chapter" data-level="4.4" data-path="sec:resistant.html"><a href="sec:resistant.html#root-structure-and-sign-test"><i class="fa fa-check"></i><b>4.4</b> Root structure and sign test</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="summary.html"><a href="summary.html"><i class="fa fa-check"></i><b>5</b> Summary</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+=======
 <li class="chapter" data-level="3.1" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov"><i class="fa fa-check"></i><b>3.1</b> The Simple Kuznetsov Model</a></li>
 <li class="chapter" data-level="3.2" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#analysing-the-kuznetsov-model"><i class="fa fa-check"></i><b>3.2</b> Analysing the Kuznetsov Model</a>
 <ul>
@@ -529,72 +627,124 @@ div.csl-indent {
 <li class="chapter" data-level="3.5" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#bifurcation-analysis"><i class="fa fa-check"></i><b>3.5</b> Bifurcation Analysis</a></li>
 <li class="chapter" data-level="3.6" data-path="the-kuznetsov-tumourimmune-model.html"><a href="the-kuznetsov-tumourimmune-model.html#summary"><i class="fa fa-check"></i><b>3.6</b> Summary</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="optimal-control.html"><a href="optimal-control.html"><i class="fa fa-check"></i><b>4</b> Optimal Control</a></li>
-<li class="chapter" data-level="5" data-path="optimal-control-1.html"><a href="optimal-control-1.html"><i class="fa fa-check"></i><b>5</b> Optimal Control</a>
+<li class="chapter" data-level="4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html"><i class="fa fa-check"></i><b>4</b> Agent-Based Modeling</a>
 <ul>
-<li class="chapter" data-level="5.1" data-path="optimal-control-1.html"><a href="optimal-control-1.html#formulation-of-an-optimal-control-problem"><i class="fa fa-check"></i><b>5.1</b> Formulation of an Optimal Control Problem</a>
+<li class="chapter" data-level="4.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#chapter-overview-and-learning-objectives"><i class="fa fa-check"></i><b>4.1</b> Chapter Overview and Learning Objectives</a>
 <ul>
-<li class="chapter" data-level="5.1.1" data-path="optimal-control-1.html"><a href="optimal-control-1.html#state-equations-controls-and-objective"><i class="fa fa-check"></i><b>5.1.1</b> State equations, controls, and objective</a></li>
-<li class="chapter" data-level="5.1.2" data-path="optimal-control-1.html"><a href="optimal-control-1.html#components-of-the-objective-functional"><i class="fa fa-check"></i><b>5.1.2</b> Components of the objective functional</a></li>
-<li class="chapter" data-level="5.1.3" data-path="optimal-control-1.html"><a href="optimal-control-1.html#why-use-a-quadratic-treatment-cost"><i class="fa fa-check"></i><b>5.1.3</b> Why use a quadratic treatment cost?</a></li>
-<li class="chapter" data-level="5.1.4" data-path="optimal-control-1.html"><a href="optimal-control-1.html#existence-of-an-optimal-control"><i class="fa fa-check"></i><b>5.1.4</b> Existence of an optimal control</a></li>
+<li class="chapter" data-level="4.1.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#learning-objectives"><i class="fa fa-check"></i><b>4.1.1</b> Learning Objectives</a></li>
 </ul></li>
-<li class="chapter" data-level="5.2" data-path="optimal-control-1.html"><a href="optimal-control-1.html#pontryagins-maximum-principle"><i class="fa fa-check"></i><b>5.2</b> Pontryagin’s Maximum Principle</a>
+<li class="chapter" data-level="4.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#introduction-why-agent-based-modeling-in-oncology"><i class="fa fa-check"></i><b>4.2</b> Introduction: Why Agent-Based Modeling in Oncology?</a>
 <ul>
-<li class="chapter" data-level="5.2.1" data-path="optimal-control-1.html"><a href="optimal-control-1.html#the-hamiltonian-and-adjoint-equations"><i class="fa fa-check"></i><b>5.2.1</b> The Hamiltonian and adjoint equations</a></li>
-<li class="chapter" data-level="5.2.2" data-path="optimal-control-1.html"><a href="optimal-control-1.html#interpretation-of-adjoint-variables"><i class="fa fa-check"></i><b>5.2.2</b> Interpretation of adjoint variables</a></li>
-<li class="chapter" data-level="5.2.3" data-path="optimal-control-1.html"><a href="optimal-control-1.html#interior-optimal-controls"><i class="fa fa-check"></i><b>5.2.3</b> Interior optimal controls</a></li>
-<li class="chapter" data-level="5.2.4" data-path="optimal-control-1.html"><a href="optimal-control-1.html#bounded-optimal-controls"><i class="fa fa-check"></i><b>5.2.4</b> Bounded optimal controls</a></li>
-<li class="chapter" data-level="5.2.5" data-path="optimal-control-1.html"><a href="optimal-control-1.html#multiple-states-and-multiple-controls"><i class="fa fa-check"></i><b>5.2.5</b> Multiple states and multiple controls</a></li>
-<li class="chapter" data-level="5.2.6" data-path="optimal-control-1.html"><a href="optimal-control-1.html#sufficient-conditions"><i class="fa fa-check"></i><b>5.2.6</b> Sufficient conditions</a></li>
-<li class="chapter" data-level="5.2.7" data-path="optimal-control-1.html"><a href="optimal-control-1.html#uniqueness"><i class="fa fa-check"></i><b>5.2.7</b> Uniqueness</a></li>
+<li class="chapter" data-level="4.2.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#comparing-modeling-approaches-odes-vs.-abms"><i class="fa fa-check"></i><b>4.2.1</b> Comparing Modeling Approaches: ODEs vs. ABMs</a></li>
+<li class="chapter" data-level="4.2.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#when-to-use-abms-in-cancer-biology"><i class="fa fa-check"></i><b>4.2.2</b> When to Use ABMs in Cancer Biology</a></li>
 </ul></li>
-<li class="chapter" data-level="5.3" data-path="optimal-control-1.html"><a href="optimal-control-1.html#a-gompertzian-tumor-growth-model"><i class="fa fa-check"></i><b>5.3</b> A Gompertzian Tumor-Growth Model</a>
+<li class="chapter" data-level="4.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#the-four-pillar-ingredients-of-an-oncology-abm"><i class="fa fa-check"></i><b>4.3</b> The Four Pillar Ingredients of an Oncology ABM</a>
 <ul>
-<li class="chapter" data-level="5.3.1" data-path="optimal-control-1.html"><a href="optimal-control-1.html#objective-functional"><i class="fa fa-check"></i><b>5.3.1</b> Objective functional</a></li>
+<li class="chapter" data-level="4.3.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#agents-and-state-variables"><i class="fa fa-check"></i><b>4.3.1</b> Agents and State Variables</a></li>
+<li class="chapter" data-level="4.3.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#environment-the-world"><i class="fa fa-check"></i><b>4.3.2</b> Environment (The World)</a></li>
+<li class="chapter" data-level="4.3.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interaction-and-behavior-rules"><i class="fa fa-check"></i><b>4.3.3</b> Interaction and Behavior Rules</a></li>
+<li class="chapter" data-level="4.3.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#iterative-scheduling-loop"><i class="fa fa-check"></i><b>4.3.4</b> Iterative Scheduling Loop</a></li>
 </ul></li>
-<li class="chapter" data-level="5.4" data-path="optimal-control-1.html"><a href="optimal-control-1.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution"><i class="fa fa-check"></i><b>5.4</b> Derivation of the Optimality System for the Gompertzian Model and numerical solution</a></li>
-<li class="chapter" data-level="5.5" data-path="optimal-control-1.html"><a href="optimal-control-1.html#an-optimal-control-approach-for-the-kuznetsov-model"><i class="fa fa-check"></i><b>5.5</b> An Optimal Control Approach for the Kuznetsov Model</a></li>
-</ul></li>
-<li class="chapter" data-level="6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html"><i class="fa fa-check"></i><b>6</b> Statistical Methods in Oncology</a>
+<li class="chapter" data-level="4.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#hands-on-implementation-walkthrough-tumour-immune-dynamics-in-r-plotly"><i class="fa fa-check"></i><b>4.4</b> Hands-On Implementation Walkthrough: Tumour-Immune Dynamics in R &amp; Plotly</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#review-of-probability-distributions"><i class="fa fa-check"></i><b>6.1</b> Review of Probability Distributions</a>
+<li class="chapter" data-level="4.4.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#model-formulation-and-biological-parameters"><i class="fa fa-check"></i><b>4.4.1</b> Model Formulation and Biological Parameters</a></li>
+<li class="chapter" data-level="4.4.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#data-structures-demystified-for-beginners"><i class="fa fa-check"></i><b>4.4.2</b> Data Structures: Demystified for Beginners</a></li>
+<li class="chapter" data-level="4.4.3" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#code-walkthrough"><i class="fa fa-check"></i><b>4.4.3</b> Code Walkthrough</a></li>
+<li class="chapter" data-level="4.4.4" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-visualizations-with-plotly"><i class="fa fa-check"></i><b>4.4.4</b> Interactive Visualizations with Plotly</a></li>
+<li class="chapter" data-level="4.4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#exploring-biological-regimes-the-three-es-of-cancer-immunoediting"><i class="fa fa-check"></i><b>4.4.5</b> Exploring Biological Regimes: The Three “E”s of Cancer Immunoediting</a></li>
+<li class="chapter" data-level="4.4.6" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#interactive-tumour-immune-simulator"><i class="fa fa-check"></i><b>4.4.6</b> Interactive In-Browser Simulator: Explore the Model Live</a></li>
+</ul></li>
+<li class="chapter" data-level="4.5" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#standardized-model-documentation-the-odd-protocol"><i class="fa fa-check"></i><b>4.5</b> Standardized Model Documentation: The ODD Protocol</a>
 <ul>
-<li class="chapter" data-level="6.1.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#random-variables-and-probability-distributions"><i class="fa fa-check"></i><b>6.1.1</b> Random Variables and Probability Distributions</a></li>
-<li class="chapter" data-level="6.1.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#discrete-probability-distributions"><i class="fa fa-check"></i><b>6.1.2</b> Discrete Probability Distributions</a></li>
-<li class="chapter" data-level="6.1.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#continuous-probability-distributions"><i class="fa fa-check"></i><b>6.1.3</b> Continuous Probability Distributions</a></li>
+<li class="chapter" data-level="4.5.1" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#motivation-reproducibility-in-computational-modeling"><i class="fa fa-check"></i><b>4.5.1</b> Motivation: Reproducibility in Computational Modeling</a></li>
+<li class="chapter" data-level="4.5.2" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#the-seven-elements-of-odd-applied-to-cancer-models"><i class="fa fa-check"></i><b>4.5.2</b> The Seven Elements of ODD Applied to Cancer Models</a></li>
 </ul></li>
-<li class="chapter" data-level="6.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#simple-linear-regression"><i class="fa fa-check"></i><b>6.2</b> Simple Linear Regression</a>
+<li class="chapter" data-level="4.6" data-path="agent-based-modeling.html"><a href="agent-based-modeling.html#references"><i class="fa fa-check"></i><b>4.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="optimal-control.html"><a href="optimal-control.html"><i class="fa fa-check"></i><b>5</b> Optimal Control</a>
 <ul>
-<li class="chapter" data-level="6.2.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-simple-linear-regression-model"><i class="fa fa-check"></i><b>6.2.1</b> The Simple Linear Regression Model</a></li>
-<li class="chapter" data-level="6.2.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation"><i class="fa fa-check"></i><b>6.2.2</b> Least Squares Estimation</a></li>
-<li class="chapter" data-level="6.2.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients"><i class="fa fa-check"></i><b>6.2.3</b> Interpretation of Regression Coefficients</a></li>
-<li class="chapter" data-level="6.2.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#assumptions-of-simple-linear-regression"><i class="fa fa-check"></i><b>6.2.4</b> Assumptions of Simple Linear Regression</a></li>
-<li class="chapter" data-level="6.2.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#coefficient-of-determination-r2"><i class="fa fa-check"></i><b>6.2.5</b> Coefficient of Determination (<span class="math inline">\(R^2\)</span>)</a></li>
-<li class="chapter" data-level="6.2.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-simple-linear-regression"><i class="fa fa-check"></i><b>6.2.6</b> Statistical Inference in Simple Linear Regression</a></li>
-</ul></li>
-<li class="chapter" data-level="6.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-linear-regression"><i class="fa fa-check"></i><b>6.3</b> Multiple Linear Regression</a>
+<li class="chapter" data-level="5.1" data-path="optimal-control.html"><a href="optimal-control.html#formulation-of-an-optimal-control-problem"><i class="fa fa-check"></i><b>5.1</b> Formulation of an Optimal Control Problem</a>
 <ul>
-<li class="chapter" data-level="6.3.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-multiple-linear-regression-model"><i class="fa fa-check"></i><b>6.3.1</b> The Multiple Linear Regression Model</a></li>
-<li class="chapter" data-level="6.3.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>6.3.2</b> Least Squares Estimation of the Regression Coefficients</a></li>
-<li class="chapter" data-level="6.3.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>6.3.3</b> Interpretation of the Regression Coefficients</a></li>
-<li class="chapter" data-level="6.3.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#sampling-distribution-of-the-least-squares-estimators"><i class="fa fa-check"></i><b>6.3.4</b> Sampling Distribution of the Least Squares Estimators</a></li>
-<li class="chapter" data-level="6.3.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#hypothesis-testing-and-confidence-intervals-for-the-regression-coefficients"><i class="fa fa-check"></i><b>6.3.5</b> Hypothesis Testing and Confidence Intervals for the Regression Coefficients</a></li>
+<li class="chapter" data-level="5.1.1" data-path="optimal-control.html"><a href="optimal-control.html#state-equations-controls-and-objective"><i class="fa fa-check"></i><b>5.1.1</b> State equations, controls, and objective</a></li>
+<li class="chapter" data-level="5.1.2" data-path="optimal-control.html"><a href="optimal-control.html#components-of-the-objective-functional"><i class="fa fa-check"></i><b>5.1.2</b> Components of the objective functional</a></li>
+<li class="chapter" data-level="5.1.3" data-path="optimal-control.html"><a href="optimal-control.html#why-use-a-quadratic-treatment-cost"><i class="fa fa-check"></i><b>5.1.3</b> Why use a quadratic treatment cost?</a></li>
+<li class="chapter" data-level="5.1.4" data-path="optimal-control.html"><a href="optimal-control.html#existence-of-an-optimal-control"><i class="fa fa-check"></i><b>5.1.4</b> Existence of an optimal control</a></li>
 </ul></li>
-<li class="chapter" data-level="6.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#logistic-regression"><i class="fa fa-check"></i><b>6.4</b> Logistic Regression</a>
+<li class="chapter" data-level="5.2" data-path="optimal-control.html"><a href="optimal-control.html#pontryagins-maximum-principle"><i class="fa fa-check"></i><b>5.2</b> Pontryagin’s Maximum Principle</a>
 <ul>
-<li class="chapter" data-level="6.4.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-logistic-regression-model"><i class="fa fa-check"></i><b>6.4.1</b> The Logistic Regression Model</a></li>
-<li class="chapter" data-level="6.4.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#estimation-of-regression-coefficients"><i class="fa fa-check"></i><b>6.4.2</b> Estimation of Regression Coefficients</a></li>
-<li class="chapter" data-level="6.4.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients-1"><i class="fa fa-check"></i><b>6.4.3</b> Interpretation of Regression Coefficients</a></li>
-<li class="chapter" data-level="6.4.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-logistic-regression"><i class="fa fa-check"></i><b>6.4.4</b> Statistical Inference in Logistic Regression</a></li>
-<li class="chapter" data-level="6.4.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#confusion-matrix"><i class="fa fa-check"></i><b>6.4.5</b> Confusion Matrix</a></li>
-<li class="chapter" data-level="6.4.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-logistic-regression"><i class="fa fa-check"></i><b>6.4.6</b> Multiple Logistic Regression</a></li>
+<li class="chapter" data-level="5.2.1" data-path="optimal-control.html"><a href="optimal-control.html#the-hamiltonian-and-adjoint-equations"><i class="fa fa-check"></i><b>5.2.1</b> The Hamiltonian and adjoint equations</a></li>
+<li class="chapter" data-level="5.2.2" data-path="optimal-control.html"><a href="optimal-control.html#interpretation-of-adjoint-variables"><i class="fa fa-check"></i><b>5.2.2</b> Interpretation of adjoint variables</a></li>
+<li class="chapter" data-level="5.2.3" data-path="optimal-control.html"><a href="optimal-control.html#interior-optimal-controls"><i class="fa fa-check"></i><b>5.2.3</b> Interior optimal controls</a></li>
+<li class="chapter" data-level="5.2.4" data-path="optimal-control.html"><a href="optimal-control.html#bounded-optimal-controls"><i class="fa fa-check"></i><b>5.2.4</b> Bounded optimal controls</a></li>
+<li class="chapter" data-level="5.2.5" data-path="optimal-control.html"><a href="optimal-control.html#multiple-states-and-multiple-controls"><i class="fa fa-check"></i><b>5.2.5</b> Multiple states and multiple controls</a></li>
+<li class="chapter" data-level="5.2.6" data-path="optimal-control.html"><a href="optimal-control.html#sufficient-conditions"><i class="fa fa-check"></i><b>5.2.6</b> Sufficient conditions</a></li>
+<li class="chapter" data-level="5.2.7" data-path="optimal-control.html"><a href="optimal-control.html#uniqueness"><i class="fa fa-check"></i><b>5.2.7</b> Uniqueness</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="optimal-control.html"><a href="optimal-control.html#a-gompertzian-tumor-growth-model"><i class="fa fa-check"></i><b>5.3</b> A Gompertzian Tumor-Growth Model</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="optimal-control.html"><a href="optimal-control.html#objective-functional"><i class="fa fa-check"></i><b>5.3.1</b> Objective functional</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="optimal-control.html"><a href="optimal-control.html#derivation-of-the-optimality-system-for-the-gompertzian-model-and-numerical-solution"><i class="fa fa-check"></i><b>5.4</b> Derivation of the Optimality System for the Gompertzian Model and numerical solution</a></li>
+<li class="chapter" data-level="5.5" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-kuznetsov"><i class="fa fa-check"></i><b>5.5</b> An Optimal Control Approach for the Kuznetsov Model</a>
+<ul>
+<li class="chapter" data-level="5.5.1" data-path="optimal-control.html"><a href="optimal-control.html#why-the-plain-sweep-fails"><i class="fa fa-check"></i><b>5.5.1</b> Why the plain sweep fails</a></li>
+<li class="chapter" data-level="5.5.2" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-safeguard"><i class="fa fa-check"></i><b>5.5.2</b> A safeguarded sweep</a></li>
+<li class="chapter" data-level="5.5.3" data-path="optimal-control.html"><a href="optimal-control.html#implementation-in-r"><i class="fa fa-check"></i><b>5.5.3</b> Implementation in R</a></li>
+<li class="chapter" data-level="5.5.4" data-path="optimal-control.html"><a href="optimal-control.html#sec:oc-linear"><i class="fa fa-check"></i><b>5.5.4</b> Optimal control with a linear treatment cost</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="chapter" data-level="6" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html"><i class="fa fa-check"></i><b>6</b> Evolutionary Game Theory</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#what-is-game-theory"><i class="fa fa-check"></i><b>6.1</b> What is Game Theory?</a></li>
+<li class="chapter" data-level="6.2" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#player-game"><i class="fa fa-check"></i><b>6.2</b> 2 Player Game</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#nash-equilibria"><i class="fa fa-check"></i><b>6.2.1</b> Nash Equilibria</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#evolutionary-game-theory-1"><i class="fa fa-check"></i><b>6.3</b> Evolutionary Game Theory</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="evolutionary-game-theory.html"><a href="evolutionary-game-theory.html#example-in-cancer"><i class="fa fa-check"></i><b>6.3.1</b> Example in Cancer</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html"><i class="fa fa-check"></i><b>7</b> Statistical Methods in Oncology</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#review-of-probability-distributions"><i class="fa fa-check"></i><b>7.1</b> Review of Probability Distributions</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#random-variables-and-probability-distributions"><i class="fa fa-check"></i><b>7.1.1</b> Random Variables and Probability Distributions</a></li>
+<li class="chapter" data-level="7.1.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#discrete-probability-distributions"><i class="fa fa-check"></i><b>7.1.2</b> Discrete Probability Distributions</a></li>
+<li class="chapter" data-level="7.1.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#continuous-probability-distributions"><i class="fa fa-check"></i><b>7.1.3</b> Continuous Probability Distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="7.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#simple-linear-regression"><i class="fa fa-check"></i><b>7.2</b> Simple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="7.2.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-simple-linear-regression-model"><i class="fa fa-check"></i><b>7.2.1</b> The Simple Linear Regression Model</a></li>
+<li class="chapter" data-level="7.2.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation"><i class="fa fa-check"></i><b>7.2.2</b> Least Squares Estimation</a></li>
+<li class="chapter" data-level="7.2.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients"><i class="fa fa-check"></i><b>7.2.3</b> Interpretation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.2.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#assumptions-of-simple-linear-regression"><i class="fa fa-check"></i><b>7.2.4</b> Assumptions of Simple Linear Regression</a></li>
+<li class="chapter" data-level="7.2.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#coefficient-of-determination-r2"><i class="fa fa-check"></i><b>7.2.5</b> Coefficient of Determination (<span class="math inline">\(R^2\)</span>)</a></li>
+<li class="chapter" data-level="7.2.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-simple-linear-regression"><i class="fa fa-check"></i><b>7.2.6</b> Statistical Inference in Simple Linear Regression</a></li>
+</ul></li>
+<li class="chapter" data-level="7.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-linear-regression"><i class="fa fa-check"></i><b>7.3</b> Multiple Linear Regression</a>
+<ul>
+<li class="chapter" data-level="7.3.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-multiple-linear-regression-model"><i class="fa fa-check"></i><b>7.3.1</b> The Multiple Linear Regression Model</a></li>
+<li class="chapter" data-level="7.3.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#least-squares-estimation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.2</b> Least Squares Estimation of the Regression Coefficients</a></li>
+<li class="chapter" data-level="7.3.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.3</b> Interpretation of the Regression Coefficients</a></li>
+<li class="chapter" data-level="7.3.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#sampling-distribution-of-the-least-squares-estimators"><i class="fa fa-check"></i><b>7.3.4</b> Sampling Distribution of the Least Squares Estimators</a></li>
+<li class="chapter" data-level="7.3.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#hypothesis-testing-and-confidence-intervals-for-the-regression-coefficients"><i class="fa fa-check"></i><b>7.3.5</b> Hypothesis Testing and Confidence Intervals for the Regression Coefficients</a></li>
+</ul></li>
+<li class="chapter" data-level="7.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#logistic-regression"><i class="fa fa-check"></i><b>7.4</b> Logistic Regression</a>
+<ul>
+<li class="chapter" data-level="7.4.1" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#the-logistic-regression-model"><i class="fa fa-check"></i><b>7.4.1</b> The Logistic Regression Model</a></li>
+<li class="chapter" data-level="7.4.2" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#estimation-of-regression-coefficients"><i class="fa fa-check"></i><b>7.4.2</b> Estimation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.4.3" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#interpretation-of-regression-coefficients-1"><i class="fa fa-check"></i><b>7.4.3</b> Interpretation of Regression Coefficients</a></li>
+<li class="chapter" data-level="7.4.4" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#statistical-inference-in-logistic-regression"><i class="fa fa-check"></i><b>7.4.4</b> Statistical Inference in Logistic Regression</a></li>
+<li class="chapter" data-level="7.4.5" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#confusion-matrix"><i class="fa fa-check"></i><b>7.4.5</b> Confusion Matrix</a></li>
+<li class="chapter" data-level="7.4.6" data-path="statistical-methods-in-oncology.html"><a href="statistical-methods-in-oncology.html#multiple-logistic-regression"><i class="fa fa-check"></i><b>7.4.6</b> Multiple Logistic Regression</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="" data-path="references-1.html"><a href="references-1.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
 <li class="toc-footer"><a href="https://github.com/nishanmudalige/UTM_FSU_Mathematical_Statistical_Oncology" target="blank">UTM &amp; FSU Oncology Repository</a></li>
 
+>>>>>>> 052264a78ea9a24ff24b81e78d1504857311f370
 </ul>
 
       </nav>
@@ -604,7 +754,7 @@ div.csl-indent {
       <div class="body-inner">
         <div class="book-header" role="navigation">
           <h1>
-            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">An Introduction to Mathematical Oncology</a>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">From the Kuznetsov Model to Immune-Resistant Tumors: Equilibria, Stability, and Root-Sign Analysis</a>
           </h1>
         </div>
 
@@ -844,17 +994,17 @@ with
 Each positive real root <span class="math inline">\(y^*\)</span> of <a href="the-kuznetsov-tumourimmune-model.html#eq:kuz-cubic">(3.3)</a> corresponds to a biologically admissible tumor-present equilibrium. Rather than solving the cubic directly, we can bound – and in this case pin down – the number of positive roots purely from the <em>signs</em> of its coefficients, using Descartes’ Rule of Signs: the number of positive real roots of a real polynomial is either equal to the number of sign changes in its ordered coefficient sequence, or less than that by an even number.</p>
 <p><strong>Step 1: Sign of <span class="math inline">\(C_3\)</span>.</strong> Since <span class="math inline">\(m,b&gt;0\)</span>, we always have <span class="math inline">\(C_3 = mb&gt;0\)</span>.</p>
 <p><strong>Step 2: Sign of <span class="math inline">\(C_0\)</span>.</strong> Directly from its definition, <span class="math inline">\(C_0&gt;0 \iff s/a &gt; d \iff s/d &gt; a\)</span> – exactly the tumor-free stability condition of Proposition <a href="the-kuznetsov-tumourimmune-model.html#prp:kuz-tumorfree">3.1</a>. So <span class="math inline">\(C_0&lt;0\)</span> precisely when the tumor-free state is unstable, which is the regime of interest, since it is the regime in which a tumor-present equilibrium must exist (by the Intermediate Value Theorem: the cubic <span class="math inline">\(F(y) = C_3y^3+C_2y^2+C_1y+C_0\)</span> satisfies <span class="math inline">\(F(0)=C_0&lt;0\)</span> and <span class="math inline">\(F(y)\to+\infty\)</span> as <span class="math inline">\(y\to\infty\)</span>, so it has at least one positive root).</p>
-<p><strong>Step 3: Sign of <span class="math inline">\(C_2\)</span>.</strong> Suppose effector activation dominates exhaustion in the sense that <span class="math inline">\(p &gt; mg+d\)</span> – this holds for the fitted parameters in Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a> and is a standing assumption in <span class="citation">[@kuznetsov94]</span>. Then <span class="math inline">\(mg+d-p&lt;0\)</span>, so <span class="math inline">\(C_2 = -m + (mg+d-p)b\)</span> is the sum of two negative terms: <span class="math inline">\(C_2&lt;0\)</span> for every <span class="math inline">\(b&gt;0\)</span>.</p>
+<p><strong>Step 3: Sign of <span class="math inline">\(C_2\)</span>.</strong> Suppose effector activation dominates exhaustion in the sense that <span class="math inline">\(p &gt; mg+d\)</span> – this holds for the fitted parameters in Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a> and is a standing assumption in <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span>. Then <span class="math inline">\(mg+d-p&lt;0\)</span>, so <span class="math inline">\(C_2 = -m + (mg+d-p)b\)</span> is the sum of two negative terms: <span class="math inline">\(C_2&lt;0\)</span> for every <span class="math inline">\(b&gt;0\)</span>.</p>
 <p><strong>Step 4: Sign of <span class="math inline">\(C_1\)</span>.</strong> Under the same condition <span class="math inline">\(p&gt;mg+d\)</span>, and since <span class="math inline">\(s/a&gt;0\)</span> and <span class="math inline">\(dgb&gt;0\)</span>,
 <span class="math display">\[
 C_1 = \frac{s}{a} + \underbrace{(p-mg-d)}_{&gt;0} + dgb &gt; 0.
 \]</span></p>
-<p><strong>Putting it together.</strong> With <span class="math inline">\(C_0&lt;0\)</span>, <span class="math inline">\(C_1&gt;0\)</span>, <span class="math inline">\(C_2&lt;0\)</span>, <span class="math inline">\(C_3&gt;0\)</span>, the ordered coefficient sequence is <span class="math inline">\((+,-,+,-)\)</span> (reading from <span class="math inline">\(C_3\)</span> down to <span class="math inline">\(C_0\)</span>), which has three sign changes. By Descartes’ Rule, the cubic <a href="the-kuznetsov-tumourimmune-model.html#eq:kuz-cubic">(3.3)</a> therefore has either three or one positive real roots. Since we have already shown (Step 2) that at least one positive root always exists in this regime, and since three is the generic, structurally stable count predicted by the sign pattern, the system typically admits <em>three</em> coexistence equilibria – producing, together with the unstable tumor-free state, a total of four steady states and the characteristic bistable “dormant tumor” / “tumor escape” structure that is the central result of <span class="citation">[@kuznetsov94]</span>. Descartes’ Rule alone cannot distinguish the three-root case from the (non-generic) one-root case within this sign pattern; a finer tool, a Sturm sequence built from <span class="math inline">\(C_0,C_1,C_2\)</span> and the auxiliary quantities <span class="math inline">\(S=C_2C_1-9C_3C_0\)</span>, <span class="math inline">\(T=2C_2S/R-3C_3S^2/R^2-C_1\)</span>, and <span class="math inline">\(R=2C_2^2-6C_3C_1\)</span>, is needed to certify the exact count in borderline cases; see <span class="citation">[@kuznetsov94]</span> for the full Sturm-sequence table.</p>
-<p><strong>Checking the fitted parameters.</strong> Using the values in Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a>: <span class="math inline">\(mg+d = (0.00311)(20.19)+0.3743 \approx 0.437\)</span>, which is indeed less than <span class="math inline">\(p=1.131\)</span>, confirming Steps 3–4. And <span class="math inline">\(s/d = 0.1181/0.3743 \approx 0.316\)</span>, which is less than <span class="math inline">\(a=1.636\)</span>, confirming the tumor-free state is unstable (Step 2). The sign sequence is therefore <span class="math inline">\((+,-,+,-)\)</span> as derived above, correctly predicting the three coexistence equilibria – the “dormant tumor” state, a saddle, and the “tumor escape” state – that <span class="citation">[@kuznetsov94]</span> finds numerically and uses to build their bifurcation diagram and phase portrait.</p>
+<p><strong>Putting it together.</strong> With <span class="math inline">\(C_0&lt;0\)</span>, <span class="math inline">\(C_1&gt;0\)</span>, <span class="math inline">\(C_2&lt;0\)</span>, <span class="math inline">\(C_3&gt;0\)</span>, the ordered coefficient sequence is <span class="math inline">\((+,-,+,-)\)</span> (reading from <span class="math inline">\(C_3\)</span> down to <span class="math inline">\(C_0\)</span>), which has three sign changes. By Descartes’ Rule, the cubic <a href="the-kuznetsov-tumourimmune-model.html#eq:kuz-cubic">(3.3)</a> therefore has either three or one positive real roots. Since we have already shown (Step 2) that at least one positive root always exists in this regime, and since three is the generic, structurally stable count predicted by the sign pattern, the system typically admits <em>three</em> coexistence equilibria – producing, together with the unstable tumor-free state, a total of four steady states and the characteristic bistable “dormant tumor” / “tumor escape” structure that is the central result of <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span>. Descartes’ Rule alone cannot distinguish the three-root case from the (non-generic) one-root case within this sign pattern; a finer tool, a Sturm sequence built from <span class="math inline">\(C_0,C_1,C_2\)</span> and the auxiliary quantities <span class="math inline">\(S=C_2C_1-9C_3C_0\)</span>, <span class="math inline">\(T=2C_2S/R-3C_3S^2/R^2-C_1\)</span>, and <span class="math inline">\(R=2C_2^2-6C_3C_1\)</span>, is needed to certify the exact count in borderline cases; see <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span> for the full Sturm-sequence table.</p>
+<p><strong>Checking the fitted parameters.</strong> Using the values in Table <a href="the-kuznetsov-tumourimmune-model.html#tab:kuz-param">3.1</a>: <span class="math inline">\(mg+d = (0.00311)(20.19)+0.3743 \approx 0.437\)</span>, which is indeed less than <span class="math inline">\(p=1.131\)</span>, confirming Steps 3–4. And <span class="math inline">\(s/d = 0.1181/0.3743 \approx 0.316\)</span>, which is less than <span class="math inline">\(a=1.636\)</span>, confirming the tumor-free state is unstable (Step 2). The sign sequence is therefore <span class="math inline">\((+,-,+,-)\)</span> as derived above, correctly predicting the three coexistence equilibria – the “dormant tumor” state, a saddle, and the “tumor escape” state – that <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span> finds numerically and uses to build their bifurcation diagram and phase portrait.</p>
 </div>
 <div id="sec:resistant" class="section level2 hasAnchor" number="3.4">
 <h2><span class="header-section-number">3.4</span> Extending the Model: An Immune-Resistant Tumor Subpopulation<a href="the-kuznetsov-tumourimmune-model.html#sec:resistant" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The Kuznetsov model of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a> treats the tumor as a single, immunologically uniform population. Real tumors, however, are heterogeneous, and subclones that partially evade immune-mediated killing are a central driver of treatment failure. As a first extension, we equip the tumor cell population <span class="math inline">\(T\)</span> with a degree of immune resistance, benchmarked directly against the Kuznetsov model so that setting the resistance parameters to their “no resistance” values recovers Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a> exactly. The model presented here is the single-subpopulation special case of a more general two-subpopulation (immune-resistant vs. immune-sensitive, with optional chemotherapy resistance) model developed in <span class="citation">[@mokari26]</span>, to which we refer the reader for the full treatment, including both immune-evasion mechanisms considered simultaneously with chemotherapy.</p>
+<p>The Kuznetsov model of Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a> treats the tumor as a single, immunologically uniform population. Real tumors, however, are heterogeneous, and subclones that partially evade immune-mediated killing are a central driver of treatment failure. As a first extension, we equip the tumor cell population <span class="math inline">\(T\)</span> with a degree of immune resistance, benchmarked directly against the Kuznetsov model so that setting the resistance parameters to their “no resistance” values recovers Section <a href="the-kuznetsov-tumourimmune-model.html#sec:kuznetsov">3.1</a> exactly. The model presented here is the single-subpopulation special case of a more general two-subpopulation (immune-resistant vs. immune-sensitive, with optional chemotherapy resistance) model developed in <span class="citation">(<a href="#ref-mokari26"><strong>mokari26?</strong></a>)</span>, to which we refer the reader for the full treatment, including both immune-evasion mechanisms considered simultaneously with chemotherapy.</p>
 <p>We assume resistance carries a growth-rate cost <span class="math inline">\(\zeta&gt;0\)</span>, so the resistant population’s growth rate is <span class="math inline">\(a_T=a-\zeta\)</span> rather than the wild-type rate <span class="math inline">\(a\)</span>, and confers a benefit <span class="math inline">\(\theta\in[0,1]\)</span> that reduces the effectiveness of effector-mediated killing (<span class="math inline">\(\theta=1\)</span> recovers full susceptibility, i.e. no resistance). Writing <span class="math inline">\(E\)</span> for the effector population and <span class="math inline">\(\kappa=1/b\)</span> for the carrying capacity, the dynamics are
 <span class="math display" id="eq:red-ODEs-T">\[\begin{equation}
     \frac{dT}{dt} = \left(a_T\left(1-\frac{T}{\kappa}\right) - \theta E\right)T,
@@ -875,7 +1025,7 @@ This is structurally identical to <a href="the-kuznetsov-tumourimmune-model.html
 Figure 3.2: Tumor (<span class="math inline">\(T\)</span>) and effector (<span class="math inline">\(E\)</span>) cells combine into a conjugate (<span class="math inline">\(C\)</span>), which then dissociates leaving either one or no cells damaged (damaged cells marked <span class="math inline">\(\dagger\)</span>). Rates of these reactions are <span class="math inline">\(\gamma_j\)</span> for <span class="math inline">\(j=-1,1,2,3\)</span>: binding (<span class="math inline">\(\gamma_1\)</span>), unbinding without damage (<span class="math inline">\(\gamma_{-1}\)</span>), tumor-cell lysis (<span class="math inline">\(\gamma_2\)</span>), and effector inactivation (<span class="math inline">\(\gamma_3\)</span>).
 </p>
 </div>
-<p>Assuming the conjugate dynamics equilibrate on a fast time scale relative to cell division and death (the same quasi-steady-state argument used in <span class="citation">[@kuznetsov94]</span> to derive <a href="the-kuznetsov-tumourimmune-model.html#eq:kuznetsov4a">(3.1)</a> and <a href="the-kuznetsov-tumourimmune-model.html#eq:kuznetsov4b">(3.2)</a> from the underlying reaction scheme), we have <span class="math inline">\(C = \Gamma E T\)</span> with <span class="math inline">\(\Gamma = \gamma_1/(\gamma_{-1}+\gamma_2+\gamma_3)\)</span>. After rescaling by the wild-type reference rate <span class="math inline">\(\gamma_2^{(0)}\Gamma^{(0)}\)</span>, the reduced system <a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-T">(3.4)</a> and <a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-E">(3.5)</a> follows with
+<p>Assuming the conjugate dynamics equilibrate on a fast time scale relative to cell division and death (the same quasi-steady-state argument used in <span class="citation">(<a href="#ref-kuznetsov94"><strong>kuznetsov94?</strong></a>)</span> to derive <a href="the-kuznetsov-tumourimmune-model.html#eq:kuznetsov4a">(3.1)</a> and <a href="the-kuznetsov-tumourimmune-model.html#eq:kuznetsov4b">(3.2)</a> from the underlying reaction scheme), we have <span class="math inline">\(C = \Gamma E T\)</span> with <span class="math inline">\(\Gamma = \gamma_1/(\gamma_{-1}+\gamma_2+\gamma_3)\)</span>. After rescaling by the wild-type reference rate <span class="math inline">\(\gamma_2^{(0)}\Gamma^{(0)}\)</span>, the reduced system <a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-T">(3.4)</a> and <a href="the-kuznetsov-tumourimmune-model.html#eq:red-ODEs-E">(3.5)</a> follows with
 <span class="math display">\[\begin{equation*}
     \theta = \frac{\gamma_2\Gamma}{\gamma_2^{(0)}\Gamma^{(0)}}, \qquad p_T=p\,\frac{\Gamma}{\Gamma^{(0)}}, \qquad m_T = \frac{\gamma_3\Gamma}{\gamma_2^{(0)}\Gamma^{(0)}}.
 \end{equation*}\]</span></p>
@@ -1085,6 +1235,29 @@ Figure 3.6: Bifurcation diagram of the extended Kuznetsov model under immune che
 %
 %
 
+<p><em>Department of Mathematics, Florida State University, Tallahassee, FL, USA</em></p>
+</div>
+<div id="coexistence-equilibria-root-structure-and-sign-test" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Coexistence equilibria: root structure and sign test<a href="the-kuznetsov-tumourimmune-model.html#coexistence-equilibria-root-structure-and-sign-test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A tumor-present equilibrium satisfies both nullclines of <span class="math inline">\(\eqref{eq:kuz_ODEs}\)</span> simultaneously:
+<span class="math display">\[\begin{equation}
+    x = f(y) \equiv \frac{\sigma}{\delta+\mu y - \dfrac{\rho y}{\eta+y}}, \qquad x = g(y) \equiv \alpha(1-\beta y).
+\end{equation}\]</span>
+Setting <span class="math inline">\(f(y)=g(y)\)</span> and clearing the denominator <span class="math inline">\((\eta+y)\)</span> yields a cubic polynomial in <span class="math inline">\(y\)</span> (Kuznetsov et al.’s Equation 8):
+<span class="math display">\[\begin{equation}
+    C_3 y^3 + C_2 y^2 + C_1 y + C_0 = 0, \label{eq:kuz_cubic}
+\end{equation}\]</span>
+with
+Each positive real root <span class="math inline">\(y^*\)</span> of <span class="math inline">\(\eqref{eq:kuz_cubic}\)</span> corresponds to a biologically admissible tumor-present equilibrium. Rather than solving the cubic directly, we can bound – and in this case pin down – the number of positive roots purely from the of its coefficients, using Descartes’ Rule of Signs: the number of positive real roots of a real polynomial is either equal to the number of sign changes in its ordered coefficient sequence, or less than that by an even number.</p>
+<p><strong>Step 1: sign of <span class="math inline">\(C_3\)</span>.</strong> Since <span class="math inline">\(\mu,\beta&gt;0\)</span>, we always have <span class="math inline">\(C_3 = \mu\beta&gt;0\)</span>.</p>
+<p><strong>Step 2: sign of <span class="math inline">\(C_0\)</span>.</strong> Directly from its definition, <span class="math inline">\(C_0&gt;0 \iff \sigma/\alpha &gt; \delta \iff \sigma/\delta &gt; \alpha\)</span> – exactly the tumor-free stability condition of Proposition <span class="math inline">\(\ref{prop_kuz_tumorfree}\)</span>. So <span class="math inline">\(C_0&lt;0\)</span> precisely when the tumor-free state is unstable, which is the regime of interest, since it is the regime in which a tumor-present equilibrium must exist (by the Intermediate Value Theorem: the cubic <span class="math inline">\(F(y) = C_3y^3+C_2y^2+C_1y+C_0\)</span> satisfies <span class="math inline">\(F(0)=C_0&lt;0\)</span> and <span class="math inline">\(F(y)\to+\infty\)</span> as <span class="math inline">\(y\to\infty\)</span>, so it has at least one positive root).</p>
+<p><strong>Step 3: sign of <span class="math inline">\(C_2\)</span>.</strong> Suppose effector activation dominates exhaustion in the sense that <span class="math inline">\(\rho &gt; \mu\eta+\delta\)</span> – this holds for the fitted parameters in Table <span class="math inline">\(\ref{tbl:kuz_param}\)</span> and is a standing assumption in . Then <span class="math inline">\(\mu\eta+\delta-\rho&lt;0\)</span>, so <span class="math inline">\(C_2 = -\mu + (\mu\eta+\delta-\rho)\beta\)</span> is the sum of two negative terms: <span class="math inline">\(C_2&lt;0\)</span> for every <span class="math inline">\(\beta&gt;0\)</span>.</p>
+<p><strong>Step 4: sign of <span class="math inline">\(C_1\)</span>.</strong> Under the same condition <span class="math inline">\(\rho&gt;\mu\eta+\delta\)</span>, and since <span class="math inline">\(\sigma/\alpha&gt;0\)</span> and <span class="math inline">\(\delta\eta\beta&gt;0\)</span>,
+<span class="math display">\[
+C_1 = \frac{\sigma}{\alpha} + \underbrace{(\rho-\mu\eta-\delta)}_{&gt;0} + \delta\eta\beta &gt; 0.
+\]</span></p>
+<p><strong>Putting it together.</strong> With <span class="math inline">\(C_0&lt;0\)</span>, <span class="math inline">\(C_1&gt;0\)</span>, <span class="math inline">\(C_2&lt;0\)</span>, <span class="math inline">\(C_3&gt;0\)</span>, the ordered coefficient sequence is <span class="math inline">\((+,-,+,-)\)</span> (reading from <span class="math inline">\(C_3\)</span> down to <span class="math inline">\(C_0\)</span>), which has three sign changes. By Descartes’ Rule, the cubic <span class="math inline">\(\eqref{eq:kuz_cubic}\)</span> therefore has either three or one positive real roots. Since we have already shown (Step 2) that at least one positive root always exists in this regime, and since three is the generic, structurally stable count predicted by the sign pattern, the system typically admits coexistence equilibria – producing, together with the unstable tumor-free state, a total of four steady states and the characteristic bistable “dormant tumor” / “tumor escape” structure that is the central result of . Descartes’ Rule alone cannot distinguish the three-root case from the (non-generic) one-root case within this sign pattern; a finer tool, a Sturm sequence built from <span class="math inline">\(C_0,C_1,C_2\)</span> and the auxiliary quantities <span class="math inline">\(S=C_2C_1-9C_3C_0\)</span>, <span class="math inline">\(T=2C_2S/R-3C_3S^2/R^2-C_1\)</span>, and <span class="math inline">\(R=2C_2^2-6C_3C_1\)</span>, is needed to certify the exact count in borderline cases; see for the full Sturm-sequence table.</p>
+<p><strong>Checking the fitted parameters.</strong> Using the values in Table <span class="math inline">\(\ref{tbl:kuz_param}\)</span>: <span class="math inline">\(\mu\eta+\delta = (0.00311)(20.19)+0.3743 \approx 0.437\)</span>, which is indeed less than <span class="math inline">\(\rho=1.131\)</span>, confirming Steps 3–4. And <span class="math inline">\(\sigma/\delta = 0.1181/0.3743 \approx 0.316\)</span>, which is less than <span class="math inline">\(\alpha=1.636\)</span>, confirming the tumor-free state is unstable (Step 2). The sign sequence is therefore <span class="math inline">\((+,-,+,-)\)</span> as derived above, correctly predicting the three coexistence equilibria – the “dormant tumor” state, a saddle, and the “tumor escape” state – that finds numerically and uses to build their bifurcation diagram and phase portrait.</p>
 </div>
 </div>
             </section>
@@ -1093,7 +1266,11 @@ Figure 3.6: Bifurcation diagram of the extended Kuznetsov model under immune che
         </div>
       </div>
 <a href="introduction.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="optimal-control.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<<<<<<< HEAD
+<a href="sec:resistant.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+=======
+<a href="agent-based-modeling.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+>>>>>>> 052264a78ea9a24ff24b81e78d1504857311f370
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
