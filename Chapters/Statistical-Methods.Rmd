@@ -36,9 +36,9 @@ $$
 F_X(x)=P(X\leq x).
 $$
 
-The expected value and variance are used to describe the centre and variability of a probability distribution. The expected value of $X$ is denoted by $E(X)$, while its variance is defined as $\operatorname{Var}(X)=E[(X-E(X)^2]$, the expected squared deviation from the mean.
+The expected value and variance are used to describe the center and variability of a probability distribution. The expected value of $X$ is denoted by $E(X)$, while its variance is defined as $\operatorname{Var}(X)=E[(X-E(X))^2]$, the expected squared deviation from the mean.
 
-If $X_1, X_2,...,X_n$ be independent random variables, 
+If $X_1, X_2,...,X_n$ are independent random variables, 
 $$E(\sum_{i=1}^n c_i X_i)=\sum_{i=1}^n c_i E(X_i), $$
 and $$\operatorname{Var} (\sum_{i=1}^n c_i X_i)= \sum_{i=1}^n c_i^2 \operatorname{Var} (X_i) $$
 
@@ -138,7 +138,7 @@ The expected value and variance are $E(X)=\mu$ and $\operatorname{Var}(X)=\sigma
 
 If $X \sim N(\mu, \sigma^2)$, then $Z = \frac{X-\mu}{\sigma} \sim N(0,1)$. We say $Z$ follows a standard normal distribution.
 
-Also, if $X_1,X_2,...,X_n$ are normal random variables, then $\sum_{i=1}^n {c_i X_i}$ is also a normal random variable, where $c_1,c_2,...,c_n \in \mathbb{R}$. That is, a linear combination of normal random variables is also normal.
+Also, if $X_1,X_2,...,X_n$ are independent normal random variables, then $\sum_{i=1}^n {c_i X_i}$ is also a normal random variable, where $c_1,c_2,...,c_n \in \mathbb{R}$. That is, a linear combination of normal random variables is also normal.
 
 
 ```{r normal-distributions, echo=FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=5, fig.align='center', fig.cap="Normal distributions with different means and variances."}
@@ -266,7 +266,7 @@ print(p)
 
 #### Student's t-Distribution
 
-Let $Z \sim N(0,1)$ and $W \sim \chi^2_{n}$. Then $X = \frac{Z}{\sqrt{\frac{W}{n}}}$ follows a Student's t-distribution with $n>0$ degrees of freedom. We write $X\sim t_{n}.$
+Let $Z \sim N(0,1)$ and $W \sim \chi^2_{n}$, and let $Z$ and $W$ be independent. Then $X = \frac{Z}{\sqrt{\frac{W}{n}}}$ follows a Student's t-distribution with $n>0$ degrees of freedom. We write $X\sim t_{n}.$
 
 Its probability density function is
 
@@ -1826,7 +1826,7 @@ For a two-sided hypothesis test at significance level $\alpha$, the rejection re
 
 If the observed test statistic falls in the rejection region, we reject $H_0$ and conclude that there is statistically significant evidence of an association between the explanatory variable and the expected response, after adjusting for the other variables in the model. Otherwise, we fail to reject $H_0$.
 
-In addition to hypothesis testing, we may wish to construct confidence intervals for the unknown population regression coefficients. To find a $100(1-\alpha)\%$ conidence interval for $\beta_j$, we follow a similar procedure as in SLR.
+In addition to hypothesis testing, we may wish to construct confidence intervals for the unknown population regression coefficients. To find a $100(1-\alpha)\%$ confidence interval for $\beta_j$, we follow a similar procedure as in SLR.
 
 $$
 P\left(
@@ -2060,7 +2060,7 @@ $$
 prostate <- read.csv("prostate.csv")
 
 # Fit the MLR model
-model <- lm(lcavol ~ lpsa + age + lweight,
+model <- lm(lcavol ~ lpsa + lweight + age,
             data = prostate)
 
 # Display model summary
@@ -2615,7 +2615,7 @@ $$
 
 We are $95\%$ confident that the true change in the log-odds of seminal vesicle invasion for a one-unit increase in log tumour volume lies within this interval.
 
-Since the confidence interval for the slope contains zero, this is consistent with failing to reject the null hypothesis at the $5\%$ significance level.
+Since the confidence interval for the slope does not contain zero, this is consistent with rejecting the null hypothesis at the $5\%$ significance level.
 
 
 ### Confusion Matrix
@@ -2811,7 +2811,7 @@ $$
 }
 $$
 
-Again, consider the prosate cancer data. Let $Y$ denote seminal vesicle invasion, with explanatory variables $x_1$ representing log tumour volume, $x_2$ representing log PSA level , and $x_3$ representing age.
+Again, consider the protsate cancer data. Let $Y$ denote seminal vesicle invasion, with explanatory variables $x_1$ representing log tumour volume, $x_2$ representing log PSA level , and $x_3$ representing age.
 
 The multiple logistic regression model is
 
